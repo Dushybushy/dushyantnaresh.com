@@ -1,24 +1,24 @@
 [
   {
     "id": "roche-rock",
-    "title": "A view to Roche Rock (upcoming)",
-    "subtitle": "A narrative-driven, fully interactive map exploring prehistoric landscapes in Cornwall",
+    "title": "A View to Roche Rock",
+    "subtitle": "A narrative-driven, interactive story exploring prehistoric Cornwall",
     "summary": "",
     "cardCategory": "Interactive Heritage",
     "year": "2025-2026",
-    "role": "",
+    "role": "Co-creator",
     "client": "",
     "institution": "",
     "tags": [
       "heritage",
       "immersive"
     ],
-    "coverImage": "images/projects/rocherock/20251011-DSC03860.webp",
-    "coverCaption": "Roche Rock, Cornwall",
-    "coverAlt": "Roche Rock, Cornwall",
-    "ctaLabel": "",
-    "ctaUrl": "",
-    "body": "In Summer 2025, I visited Cornwall to stay with my friend Jack (<a href=\"https://www.instagram.com/achy.legs.jack\" target=\"_blank\" rel=\"noopener\">@achy.legs.jack</a>), an archaeologist who focuses on geospatial data visualisation and analysis. Among the numerous prehistoric burial chambers, stone circles, and standing stones we visited is a site called Roche Rock, a distinctive stone outcrop that sits stark in the Cornish landscape. Atop Roche Rock are the remnants of a medieval chapel dedicated to St. Michael, with the chapel window perfectly framing the scenery behind it.\n\nIn any landscape, Roche Rock would stand out. In the context of Cornish history and heritage, Roche Rock is not only iconic, but also poses an intriguing question about the relationship between people, culture, and the physical landscape.\n\nWe wondered if a prominent, visually memorable geological feature - one that is located notably close to numerous Neolithic and Bronze Age sites - could have served as a spiritual symbol for the people who inhabited ancient Cornwall. A <a href=\"https://www.tandfonline.com/doi/full/10.1080/1751696X.2023.2245158\" target=\"_blank\" rel=\"noopener\">2023 journal article</a> argued that prehistoric sites in Bodmin Moor, just ~15 miles from Roche Rock, “pay tribute” to another unique geological feature, Rough Tor.\n\nJack and I wanted to explore this theory using Roche Rock as our case study, combining our respective skill sets to create a fully interactive, narrative-driven multimedia storymap that allows visitors to explore the interconnected prehistoric landscape through maps, view sheds, 360° imagery, drone shots, and 3D models.\n\nWe’re currently processing our data and building our website, and hope to launch the project in Summer 2026.",
+    "coverImage": "images/projects/rocherock/hero-composite.webp",
+    "coverCaption": "Roche Rock, Cornwall (artistic reconstruction by George Scott)",
+    "coverAlt": "Roche Rock, Cornwall (artistic reconstruction by George Scott)",
+    "ctaLabel": "View full project",
+    "ctaUrl": "https://aviewtorocherock.com",
+    "body": "A View to Roche Rock was created by me and my friend Jack (<a href=\"https://www.instagram.com/achy.legs.jack/\" target=\"_blank\" rel=\"noopener\">@achy.legs.jack</a>), two archaeologists who love discovering new ways of engaging with cultural heritage. Over 18 months, we experimented with various types of data visualisations and narrative techniques with the goal of building digital toolkits for archaeological research, interpretation, and communication.\n\nIn Summer 2025, I visited Cornwall to stay with Jack, a geospatial data scientist with a background in archaeology. Among the numerous prehistoric burial chambers, stone circles, and standing stones we visited is a site called Roche Rock, a distinctive outcrop that sits stark in the Cornish landscape. The remnants of a medieval chapel sit atop it, but Roche’s story goes thousands of years before. Despite the lack of prehistoric evidence on the rock itself, it is nestled in an interconnected ritual landscape and may have been a significant cultural landmark for the ancient people who once roamed this land.\n\nIn any landscape, Roche Rock would stand out. In the context of Cornish history and heritage, Roche Rock is not only iconic, but also poses an intriguing question about the relationship between people, culture, and our physical environments.\n\nWe wondered if a prominent, visually memorable geological feature - one that is located notably close to numerous Neolithic and Bronze Age sites - could have served as a spiritual symbol for the people who inhabited ancient Cornwall. A 2023 journal article argued that prehistoric sites in Bodmin Moor, just ~15 miles from Roche Rock, “pay tribute” to another unique geological feature, Rough Tor. In a second paper, the same authors compared the distribution of cairns within Rough Tor’s viewshed against random distributions across the same area. They concluded that these structures were built with a deliberate view to Rough Tor, and that for millennia, Rough Tor would have been regarded as sacred.\n\nWe wanted to apply a similar methodology to understand Roche Rock’s identity in the prehistoric landscape, while also layering our combined skills in geospatial analysis, multimedia production, and storytelling. We analysed all the data, captured and processed the media, created the 3D models, and wrote the text ourselves. Artistic reconstructions were done by George Scott.\n\nA View to Roche Rock is a self-funded, non-commercial digital archaeology project made by Jack Marchi and Dushyant Naresh. Please visit <a href=\"https://aviewtorocherock.com\" target=\"_blank\" rel=\"noopener\">A View to Roche Rock</a> to see the full website, and feel free to reach out for any questions, feedback, or if you’d like to support the project in any way.",
     "tools": [
       "Sony A7 III",
       "Insta360 X4",
@@ -26,14 +26,14 @@
       "QGIS",
       "Lichtfeld Studio",
       "RealityScan (Reality Capture)",
-      "Blender"
+      "Claude Code"
     ],
     "methods": [
       "360° capture",
       "Drone photography/videography",
       "Photography",
-      "Gaussian Splatting",
-      "View shed analysis",
+      "3D Gaussian Splatting",
+      "Viewshed analysis",
       "Monte Carlo analysis",
       "Web development"
     ],
@@ -43,15 +43,7 @@
         "caption": "Jack and I near Roche Rock",
         "layout": "cs-img-landscape",
         "type": "image",
-        "order": 2,
-        "thumbnail": false
-      },
-      {
-        "url": "images/projects/rocherock/20251011-DSC03852.webp",
-        "caption": "Jack flying the drone",
-        "layout": "cs-img-landscape",
-        "type": "image",
-        "order": 3,
+        "order": 7,
         "thumbnail": false
       },
       {
@@ -63,40 +55,56 @@
         "thumbnail": false
       },
       {
-        "url": "images/projects/rocherock/20251011-DSC03881.webp",
-        "caption": "Helman Tor, another significant feature and prehistoric site near Roche Rock",
+        "url": "images/projects/rocherock/IMG_20251011_153947_00_264.webp",
+        "caption": "A 360° atop Roche Rock",
+        "layout": "cs-img-landscape",
+        "type": "360",
+        "order": 5,
+        "thumbnail": false
+      },
+      {
+        "url": "images/projects/rocherock/hero-composite.webp",
+        "caption": "Artistic reconstruction of prehistoric people at Roche Rock, courtesy of our friend George Scott.",
+        "layout": "cs-img-landscape",
+        "type": "image",
+        "order": 1,
+        "thumbnail": true
+      },
+      {
+        "url": "images/projects/rocherock/Explore.webp",
+        "caption": "The interactive, multimedia map",
+        "layout": "cs-img-landscape",
+        "type": "image",
+        "order": 2,
+        "thumbnail": false
+      },
+      {
+        "url": "images/projects/rocherock/3DGS.webp",
+        "caption": "A 3D Gaussian Splat of Roche Rock, created by us",
+        "layout": "cs-img-landscape",
+        "type": "image",
+        "order": 3,
+        "thumbnail": false
+      },
+      {
+        "url": "images/projects/rocherock/Interactivity.webp",
+        "caption": "Adding interactivity to the narrative",
         "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
       },
       {
-        "url": "images/projects/rocherock/20251011-DSC03876.webp",
-        "caption": "The view to Roche Rock from Helman Tor",
+        "url": "images/projects/rocherock/MC.webp",
+        "caption": "Visualising the Monte Carlo simulation",
         "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
-      },
-      {
-        "url": "images/projects/rocherock/IMG_20251011_153947_00_264.webp",
-        "caption": "A 360° atop Roche Rock",
-        "layout": "cs-img-landscape",
-        "type": "360",
-        "order": 7,
-        "thumbnail": false
-      },
-      {
-        "url": "images/projects/rocherock/droneshot.webp",
-        "caption": "Roche Rock from above, taken on a DJI Mini 4k",
-        "layout": "cs-img-landscape",
-        "type": "image",
-        "order": 1,
-        "thumbnail": false
       }
     ],
     "links": [],
-    "featured": false,
+    "featured": true,
     "galleryFolder": "rocherock"
   },
   {
@@ -950,7 +958,7 @@
       }
     ],
     "links": [],
-    "featured": true,
+    "featured": false,
     "summary": "",
     "cardCategory": "Immersive Storytelling",
     "coverCaption": "Splash screen for the VR experience",
