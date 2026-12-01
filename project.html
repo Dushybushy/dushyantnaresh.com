@@ -114,20 +114,21 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 .cs-header-text { display: flex; flex-direction: column; padding-top: 8px; }
 .cs-title {
   font-family: var(--font-d); font-weight: 500;
-  font-size: clamp(44px, 5.4vw, 88px); line-height: 1.0;
+  font-size: clamp(44px, 5.4vw, 88px); line-height: 1.12;
   letter-spacing: -0.02em; color: var(--earth);
   text-wrap: balance; hyphens: none;
-}
-/* Short ink rule under the title — draws in on load */
-.cs-rule {
-  width: 120px; height: 2px; background: var(--earth);
-  margin: 36px 0 32px; transform-origin: left;
-  animation: cs-draw 0.8s 0.35s cubic-bezier(.6,0,.2,1) backwards;
+  /* Faint ruled line under every line of the title, like a ledger card.
+     fitTitleRules() trims the rules to the longest line; they draw in on load. */
+  max-width: 100%;
+  background-image: linear-gradient(to bottom, transparent calc(1.12em - 1px), rgba(26,24,20,0.2) calc(1.12em - 1px));
+  background-size: 100% 1.12em; background-repeat: repeat-y;
+  animation: cs-rules 0.9s 0.3s cubic-bezier(.6,0,.2,1) backwards;
 }
 .cs-subtitle {
   font-family: var(--font-d); font-weight: 500;
   font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5;
   color: #2E2A24; max-width: 36ch; hyphens: none;
+  margin-top: 32px;
 }
 .cs-header-cta { margin-top: 40px; }
 .cs-header-cta a {
@@ -175,11 +176,13 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 /* Only the fields filled in for a project are rendered. */
 .cs-meta-row {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px; margin-top: 44px; max-width: 520px;
+  gap: 8px; margin-top: 44px; max-width: 520px;
 }
+/* Tonal block per cell — a faint lift off the parchment; translucent so it
+   follows the page gradient. The gaps between blocks are the separators. */
 .cs-meta-item {
-  padding: 14px 0 18px;
-  border-top: 1px solid rgba(26,24,20,0.28);
+  padding: 14px 16px 16px;
+  background: rgba(244,239,228,0.2);
   animation: cs-rise 0.5s var(--ease) backwards;
 }
 .cs-meta-item:nth-child(1) { animation-delay: 0.45s; }
@@ -190,18 +193,24 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 .cs-meta-value { margin-top: 6px; font-family: var(--font-b); font-size: 19px; line-height: 1.4; color: var(--ink); }
 
 /* ── BODY ─────────────────────────────────────── */
-.cs-body { padding: 88px 52px 96px; }
+.cs-body { padding: 72px 52px 96px; }
 /* Section headings (Project overview, Project media) */
 .cs-section-label {
   font-family: var(--font-m); font-size: 20px; font-weight: 400;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: #6E1A16; margin: 0;
+  color: #6E1A16; margin: 0; line-height: 1.3;
 }
-/* Reading progress — sits under the overview heading, then sticks
-   below the nav while the overview is being read */
-.cs-progress {
+/* Overview row — heading + reading progress, frozen below the nav while
+   the overview is read. Full-bleed band once stuck. */
+.cs-overview-bar {
   position: sticky; top: 64px; z-index: 50;
-  height: 2px; margin-top: 18px;
+  margin: 0 -52px; padding: 16px 52px 0;
+  transition: background-color 0.25s ease;
+}
+/* Lighter than the page's parchment, well short of the nav's cream */
+.cs-overview-bar.is-stuck { background: #E6D7BF; }
+.cs-progress {
+  height: 2px; margin-top: 16px;
   background: rgba(26,24,20,0.14);
 }
 .cs-progress span { display: block; height: 100%; width: 100%; background: var(--earth); transform: scaleX(0); transform-origin: left; }
@@ -212,10 +221,10 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   margin-top: 48px;
 }
 /* Left panel — stays in view while reading */
-.cs-rail { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+.cs-rail { position: sticky; top: 156px; display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .cs-tools-group { display: flex; flex-direction: column; }
-.cs-tools-label { font-family: var(--font-m); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E1A16; padding-bottom: 12px; border-bottom: 1px solid rgba(26,24,20,0.28); }
-.cs-tools-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cs-tools-label { font-family: var(--font-m); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E1A16; }
+.cs-tools-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .cs-tools-list li { font-family: var(--font-b); font-size: 16px; line-height: 1.4; color: var(--ink); padding: 7px 14px; border: 1px solid rgba(26,24,20,0.3); }
 .cs-tools-group.is-methods .cs-tools-list li { border-color: transparent; background: rgba(133,33,28,0.09); color: #4A100D; }
 
@@ -232,16 +241,17 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 .cs-body-text figure figcaption { font-family: var(--font-m); font-size: 12px; color: #4A3E32; margin-top: 10px; letter-spacing: 0.04em; }
 
 /* ── ANIMATIONS ──────────────────────────────── */
-@keyframes cs-draw   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cs-rules  { from { background-size: 0% 1.12em; } }
 @keyframes cs-settle { from { opacity: 0; transform: translateY(28px) rotate(-4deg); } to { opacity: 1; transform: rotate(-1.2deg); } }
 @keyframes cs-rise   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .cs-rule, .cs-postcard, .cs-meta-item { animation: none; }
+  .cs-title, .cs-postcard, .cs-meta-item { animation: none; }
+  .cs-overview-bar { transition: none; }
   .cs-postcard, .cs-postcard:hover { transition: none; }
 }
 /* ── GALLERY ──────────────────────────────────── */
 .cs-gallery { background: transparent; padding: 0px 52px 96px; }
-.cs-gallery-header { margin-bottom: 40px; }
+.cs-gallery-header { margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid rgba(26,24,20,0.28); }
 .cs-gallery-grid {
   column-count: 3;
   column-gap: 16px;
@@ -429,7 +439,8 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   nav { padding: 0 32px; }
   .cs-above { padding: 0 32px; }
   .cs-header { gap: 48px; }
-  .cs-body { padding: 72px 32px 80px; }
+  .cs-body { padding: 56px 32px 80px; }
+  .cs-overview-bar { margin: 0 -32px; padding: 16px 32px 0; }
   .cs-body-grid { gap: 48px; }
   .cs-gallery { padding: 56px 32px 80px; }
   .site-footer { padding: 0 32px; }
@@ -453,10 +464,10 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 
   .cs-above { padding: 0 24px; }
   .cs-title { font-size: clamp(36px, 9vw, 56px); }
-  .cs-rule { margin: 28px 0 24px; }
+  .cs-subtitle { margin-top: 24px; }
   .cs-subtitle { font-size: 19px; }
-  .cs-body { padding: 56px 24px 64px; }
-  .cs-progress { top: 56px; }
+  .cs-body { padding: 40px 24px 64px; }
+  .cs-overview-bar { top: 56px; margin: 0 -24px; padding: 16px 24px 0; }
   .cs-section-label { font-size: 18px; }
   .cs-body-text { font-size: 17px; }
 
@@ -475,8 +486,8 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   .cs-above { padding: 0 20px; }
   .cs-postcard { transform: none; }
   .cs-meta-value { font-size: 17px; }
-  .cs-body { padding: 48px 20px 56px; }
-  .cs-progress { top: 52px; }
+  .cs-body { padding: 32px 20px 56px; }
+  .cs-overview-bar { top: 52px; margin: 0 -20px; padding: 16px 20px 0; }
   .cs-gallery { padding: 32px 20px 48px; }
   .cs-gallery-grid { column-count: 1; }
   .site-footer { padding: 20px; }
@@ -900,7 +911,6 @@ async function loadProject() {
     +'<div class="cs-header">'
     +'<div class="cs-header-text">'
     +'<h1 class="cs-title">'+esc(project.title)+'</h1>'
-    +'<div class="cs-rule" aria-hidden="true"></div>'
     +(project.subtitle ? '<p class="cs-subtitle">'+esc(project.subtitle)+'</p>' : '')
     +ctaHTML
     +(metaItems ? '<dl class="cs-meta-row">'+metaItems+'</dl>' : '')
@@ -916,8 +926,10 @@ async function loadProject() {
 
     // ── Body: heading + progress, then left panel + reading column ──
     +'<section class="cs-body">'
+    +'<div class="cs-overview-bar">'
     +'<h2 class="cs-section-label">Project overview</h2>'
     +'<div class="cs-progress" aria-hidden="true"><span></span></div>'
+    +'</div>'
     +'<div class="cs-body-grid">'
     +'<aside class="cs-rail">'
     +toolsHTML
@@ -941,7 +953,25 @@ async function loadProject() {
   galleryItems = Array.from(document.querySelectorAll('.cs-img[data-title]:not(.cs-img-360)'));
 
   updateReadingProgress();
+  fitTitleRules();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitleRules);
 }
+
+// ── TITLE RULES ───────────────────────────────────────────────
+// Narrows the title box to its longest line (plus a short overhang) so
+// the ruled lines stop just past the text instead of crossing the column.
+function fitTitleRules() {
+  var h = document.querySelector('.cs-title');
+  if (!h || !h.firstChild) return;
+  h.style.width = '';
+  var range = document.createRange();
+  range.selectNodeContents(h);
+  var left = h.getBoundingClientRect().left, right = left;
+  Array.prototype.forEach.call(range.getClientRects(), function(r) { right = Math.max(right, r.right); });
+  var overhang = parseFloat(getComputedStyle(h).fontSize) * 0.25;
+  h.style.width = Math.ceil(right - left + overhang) + 'px';
+}
+window.addEventListener('resize', function() { fitTitleRules(); });
 
 loadProject();
 
@@ -956,6 +986,9 @@ function updateReadingProgress() {
   var p = (anchor - r.top) / Math.max(1, r.height);
   p = Math.min(1, Math.max(0, p));
   bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+  var row = document.querySelector('.cs-overview-bar');
+  var nav = document.querySelector('nav');
+  if (row && nav) row.classList.toggle('is-stuck', row.getBoundingClientRect().top <= nav.offsetHeight + 0.5);
 }
 (function() {
   var ticking = false;
