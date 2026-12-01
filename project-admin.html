@@ -501,6 +501,11 @@ textarea.tall { min-height: 160px; }
               <label class="field-label">Hero image caption <span style="opacity:0.5;font-size:0.9em">— shown on polaroid &amp; lightbox</span></label>
               <input type="text" id="f-coverCaption" placeholder="e.g. Cors y Gedol burial chamber">
             </div>
+            <div class="field">
+              <label class="field-label">Cover crop <span style="opacity:0.5;font-size:0.9em">— which part of the image stays in frame</span></label>
+              <div class="field-hint">Leave blank for centre. Use top, bottom, left, right, or a position like 50% 30% (across, down)</div>
+              <input type="text" id="f-coverPosition" placeholder="center">
+            </div>
           </div>
         </div>
 
@@ -772,6 +777,7 @@ function populateForm(p) {
   document.getElementById('f-subtitle').value    = p.subtitle    || '';
   document.getElementById('f-coverImage').value  = p.coverImage  || '';
   document.getElementById('f-coverCaption').value = p.coverCaption || p.coverAlt || '';
+  document.getElementById('f-coverPosition').value = p.coverPosition || '';
   document.getElementById('f-ctaLabel').value    = p.ctaLabel    || '';
   document.getElementById('f-ctaUrl').value      = p.ctaUrl      || '';
   document.getElementById('f-body').value        = p.body        || '';
@@ -802,6 +808,7 @@ function applyChanges() {
   p.coverImage  = v('f-coverImage');
   p.coverCaption = v('f-coverCaption');
   p.coverAlt    = p.coverCaption; // keep for backwards compat
+  p.coverPosition = v('f-coverPosition');
   p.ctaLabel    = v('f-ctaLabel');
   p.ctaUrl      = v('f-ctaUrl');
   p.body        = v('f-body');
