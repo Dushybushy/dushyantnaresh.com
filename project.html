@@ -114,9 +114,11 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 .cs-header-text { display: flex; flex-direction: column; padding-top: 8px; }
 .cs-title {
   font-family: var(--font-d); font-weight: 500;
-  font-size: clamp(44px, 5.4vw, 88px); line-height: 1.12;
+  /* --title-k (set per project from title length) shrinks long titles;
+     titles up to ~26 characters keep the full size */
+  font-size: max(28px, calc(clamp(34px, 1.2rem + 4.6vw, 88px) * var(--title-k, 1))); line-height: 1.12;
   letter-spacing: -0.02em; color: var(--earth);
-  text-wrap: balance; hyphens: none;
+  text-wrap: balance; hyphens: none; overflow-wrap: break-word;
   /* Faint ruled line under every line of the title, like a ledger card.
      fitTitleRules() trims the rules to the longest line; they draw in on load. */
   max-width: 100%;
@@ -126,7 +128,7 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 }
 .cs-subtitle {
   font-family: var(--font-d); font-weight: 500;
-  font-size: clamp(20px, 1.6vw, 24px); line-height: 1.5;
+  font-size: clamp(17px, 0.7rem + 0.9vw, 24px); line-height: 1.5;
   color: #2E2A24; max-width: 36ch; hyphens: none;
   margin-top: 32px;
 }
@@ -176,12 +178,12 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 /* Only the fields filled in for a project are rendered. */
 .cs-meta-row {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px; margin-top: 44px; max-width: 520px;
+  gap: clamp(6px, 0.6vw, 8px); margin-top: clamp(28px, 3vw, 44px); max-width: 520px;
 }
 /* Tonal block per cell — a faint lift off the parchment; translucent so it
    follows the page gradient. The gaps between blocks are the separators. */
 .cs-meta-item {
-  padding: 14px 16px 16px;
+  padding: clamp(10px, 1vw, 14px) clamp(12px, 1.1vw, 16px) clamp(12px, 1.1vw, 16px);
   background: rgba(244,239,228,0.2);
   animation: cs-rise 0.5s var(--ease) backwards;
 }
@@ -190,13 +192,13 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 .cs-meta-item:nth-child(3) { animation-delay: 0.61s; }
 .cs-meta-item:nth-child(4) { animation-delay: 0.69s; }
 .cs-meta-label { font-family: var(--font-m); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E1A16; }
-.cs-meta-value { margin-top: 6px; font-family: var(--font-b); font-size: 19px; line-height: 1.4; color: var(--ink); }
+.cs-meta-value { margin-top: 6px; font-family: var(--font-b); font-size: clamp(14px, 0.6rem + 0.75vw, 19px); line-height: 1.4; color: var(--ink); }
 
 /* ── BODY ─────────────────────────────────────── */
 .cs-body { padding: 72px 52px 96px; }
 /* Section headings (Project overview, Project media) */
 .cs-section-label {
-  font-family: var(--font-m); font-size: 20px; font-weight: 400;
+  font-family: var(--font-m); font-size: clamp(15px, 0.6rem + 0.75vw, 20px); font-weight: 400;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: #6E1A16; margin: 0; line-height: 1.3;
 }
@@ -223,14 +225,14 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 /* Left panel — stays in view while reading */
 .cs-rail { position: sticky; top: 156px; display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .cs-tools-group { display: flex; flex-direction: column; }
-.cs-tools-label { font-family: var(--font-m); font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E1A16; }
+.cs-tools-label { font-family: var(--font-m); font-size: clamp(13px, 0.75rem + 0.2vw, 15px); letter-spacing: 0.16em; text-transform: uppercase; color: #6E1A16; }
 .cs-tools-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.cs-tools-list li { font-family: var(--font-b); font-size: 16px; line-height: 1.4; color: var(--ink); padding: 7px 14px; border: 1px solid rgba(26,24,20,0.3); }
+.cs-tools-list li { font-family: var(--font-b); font-size: clamp(14px, 0.8rem + 0.2vw, 16px); line-height: 1.4; color: var(--ink); padding: 7px 14px; border: 1px solid rgba(26,24,20,0.3); }
 .cs-tools-group.is-methods .cs-tools-list li { border-color: transparent; background: rgba(133,33,28,0.09); color: #4A100D; }
 
 /* Reading column — one text style throughout; media fits the column */
 .cs-article { min-width: 0; max-width: 820px; }
-.cs-body-text { font-family: var(--font-b); font-size: 18px; line-height: 1.75; color: #2E2A24; }
+.cs-body-text { font-family: var(--font-b); font-size: clamp(16px, 0.9rem + 0.25vw, 18px); line-height: 1.75; color: #2E2A24; }
 .cs-body-text p + p { margin-top: 24px; }
 .cs-body-text a { color: var(--earth); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .cs-body-text a:hover { color: #6e1a16; }
@@ -463,13 +465,9 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   .page { padding-top: 56px; }
 
   .cs-above { padding: 0 24px; }
-  .cs-title { font-size: clamp(36px, 9vw, 56px); }
   .cs-subtitle { margin-top: 24px; }
-  .cs-subtitle { font-size: 19px; }
   .cs-body { padding: 40px 24px 64px; }
   .cs-overview-bar { top: 56px; margin: 0 -24px; padding: 16px 24px 0; }
-  .cs-section-label { font-size: 18px; }
-  .cs-body-text { font-size: 17px; }
 
   .cs-gallery { padding: 40px 24px 60px; }
   .cs-gallery-grid { column-count: 1; column-gap: 12px; }
@@ -485,7 +483,6 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   .page { padding-top: 52px; }
   .cs-above { padding: 0 20px; }
   .cs-postcard { transform: none; }
-  .cs-meta-value { font-size: 17px; }
   .cs-body { padding: 32px 20px 56px; }
   .cs-overview-bar { top: 52px; margin: 0 -20px; padding: 16px 20px 0; }
   .cs-gallery { padding: 32px 20px 48px; }
@@ -910,7 +907,7 @@ async function loadProject() {
     +'<header class="cs-above">'
     +'<div class="cs-header">'
     +'<div class="cs-header-text">'
-    +'<h1 class="cs-title">'+esc(project.title)+'</h1>'
+    +'<h1 class="cs-title" style="--title-k:'+Math.min(1, Math.pow(26 / Math.max(1, (project.title||'').length), 0.35)).toFixed(3)+'">'+esc(project.title)+'</h1>'
     +(project.subtitle ? '<p class="cs-subtitle">'+esc(project.subtitle)+'</p>' : '')
     +ctaHTML
     +(metaItems ? '<dl class="cs-meta-row">'+metaItems+'</dl>' : '')
@@ -971,7 +968,10 @@ function fitTitleRules() {
   var overhang = parseFloat(getComputedStyle(h).fontSize) * 0.25;
   h.style.width = Math.ceil(right - left + overhang) + 'px';
 }
-window.addEventListener('resize', function() { fitTitleRules(); });
+(function() {
+  var t;
+  window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(fitTitleRules, 60); });
+})();
 
 loadProject();
 
