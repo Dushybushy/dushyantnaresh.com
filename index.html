@@ -2376,7 +2376,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var thumbItem = (p.media || []).find(function(m) { return m.thumbnail && m.type === 'image' && m.url; });
     var thumbSrc  = thumbItem ? thumbItem.url : (p.coverImage || '');
     var imgInner  = thumbSrc
-      ? '<img src="' + esc(thumbSrc) + '" alt="' + esc(p.coverAlt || p.title) + '" loading="lazy">'
+      ? '<img src="' + esc(thumbSrc) + '" alt="' + esc(p.coverCaption || p.title) + '" loading="lazy">'
       : '<div class="placeholder"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="1" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="11" cy="14" r="2.5" stroke="currentColor" stroke-width="1" opacity="0.4"/><path d="M4 20L10 15L16 19L22 13L28 18" stroke="currentColor" stroke-width="1" opacity="0.4"/></svg><span>Image coming soon</span></div>';
     var catStr    = esc(p.cardCategory || p.category || '');
     var yearStr   = esc(p.year || '');

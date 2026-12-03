@@ -246,6 +246,7 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 @keyframes cs-rules  { from { background-size: 0% 1.12em; } }
 @keyframes cs-settle { from { opacity: 0; transform: translateY(28px) rotate(-4deg); } to { opacity: 1; transform: rotate(-1.2deg); } }
 @keyframes cs-rise   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.is-preview .cs-title, .is-preview .cs-postcard, .is-preview .cs-meta-item { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .cs-title, .cs-postcard, .cs-meta-item { animation: none; }
   .cs-overview-bar { transition: none; }
@@ -454,6 +455,11 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   .cs-meta-row { max-width: none; }
   .cs-body-grid { grid-template-columns: 1fr; gap: 48px; }
   .cs-rail { position: static; }
+}
+
+/* Phones only: tools + methods follow the overview text */
+@media (max-width: 767px) {
+  .cs-rail { order: 1; }
 }
 
 /* ── TABLET PORTRAIT (≤768px) ───────────────────────────────── */
@@ -823,9 +829,23 @@ function renderGallery(media) {
     +'</div>';
   }
 
+// Preview mode (?preview=1): used inside project-admin.html. The page waits
+// for the admin to post a draft project instead of reading projects.json.
+var isPreview = new URLSearchParams(window.location.search).has('preview');
+if (isPreview) document.documentElement.classList.add('is-preview');
+
 async function loadProject() {
   const root = document.getElementById('pageRoot');
   const id = new URLSearchParams(window.location.search).get('id');
+
+  if (isPreview) {
+    window.addEventListener('message', function(e) {
+      if (e.source !== window.parent || !e.data || e.data.type !== 'project-preview') return;
+      renderProject(e.data.project);
+    });
+    window.parent.postMessage({ type: 'preview-ready' }, '*');
+    return;
+  }
 
   if (!id) {
     root.innerHTML = '<div class="page-error"><h2>No project specified</h2><p>Return to <a href="projects.html" style="color:var(--earth)">all projects</a>.</p></div>';
@@ -848,6 +868,11 @@ async function loadProject() {
     return;
   }
 
+  renderProject(project);
+}
+
+function renderProject(project) {
+  const root = document.getElementById('pageRoot');
   document.title = `${project.title} — Dushyant Naresh`;
 
   // Cover media for postcard
@@ -862,7 +887,7 @@ async function loadProject() {
     // Per-project crop: projects.json "coverPosition" (e.g. "top", "50% 30%")
     const pos = String(project.coverPosition || '').trim();
     const posStyle = /^[a-z0-9%.\s-]+$/i.test(pos) ? ` style="object-position: ${pos}"` : '';
-    mediaInner = `<img class="cs-media-img" src="${esc(project.coverImage)}" alt="${esc(project.coverAlt || project.title)}"${posStyle}>`;
+    mediaInner = `<img class="cs-media-img" src="${esc(project.coverImage)}" alt="${esc(project.coverCaption || project.title)}"${posStyle}>`;
   } else {
     mediaInner = `<div class="cs-postcard-placeholder">
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
@@ -891,7 +916,7 @@ async function loadProject() {
    .map(f => `<div class="cs-meta-item"><dt class="cs-meta-label">${f[0]}</dt><dd class="cs-meta-value">${esc(f[1])}</dd></div>`)
    .join('');
 
-  const coverCaption = project.coverCaption || project.coverAlt || '';
+  const coverCaption = project.coverCaption || '';
 
   const galleryHTML = renderGallery(project.media);
 

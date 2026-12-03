@@ -1074,7 +1074,7 @@ function escHtml(s) {
     });
     var thumbSrc = (thumbItem && thumbItem.url) || p.coverImage || '';
     var imgHTML  = thumbSrc
-      ? '<img src="' + escHtml(thumbSrc) + '" alt="' + escHtml(p.coverAlt || p.title) + '" loading="lazy">'
+      ? '<img src="' + escHtml(thumbSrc) + '" alt="' + escHtml(p.coverCaption || p.title) + '" loading="lazy">'
       : '<div class="bio-proj-thumb-placeholder">' +
           '<svg width="28" height="28" viewBox="0 0 28 28" fill="none">' +
             '<rect x="3" y="7" width="22" height="14" rx="1" stroke="currentColor" stroke-width="1" opacity="0.4"/>' +
@@ -1094,7 +1094,7 @@ function escHtml(s) {
           '<span class="bio-proj-year">'     + escHtml(p.year || '') + '</span>' +
         '</div>' +
         '<div class="bio-proj-title">'   + escHtml(p.title || '') + '</div>' +
-        '<div class="bio-proj-summary">' + escHtml(p.summary || p.subtitle || p.introText || '') + '</div>' +
+        '<div class="bio-proj-summary">' + escHtml(p.subtitle || '') + '</div>' +
         '<span class="bio-proj-cta">View project →</span>' +
       '</div>';
     return card;

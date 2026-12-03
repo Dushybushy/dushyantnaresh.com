@@ -3,7 +3,6 @@
     "id": "roche-rock",
     "title": "A View to Roche Rock",
     "subtitle": "A narrative-driven, interactive story exploring prehistoric Cornwall",
-    "summary": "",
     "cardCategory": "Interactive Heritage",
     "year": "2025-2026",
     "role": "Co-creator",
@@ -15,7 +14,6 @@
     ],
     "coverImage": "images/projects/rocherock/hero-composite.webp",
     "coverCaption": "Roche Rock, Cornwall (artistic reconstruction by George Scott)",
-    "coverAlt": "Roche Rock, Cornwall (artistic reconstruction by George Scott)",
     "ctaLabel": "View full project",
     "ctaUrl": "https://aviewtorocherock.com",
     "body": "A View to Roche Rock was created by me and my friend Jack (<a href=\"https://www.instagram.com/achy.legs.jack/\" target=\"_blank\" rel=\"noopener\">@achy.legs.jack</a>), two archaeologists who love discovering new ways of engaging with cultural heritage. Over 18 months, we experimented with various types of data visualisations and narrative techniques with the goal of building digital toolkits for archaeological research, interpretation, and communication.\n\nIn Summer 2025, I visited Cornwall to stay with Jack, a geospatial data scientist with a background in archaeology. Among the numerous prehistoric burial chambers, stone circles, and standing stones we visited is a site called Roche Rock, a distinctive outcrop that sits stark in the Cornish landscape. The remnants of a medieval chapel sit atop it, but Roche’s story goes thousands of years before. Despite the lack of prehistoric evidence on the rock itself, it is nestled in an interconnected ritual landscape and may have been a significant cultural landmark for the ancient people who once roamed this land.\n\nIn any landscape, Roche Rock would stand out. In the context of Cornish history and heritage, Roche Rock is not only iconic, but also poses an intriguing question about the relationship between people, culture, and our physical environments.\n\nWe wondered if a prominent, visually memorable geological feature - one that is located notably close to numerous Neolithic and Bronze Age sites - could have served as a spiritual symbol for the people who inhabited ancient Cornwall. A 2023 journal article argued that prehistoric sites in Bodmin Moor, just ~15 miles from Roche Rock, “pay tribute” to another unique geological feature, Rough Tor. In a second paper, the same authors compared the distribution of cairns within Rough Tor’s viewshed against random distributions across the same area. They concluded that these structures were built with a deliberate view to Rough Tor, and that for millennia, Rough Tor would have been regarded as sacred.\n\nWe wanted to apply a similar methodology to understand Roche Rock’s identity in the prehistoric landscape, while also layering our combined skills in geospatial analysis, multimedia production, and storytelling. We analysed all the data, captured and processed the media, created the 3D models, and wrote the text ourselves. Artistic reconstructions were done by George Scott.\n\nA View to Roche Rock is a self-funded, non-commercial digital archaeology project made by Jack Marchi and Dushyant Naresh. Please visit <a href=\"https://aviewtorocherock.com\" target=\"_blank\" rel=\"noopener\">A View to Roche Rock</a> to see the full website, and feel free to reach out for any questions, feedback, or if you’d like to support the project in any way.",
@@ -41,7 +39,6 @@
       {
         "url": "images/projects/rocherock/20251011-DSC03863.webp",
         "caption": "Jack and I near Roche Rock",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 7,
         "thumbnail": false
@@ -49,7 +46,6 @@
       {
         "url": "images/projects/rocherock/20251011-DSC03856.webp",
         "caption": "Getting some drone orbits around Roche Rock",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -57,7 +53,6 @@
       {
         "url": "images/projects/rocherock/IMG_20251011_153947_00_264.webp",
         "caption": "A 360° atop Roche Rock",
-        "layout": "cs-img-landscape",
         "type": "360",
         "order": 5,
         "thumbnail": false
@@ -65,7 +60,6 @@
       {
         "url": "images/projects/rocherock/hero-composite.webp",
         "caption": "Artistic reconstruction of prehistoric people at Roche Rock, courtesy of our friend George Scott.",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": true
@@ -73,7 +67,6 @@
       {
         "url": "images/projects/rocherock/Explore.webp",
         "caption": "The interactive, multimedia map",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -81,7 +74,6 @@
       {
         "url": "images/projects/rocherock/3DGS.webp",
         "caption": "A 3D Gaussian Splat of Roche Rock, created by us",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -89,7 +81,6 @@
       {
         "url": "images/projects/rocherock/Interactivity.webp",
         "caption": "Adding interactivity to the narrative",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -97,13 +88,11 @@
       {
         "url": "images/projects/rocherock/MC.webp",
         "caption": "Visualising the Monte Carlo simulation",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": true,
     "galleryFolder": "rocherock"
   },
@@ -120,7 +109,6 @@
       "Immersive"
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/Il8QQf33mRo",
-    "coverAlt": "Watch our short project overview",
     "ctaLabel": "Try it out!",
     "ctaUrl": "https://visualisingheritage.org/projects/fountainsabbey/fountainsabbeyrevealed/index.htm",
     "body": "In 2025, Visualising Heritage partnered with the National Trust to create a standalone interactive digital experience to put visitors in the shoes of an archaeologist at the medieval site of Fountains Abbey in North Yorkshire. Every year, hundreds of thousands of visitors flock to Fountains Abbey to walk among the ruins of what was once the largest monastery in England. Above the ground, the structures that remain are exceptional. However, beneath the seemingly untouched East Green, lies a trove of archaeology that is neither seen nor heard in the broader narrative of Fountains Abbey, yet fundamentally changes the story of the site.\n\nI was tasked with designing the entire experience, from brainstorming how we intuitively showcase complex geophysics, to structuring the narrative, to building the interactive tour.\n\nFirst, our team conducted high-resolution geophysical surveys using Ground Penetrating Radar (GPR) and Magnetometry on the East Green, confirming previously discovered features and uncovering new ones. The geophysical data highlighted fascinating features that visitors can’t engage with on-site, such as a large cemetery buried under the East Green, a mysterious row of burials away from the graveyard, and the foundations of a massive industrial complex. Our goal was to tell the story of Fountains Abbey through these findings, bridging the gap between high-level geophysical data and information meant for broad audiences of all ages.\n\nWe settled on building an on-site, “AR-lite” experience that simulated the feeling of Augmented Reality without putting excess strain on everyday consumer devices. Using a pro-grade 360° camera, we captured high resolution panoramas along various spots along the East Green where geophysical survey had been conducted. Those photos were imported into Blender, where we created a projection that enabled us to place the geophysical data onto the East Green, viewable from a first-person POV.\n\nI then created animations in Adobe After Effects using the geophysics data to highlight archaeological features that appeared in the imagery, allowing users to interpret the data the same way an archaeologist would.\n\nAll media, including animations, videos, photos, and the reprojected geophysics were imported into 3DVista, a platform used primarily for virtual real estate tours. We created an annotated map of Fountains Abbey with Points of Interest marked along the East Green, with each location consisting of a 360° base panorama layer (taken from the same spot in real life) and interactive buttons to cue text, animations, or video.\n\nWe formed our narrative approach around providing visitors agency and allowing them to decide where to go, in which order, and what they were interested in learning. This non-linear approach gave us additional flexibility with the narrative approach, with each location uncovering a piece of the puzzle to understanding the broader story of Fountains Abbey.\n\nThe experience is filled with various types of media spanning different genres, from raw geophysical data to video clips and pop culture references.\n\nFountains Abbey: Revealed! was evaluated with members of the public during the CBA Festival of Archaeology 2025 at Fountains Abbey. Our evaluation results demonstrated the impact of using creative visualisations and storytelling in communicating archaeological and geophysical data, especially to a broad audience.\n\nIf you’d like to try it out for yourself, we’ve created an at-home version here (works on all devices but best on a tablet): <a href=\"https://visualisingheritage.org/projects/fountainsabbey/fountainsabbeyrevealed/index.htm\" target=\"_blank\" rel=\"noopener\">Fountains Abbey Revealed!</a>",
@@ -143,7 +131,6 @@
       {
         "url": "images/projects/fountainsabbey/Screenshot 2025-10-31 at 11.21.52 am.webp",
         "caption": "A screenshot of the experience",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -151,7 +138,6 @@
       {
         "url": "images/projects/fountainsabbey/DSC05070-2.webp",
         "caption": "360° photo capture at Fountains Abbey using an Insta360 Titan",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": true
@@ -159,7 +145,6 @@
       {
         "url": "images/projects/fountainsabbey/FA GPR overlay.webp",
         "caption": "Results from the Ground Penetrating Radar overlaid onto the East Green",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -167,7 +152,6 @@
       {
         "url": "images/projects/fountainsabbey/DSC09237.webp",
         "caption": "Testing the experience on-site",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -175,7 +159,6 @@
       {
         "url": "images/projects/fountainsabbey/DSC05086.webp",
         "caption": "Setting up the geophysical survey equipment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -183,15 +166,12 @@
       {
         "url": "images/projects/fountainsabbey/IMG_20250730_153253.webp",
         "caption": "Talking to visitors about our project during the Festival of Archaeology 2025",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": true,
-    "summary": "",
     "cardCategory": "Immersive Storytelling",
     "coverCaption": "Watch our short project overview",
     "galleryFolder": ""
@@ -200,7 +180,6 @@
     "id": "Southern-Gateway-PARM",
     "title": "Storytelling through 3D Printing and Projection Mapping",
     "subtitle": "How can the techniques archaeologists use help with public consultations and placemaking?",
-    "category": "Heritage & Projection",
     "year": "2025",
     "role": "Lead Researcher",
     "client": "Bradford City Council",
@@ -209,8 +188,6 @@
       "immersive"
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/KC9sBMvoYY4",
-    "coverAlt": "Watch our project overview",
-    "introText": "Designed the narrative approach and produced animated stories on heritage and placemaking for a Projection Augmented Relief Model communication tool.",
     "body": "As a researcher for Visualising Heritage at the University of Bradford, I was involved in a project with the Bradford City Council to tell the story of an area of the city through a cutting-edge visualisation technique called Projection Augmented Relief Mapping (PARM). I crafted bite-sized animations about the history and infrastructure of Bradford that were then projected onto a 3D printed model of the city, bringing the plastic to life. Our evaluations demonstrated our model’s huge potential in education, policymaking, and civic engagement.\n\nAt Visualising Heritage, I largely focused on researching ways to effectively convey complex archaeology, with an emphasis on creatively visualising geospatial data. Additionally, as a team of archaeologists, our work centred heavily on establishing and communicating context. For this project, we decided to utilise innovative, rapid capture technologies used on archaeological sites combined with our experience distilling geospatial information to broad audiences to create an interactive, audience-led 3D printed model that brought the story of Southern Gateway to life.\n\nDuring the capture phase of the project, the Visualising Heritage team at the University of Bradford automated a drone to systematically fly over and photograph a section of Bradford city called Southern Gateway. These photos were stitched together to create a high resolution orthographic aerial image as well as a detailed 3D model using Structure from Motion (SfM) photogrammetry. The model was scaled down, split into tiles, and 3D printed using a white matte bioplastic filament to create a 1.8m x 1.2m sized model.\n\nWe took a multipronged approach for the narrative structure and content types. The primary brief was to generate conversation and understanding around regenerating the Southern Gateway as part of a significant government infrastructure investment, particularly focusing on the potential upheaval of the Bradford Interchange railway station.\n\nOur first goal was to create a series of short stories that provided audiences with the necessary context behind Southern Gateway, such as its topography, history of public transport, and publicly-accessible green spaces. We recorded voiceovers and created animations for eight stories (about two minutes long each) that audiences could select from. We also created numerous static data layers (e.g. land use, historic maps, gradients) that provided additional context and information that could inform peoples’ decisions about regeneration. Finally, we created a series of “drop-in” points that displayed 360° images taken from the ground at various places in Southern Gateway.\n\nThis project was a Knowledge Transfer Partnership with the City of Bradford Metropolitan District Council to develop novel methodologies to digitally record an area of Bradford city, 3D print a scaled down version of it, and project curated content onto the model to communicate the complexities involving city regeneration. This technology, called a Projection Augmented Relief Model (PARM), was designed as part of a larger toolkit to be used in public consultations regarding placemaking.\n\nTo set it all up, a short throw projector was mounted above the model and a TV was placed behind the setup to provide additional information and imagery. All the content and computing was run via a PC using MadMapper, a projection mapping software that allowed us to import the 3D digital model to accurately project maps and animations onto the physical model, as well as create cues and scenes to display content on both the printed model and the contextual TV. A touchscreen was mounted beside the model to allow users to trigger content.\n\nThis tool was evaluated with members of the public in December 2024 and January 2025, with anonymised survey responses demonstrating significant potential for PARM as an effective communication tool in planning, construction, and education.",
     "tools": [
       "Adobe Premiere Pro",
@@ -230,7 +207,6 @@
       {
         "url": "images/projects/parm/20250218-DSC05839.webp",
         "caption": "Satellite imagery projected onto the 3d printed model",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -238,7 +214,6 @@
       {
         "url": "images/projects/parm/20250122_132703.webp",
         "caption": "Focus group members using our PARM",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -246,15 +221,12 @@
       {
         "url": "images/projects/parm/20250218-DSC05841_compressed.webp",
         "caption": "Top-down view of the model and back screen",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": true
       }
     ],
-    "links": [],
     "featured": true,
-    "summary": "Our team developed a unique communication tool using 3d printing and projectors to bring a city to life.",
     "cardCategory": "Experimental Communication",
     "coverCaption": "Watch our project overview",
     "galleryFolder": ""
@@ -263,7 +235,6 @@
     "id": "landmark-trust-visualisations",
     "title": "Bringing a medieval home to life through rapid 3D capture",
     "subtitle": "Using experimental tools and techniques to rapidly document and visualise a heritage property",
-    "category": "Heritage Documentation",
     "year": "2025-2026",
     "role": "Lead Research Technician",
     "client": "Landmark Trust",
@@ -273,7 +244,6 @@
       "immersive"
     ],
     "coverImage": "images/projects/landmarktrust/Xray.webp",
-    "coverAlt": "\"X-ray\" view of the ground floor of the property",
     "body": "In 2025, I put in a successful bid on behalf of Visualising Heritage that won the team a free stay at “The White House”, a 13th century homestead in Shropshire, UK. We used this opportunity to record, document, and interpret the heritage of the site, test out new equipment, upskill, and take some time away from campus.\n\nWe documented the property internally and externally through various rapid capture techniques using drones, 360° cameras, handheld laser scanners, terrestrial laser scanners, mirrorless cameras, and spatial microphones. Using a combination of these methods allowed us to create different types of digital representations, from high-resolution 3D photogrammetry models to interactive 360° tours of the property.\n\nExperimenting and training up on these novel capture techniques was invaluable, as it gave each team member the opportunity to test new approaches and determine their applicability in our current workflows. This opportunity also provided us a testing bed for experimental storytelling and interpretation using digital surrogates.\n\nOutputs from our stay at The White House are still being produced, and any media will be added below.\n\nFor more information about the White House, visit <a href=\"https://www.landmarktrust.org.uk/properties/white-house/\" target=\"_blank\" rel=\"noopener\">the Landmark Trust website.</a>",
     "tools": [
       "Insta360 Pro 2",
@@ -295,7 +265,6 @@
       {
         "url": "images/projects/landmarktrust/Textured.webp",
         "caption": "Textured render from the laser scan data of the White House",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -303,7 +272,6 @@
       {
         "url": "images/projects/landmarktrust/Xray.webp",
         "caption": "\"X-ray\" view of the ground floor of the property",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": true
@@ -311,7 +279,6 @@
       {
         "url": "images/projects/landmarktrust/20250521-DSC08057.webp",
         "caption": "Team photo in front of the house",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -319,7 +286,6 @@
       {
         "url": "images/projects/landmarktrust/20250521-DSC07941.webp",
         "caption": "Joe flying the Mini 4 Pro",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -327,7 +293,6 @@
       {
         "url": "images/projects/landmarktrust/20250521-DSC07976.webp",
         "caption": "Dannie using the Artec Leo to 3D scan a fireplace",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -335,7 +300,6 @@
       {
         "url": "images/projects/landmarktrust/20250521-DSC07985.webp",
         "caption": "Yours truly setting up the Insta360 Pro 2 camera",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
@@ -343,7 +307,6 @@
       {
         "url": "images/projects/landmarktrust/GNSS.webp",
         "caption": "The team using a GNSS to set GPS coordinates",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 7,
         "thumbnail": false
@@ -351,7 +314,6 @@
       {
         "url": "images/projects/landmarktrust/SfM.webp",
         "caption": "A screenshot of the photogrammetry workflow",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 8,
         "thumbnail": false
@@ -359,7 +321,6 @@
       {
         "url": "images/projects/landmarktrust/TLS 2.webp",
         "caption": "The tie points connecting all the 3D TLS scans together",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 9,
         "thumbnail": false
@@ -367,20 +328,12 @@
       {
         "url": "images/projects/landmarktrust/TLS 1.webp",
         "caption": "A WIP look at a 3D scan of the medieval dovecote",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 10,
         "thumbnail": false
       }
     ],
-    "links": [
-      {
-        "label": "The Landmark Trust",
-        "url": "https://www.landmarktrust.org.uk/"
-      }
-    ],
     "featured": false,
-    "summary": "A render of the laser scan data taken of the property",
     "cardCategory": "Heritage Visualisations",
     "coverCaption": "\"X-ray\" view of the ground floor of the property",
     "galleryFolder": ""
@@ -389,7 +342,6 @@
     "id": "threads-through-time",
     "title": "Threads Through Time - an immersive film",
     "subtitle": "Exploring the heritage of Yorkshire and the history of its textile industry through immersive film.",
-    "category": "Immersive Media",
     "year": "2025-2026",
     "role": "Film/Creative Technologist",
     "client": "Bradford City of Culture 2025",
@@ -400,8 +352,6 @@
       "immersive"
     ],
     "coverImage": "images/projects/threadsthroughtime/Woolsculpture.webp",
-    "coverAlt": "The \"Tower of Wool\" sculpture atop Penistone Hill",
-    "introText": "Filmed and produced 360° content for use in immersive projection cylinders, virtual tours, VR headsets, and social media.",
     "body": "“Threads Through Time” is an immersive film slated as part of Bradford 2025’s City of Culture programme, led by the Visualising Heritage team at the University of Bradford. I worked as the director and editor on the piece, using pro-grade 360° cameras, 360° action cameras, VR microphones, laser scanners, and drones to film and stitch together a fully immersive film meant for viewing in the university’s 360° projection cylinder.\n\nWe worked with local residents to showcase their art, hobbies, specialisations, and daily lives, weaving together their stories with the complicated, intertwined history of Bradford and Yorkshire. We filmed across the county with an Insta360 Titan, from a soon-to-be-demolished car park in city centre to the top of Penistone Hill on an incredibly windy, wet day. Featuring historic sites such as the Twelve Apostles stone circle and the Hirst Wood ancient woodland helped merge the themes of modernity with local heritage.\n\nI edited the 8k equirectangular footage in Adobe Premiere Pro, using After Effects to rotoscope subjects and create animations. Music was recorded in the field, with additional audio recorded by participants and obtained through an audio library. I also created my own set of automations in Photoshop, allowing me to quickly edit out tripod legs from the 360° footage. Lastly, I incorporated different types of media, from archival 2D media to renders from laser scans taken by our team.\n\nThe full piece will be shown at the University of Bradford and will be catalogued and archived as part of the broader BD25 City of Culture legacy.",
     "tools": [
       "Insta360 Titan",
@@ -423,7 +373,6 @@
       {
         "url": "images/projects/threadsthroughtime/apostles.webp",
         "caption": "12 Apostles, Yorkshire, in 360°",
-        "layout": "cs-img-equirectangular",
         "type": "360",
         "order": 1,
         "thumbnail": false
@@ -431,7 +380,6 @@
       {
         "url": "images/projects/threadsthroughtime/hirstwood.webp",
         "caption": "Filming in Hirst Wood with local families",
-        "layout": "cs-img-equirectangular",
         "type": "360",
         "order": 2,
         "thumbnail": false
@@ -439,7 +387,6 @@
       {
         "url": "images/projects/threadsthroughtime/threads.webp",
         "caption": "\"Threads\" woven on screen",
-        "layout": "cs-img-equirectangular",
         "type": "360",
         "order": 3,
         "thumbnail": false
@@ -447,7 +394,6 @@
       {
         "url": "images/projects/threadsthroughtime/oastler.webp",
         "caption": "Skateboarding in an abandoned car park in Bradford",
-        "layout": "cs-img-equirectangular",
         "type": "360",
         "order": 5,
         "thumbnail": false
@@ -455,16 +401,13 @@
       {
         "url": "images/projects/threadsthroughtime/sculpture360.webp",
         "caption": "The \"Tower of Wool\" sculpture in 360°",
-        "layout": "cs-img-landscape",
         "type": "360",
         "order": 6,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "coverCaption": "The \"Tower of Wool\" sculpture atop Penistone Hill",
-    "summary": "",
     "cardCategory": "Immersive Storytelling",
     "galleryFolder": "threadsthroughtime"
   },
@@ -472,7 +415,6 @@
     "id": "artifact-photography",
     "title": "History in Macro - Artifact Photography",
     "subtitle": "High resolution, detailed studio photos of historical artifacts taken from up close",
-    "summary": "",
     "cardCategory": "Heritage & Archaeology",
     "year": "2025",
     "role": "Lead Research Technician",
@@ -483,7 +425,6 @@
     ],
     "coverImage": "images/projects/objectphotos/Point oblique.webp",
     "coverCaption": "A neolithic arrowhead",
-    "coverAlt": "A neolithic arrowhead",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "The archaeology department at the University of Bradford has uncovered some fantastic artifacts, from Neolithic arrowheads to medieval ceramics. I wanted to take high resolution, close-up photos of these objects to document them, practice my macro + studio photography skills, and use the images/video as publicity material for the department.\n\nI used a Sony a7r IV with a variety of macro lenses, including a Sigma 105mm, a Laowa 25mm Ultra Macro, and a Laowa 24mm 2x Macro Probe lens. Objects were shot in our makeshift photo studio using widely-available lights, tripods, and turntables.\n\nTo achieve maximum detail, I used a technique called “focus stacking”, where multiple images consisting of different focal points are blended together in post-processing, creating a final output image that has the entirety of the object in perfect focus.\n\nIn addition to photos, I took videos of some of the objects as well, with my favourite being <a href=\"/project.html?id=amami-bottle\" target=\"_blank\" rel=\"noopener\">this video</a> of a glass shampoo bottle excavated in Lister Park, Bradford.",
@@ -503,7 +444,6 @@
       {
         "url": "images/projects/objectphotos/Barbed point front.webp",
         "caption": "A neolithic barbed arrowhead",
-        "layout": "cs-img-portrait",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -511,7 +451,6 @@
       {
         "url": "images/projects/objectphotos/Amber bead.webp",
         "caption": "An amber bead",
-        "layout": "cs-img-portrait",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -519,7 +458,6 @@
       {
         "url": "images/projects/objectphotos/Faceted bead side.webp",
         "caption": "A faceted bead",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -527,7 +465,6 @@
       {
         "url": "images/projects/objectphotos/Flint point BW.webp",
         "caption": "A flint arrowhead in black and white",
-        "layout": "cs-img-portrait",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -535,13 +472,11 @@
       {
         "url": "images/projects/objectphotos/Coin flat.webp",
         "caption": "An early 20th century coin",
-        "layout": "cs-img-portrait",
         "type": "image",
         "order": 6,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "objectphotos"
   },
@@ -549,7 +484,6 @@
     "id": "amami-bottle",
     "title": "Friday Nights are Amami Nights!",
     "subtitle": "Making a luxury perfume advertisement for an excavated artifact",
-    "summary": "",
     "cardCategory": "Heritage Media",
     "year": "2025",
     "role": "Lead Research Technician",
@@ -560,7 +494,6 @@
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/KTBmbJDX9UA",
     "coverCaption": "Amami WaveSet - excavated Summer 2025 in Lister Park, Bradford",
-    "coverAlt": "Amami WaveSet - excavated Summer 2025 in Lister Park, Bradford",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "In Summer 2025, the University of Bradford’s department of archaeology ran summer excavations for the public in Lister Park. One of the units managed to find a 20th century corked glass bottle containing an unidentified liquid, branded “Amami”.\n\nA bit of light research revealed that Amami was a British brand specialising in hair products, including lotions and shampoos, inspired by the Japanese pine.\n\nAlong with macro photos of the artifact, I wanted to do something more creative. I ended up filming b-roll of the bottle in Visualising Heritage’s studio, using fun lights, lenses, and compositions to create a video of the bottle in the style of a luxury perfume advertisement. Artifacts are inherently fascinating - why can’t we make them look cool as well?",
@@ -579,7 +512,6 @@
       {
         "url": "images/projects/Amami4k/20220202-DSC00620.webp",
         "caption": "The front of the bottle",
-        "layout": "cs-img-portrait",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -587,7 +519,6 @@
       {
         "url": "images/projects/Amami4k/20220202-DSC00619.webp",
         "caption": "The back of the bottle",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -595,13 +526,11 @@
       {
         "url": "images/projects/Amami4k/amamithumb.webp",
         "caption": "Amami WaveSet - Found 2025, Lister Park",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": true
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "Amami4k"
   },
@@ -609,7 +538,6 @@
     "id": "lost-treasures-egypt",
     "title": "Lost Treasures of Egypt",
     "subtitle": "Follow archaeologists as they uncover ancient tombs, temples, and treasures across Egypt.",
-    "category": "Documentary Film",
     "year": "2023–2024",
     "role": "Researcher",
     "client": "National Geographic",
@@ -619,8 +547,6 @@
       "heritage"
     ],
     "coverImage": "images/projects/losttreasuresegypt/cover.webp",
-    "coverAlt": "A still from season 5",
-    "introText": "Conducted production research and fact-checking for two National Geographic archaeology docuseries, coordinating with archaeological teams across the Middle East.",
     "body": "Lost Treasures of Egypt is a National Geographic/Windfall Films docuseries following international teams of archaeologists as they excavate some of the most incredible sites in Egypt, from massive necropolises to hidden tombs.\n\nI joined Windfall Films as a production researcher, leaning heavily on my background in archaeology to dig into the detail behind the stories we were telling. That meant extensive desk-based research into ancient Egyptian history, mythology, funerary practices, and the archaeological evidence underpinning each episode's narrative. Alongside that, I conducted archival research, trawling through field notes, sketches, and reports from 19th and 20th century Egyptologists.\n\nA significant part of my role was centred around people and logistics. I coordinated with field teams who were planning their annual excavation missions in Egypt, helping align their schedules and research priorities with the production's needs. I also communicated regularly with archaeologists and experts, who provided the scientific rigour behind each episode. Additionally, I worked extensively with museums and collections around the world, both for research purposes and to license media.\n\nI also oversaw voiceover recording with talent to ensure pronunciations and information were authentic and accurate.\n\nLastly, I fact-checked each episode in coordination with National Geographic’s editorial team in the US, ensuring our show met the rigorous standards of Nat Geo.\n\nTo see where you can watch the show, visit <a href=\"https://www.disneyplus.com/en-gb/browse/entity-788ea963-bfbd-45ad-899f-1db7c26585f1\" target=\"_blank\" rel=\"noopener\">Disney+</a> or <a href=\"https://www.natgeotv.com/za/shows/natgeo/lost-treasures-of-egypt\" target=\"_blank\" rel=\"noopener\">National Geographic</a>.",
     "tools": [
       "Premiere Pro",
@@ -638,7 +564,6 @@
       {
         "url": "images/projects/losttreasuresegypt/cover.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": true
@@ -646,7 +571,6 @@
       {
         "url": "images/projects/losttreasuresegypt/khufu.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -654,7 +578,6 @@
       {
         "url": "images/projects/losttreasuresegypt/mummytombs.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -662,7 +585,6 @@
       {
         "url": "images/projects/losttreasuresegypt/ramses.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -670,21 +592,13 @@
       {
         "url": "images/projects/losttreasuresegypt/sunkings.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
       }
     ],
-    "links": [
-      {
-        "label": "National Geographic — Lost Treasures of Egypt",
-        "url": "https://www.nationalgeographic.com/tv/shows/lost-treasures-of-egypt"
-      }
-    ],
     "featured": false,
     "coverCaption": "A still from season 5",
-    "summary": "",
     "cardCategory": "Factual TV",
     "galleryFolder": "losttreasuresegypt"
   },
@@ -692,7 +606,6 @@
     "id": "lost-treasures-bible",
     "title": "Lost Treasures of the Bible - National Geographic",
     "subtitle": "The stories from The Bible, interpreted and challenged through active archaeology in the Middle East.",
-    "summary": "",
     "cardCategory": "Factual TV",
     "year": "2024",
     "role": "Researcher",
@@ -704,7 +617,6 @@
     ],
     "coverImage": "images/projects/losttreasuresbible/babel.webp",
     "coverCaption": "A still frame from the first season of the show",
-    "coverAlt": "A still frame from the first season of the show",
     "ctaLabel": "Watch the show",
     "ctaUrl": "https://www.natgeotv.com/uk/shows/natgeo/lost-treasures-of-the-bible",
     "body": "Lost Treasures of the Bible is a National Geographic/Windfall Films docuseries following archaeological teams across the Middle East as they excavate the cities and civilisations behind the Bible's most famous stories. My research role on this series covered a wide range of disciplines, including biblical archaeology, ancient Near Eastern history and mythology, and the broader religious and cultural contexts that connect these sites to the stories people know.\n\nI relied on my background in archaeology to dig into the detail behind the stories we were telling, providing scientific rigour and deep archival research. As with Lost Treasures of Egypt, I worked closely with archaeologists and field teams, coordinated with museums and collections for research and media licensing, and fact-checked each episode against National Geographic's editorial standards.\n\nOrganising shoots across Egypt, Jordan, and Türkiye was complex enough, but several episodes required us to work in active conflict zones, including Israel and Iraq. Getting crews, archaeologists, and equipment into those regions safely demanded constant communication, careful planning, and the agility to quickly change plans if necessary.\n\nTo find out more, visit <a href=\"https://www.disneyplus.com/en-gb/browse/entity-37ae376c-0615-4162-9d09-cca49ac82557\" target=\"_blank\" rel=\"noopener\">Disney+</a> or <a href=\"https://www.natgeotv.com/uk/shows/natgeo/lost-treasures-of-the-bible\" target=\"_blank\" rel=\"noopener\">National Geographic</a>.",
@@ -722,7 +634,6 @@
       {
         "url": "images/projects/losttreasuresbible/babel.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": true
@@ -730,7 +641,6 @@
       {
         "url": "images/projects/losttreasuresbible/exodus.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -738,7 +648,6 @@
       {
         "url": "images/projects/losttreasuresbible/flood.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -746,13 +655,11 @@
       {
         "url": "images/projects/losttreasuresbible/nineveh.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "losttreasuresbible"
   },
@@ -760,7 +667,6 @@
     "id": "see-northern-wales-in-360",
     "title": "See Northern Wales in 360!",
     "subtitle": "A series of 360° videos taken across the atmospheric Northern Wales",
-    "summary": "",
     "cardCategory": "Immersive Video",
     "year": "2024",
     "role": "",
@@ -771,7 +677,6 @@
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/OgVc22158_4",
     "coverCaption": "Benar Beach",
-    "coverAlt": "Benar Beach",
     "ctaLabel": "View the full playlist",
     "ctaUrl": "https://www.youtube.com/playlist?list=PLpi-tAfRr2oD9IoPkYTod8FUhmPRgvS_i",
     "body": "Enjoy a playlist of peaceful, scenic 360° videos taken at various places in Northern Wales.\n\nI shot these in December 2024 on an Insta360 X4 and edited in Insta360 Studio.",
@@ -786,7 +691,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/xjA2WYhWfT4",
         "caption": "Cors y Gedol",
-        "layout": "cs-img-square",
         "type": "video",
         "order": 1,
         "thumbnail": false
@@ -794,7 +698,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/z5KV2Q8wtJI",
         "caption": "Cwmorthin Waterfall",
-        "layout": "cs-img-equirectangular",
         "type": "video",
         "order": 2,
         "thumbnail": false
@@ -802,7 +705,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/ocIKD94d2IQ",
         "caption": "Cwmorthin",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 3,
         "thumbnail": false
@@ -810,7 +712,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/w1a3ZlCcPTY",
         "caption": "Northern Wales - unnamed hill",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 4,
         "thumbnail": false
@@ -818,7 +719,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/uKSn0QHNGiY",
         "caption": "Tomen y Mur",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 5,
         "thumbnail": false
@@ -826,7 +726,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/3Dj4473_Pok",
         "caption": "Ducks near a pond",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 6,
         "thumbnail": false
@@ -834,7 +733,6 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/OgVc22158_4",
         "caption": "Benar Beach",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 7,
         "thumbnail": false
@@ -842,13 +740,11 @@
       {
         "url": "images/projects/wales360/thumb.webp",
         "caption": "A still from Benar Beach",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 8,
         "thumbnail": true
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "wales360"
   },
@@ -856,7 +752,6 @@
     "id": "an-avebury-story",
     "title": "An Avebury Story - a 360° interactive story",
     "subtitle": "Creating an interactive VR game set in the Neolithic stone circles at Avebury",
-    "category": "Research & XR",
     "year": "2023",
     "role": "MSc Student, Digital Archaeology",
     "client": "",
@@ -866,8 +761,6 @@
       "heritage"
     ],
     "coverImage": "images/projects/aveburystory/splashscreen.webp",
-    "coverAlt": "Splash screen for the VR experience",
-    "introText": "Practice-based MSc dissertation exploring the efficacy of VR, 360° film, and participant agency in communicating archaeology. Ranked 1st in the programme.",
     "body": "An Avebury Story is an immersive, choose-your-own-adventure VR experience I created for my Master’s dissertation in Digital Archaeology. Transport yourself to the Neolithic stone circles at Avebury, Wiltshire, where you get to choose which path to traverse and what stories to experience. Filmed on consumer-grade 360° cameras and built in Unity, An Avebury Story is optimised for Meta Quest headsets and is also playable in YouTube’s 360° mode.\n\nThe project was a form of practice-based research, where the creative process itself was the data. By designing, building, and testing the experience, I was able to assess the real affordances and limitations of using immersive media to communicate archaeology, both in theory and in practice.\n\nThe experience was shot entirely on location at Avebury using a consumer-grade 360° camera. I wrote and filmed six stories, each set at a different location within the site, covering topics ranging from a medieval murder mystery to the spiritual significance of the stones. I also featured voices from the local community and volunteers, offering perspectives outside traditional archaeology.\n\nThe editing and post-production were done in Adobe Premiere Pro and After Effects, with the interactive VR environment built in Unity using a plugin called Cutting Room, developed by Digital Creativity Labs at the University of York. Users experienced the story through a Meta Quest 2 headset, determining which path through Avebury they wanted to take.\n\nThe experience was tested with 100 participants (both in-person through VR headsets and remotely through a YouTube 360° version), followed by a detailed survey measuring immersion, presence, emotion, and engagement. The results were overwhelmingly positive, with nearly everyone saying they’d learned something and that they'd want to see a similar project at other heritage sites.\n\nBeyond the quantitative data, what the project revealed was something more fundamental: that narrative will always outperform technology. Once the novelty of VR wore off, participants were more engaged with the stories rather than the novel tech. The stories that resonated most were the ones where the format served the content, where the 360° environment added a dimension to the story that traditional film can’t recreate.\n\nBuilding An Avebury Story also surfaced real challenges around community collaboration, ownership, and representation. One participant withdrew their recorded piece after testing, raising important questions about who controls heritage narratives and how digital archaeologists navigate that responsibly.\n\nThe project demonstrated that immersive, interactive heritage storytelling is not only achievable on a modest budget, but capable of forging genuine connections between audiences and archaeology. As the tools become more accessible and the technology matures, the potential for experiences like these, built by archaeologists and for everyone, is enormous.\n\n<figure><iframe src=\"https://www.youtube.com/embed/vdGoLzcrnuk\" allowfullscreen></iframe><figcaption>Try An Avebury Story!</figcaption></figure>",
     "tools": [
       "Unity",
@@ -887,7 +780,6 @@
       {
         "url": "images/projects/aveburystory/capture.webp",
         "caption": "The Insta360 ONE X mounted on a tripod along West Kennet Avenue",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -895,7 +787,6 @@
       {
         "url": "images/projects/aveburystory/editing.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -903,7 +794,6 @@
       {
         "url": "images/projects/aveburystory/layout.webp",
         "caption": "The Cutting Room UI and node layout",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -911,7 +801,6 @@
       {
         "url": "images/projects/aveburystory/nodes.webp",
         "caption": "A breakdown of the layer node structure",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -919,7 +808,6 @@
       {
         "url": "images/projects/aveburystory/preview1.webp",
         "caption": "A preview of one of the routes in the Unity test environment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
@@ -927,7 +815,6 @@
       {
         "url": "images/projects/aveburystory/splashscreen.webp",
         "caption": "VR splash screen for An Avebury Story",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": true
@@ -935,7 +822,6 @@
       {
         "url": "images/projects/aveburystory/unitytest.webp",
         "caption": "A preview of one of the stories in the Unity test environment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 7,
         "thumbnail": false
@@ -943,7 +829,6 @@
       {
         "url": "images/projects/aveburystory/usertest.webp",
         "caption": "A participant testing out An Avebury Story in VR",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 8,
         "thumbnail": false
@@ -951,15 +836,12 @@
       {
         "url": "images/projects/aveburystory/usertest2.webp",
         "caption": "One participant experienced the story laying down, while others either sat or stood up",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 9,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
-    "summary": "",
     "cardCategory": "Immersive Storytelling",
     "coverCaption": "Splash screen for the VR experience",
     "galleryFolder": ""
@@ -968,7 +850,6 @@
     "id": "buried-treasure-york",
     "title": "How to find buried treasure in York",
     "subtitle": "A lighthearted exploration of how York’s heritage and archaeology live in the present day.",
-    "category": "Documentary Film",
     "year": "2023",
     "role": "MSc Student, Digital Archaeology",
     "client": "",
@@ -978,8 +859,6 @@
       "heritage"
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/g3jwlvQ8X1c",
-    "coverAlt": "Watch the video!",
-    "introText": "Filmed and edited dozens of videos for the Archaeology Department's social media channels, including faculty interviews and mini-documentaries.",
     "body": "This is a short film I made during my Master’s program in Digital Archaeology at the University of York. It’s a lighthearted investigation into what defines “treasure” archaeologically and ties into the history and culture of York. I filmed everything on a Sony a7iii and edited the final piece in DaVinci Resolve.",
     "tools": [
       "Sony a7iii",
@@ -997,7 +876,6 @@
       {
         "url": "images/projects/buriedtreasure/viking.webp",
         "caption": "A viking reenacter charges at me during the annual Jorvik viking festival",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": true
@@ -1005,7 +883,6 @@
       {
         "url": "images/projects/buriedtreasure/woodworking.webp",
         "caption": "A woodworker at the Viking encampment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -1013,7 +890,6 @@
       {
         "url": "images/projects/buriedtreasure/jim.webp",
         "caption": "Jim Glazzard, experimental archaeologist",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1021,7 +897,6 @@
       {
         "url": "images/projects/buriedtreasure/smithing.webp",
         "caption": "Jim crafting a metal tool at the Viking encampment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -1029,7 +904,6 @@
       {
         "url": "images/projects/buriedtreasure/emily.webp",
         "caption": "Emily North, curator at Yorkshire Museum",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -1037,7 +911,6 @@
       {
         "url": "images/projects/buriedtreasure/mysteryobject.webp",
         "caption": "A medieval mystery object. What was it used for? Nobody knows!",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
@@ -1045,7 +918,6 @@
       {
         "url": "images/projects/buriedtreasure/shambles.webp",
         "caption": "A shot of the iconic Shambles in York",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 7,
         "thumbnail": false
@@ -1053,20 +925,12 @@
       {
         "url": "images/projects/buriedtreasure/pottery.webp",
         "caption": "Ceramics being made at the Viking encampment",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 8,
         "thumbnail": false
       }
     ],
-    "links": [
-      {
-        "label": "University of York — Archaeology",
-        "url": "https://www.york.ac.uk/archaeology/"
-      }
-    ],
     "featured": false,
-    "summary": "",
     "cardCategory": "Heritage Filmmaking",
     "coverCaption": "Watch the video!"
   },
@@ -1074,7 +938,6 @@
     "id": "prehistoric-firelighting",
     "title": "Prehistoric Firelighting - Experimental Archaeology",
     "subtitle": "A short video documenting the prehistoric firestarting process.",
-    "summary": "",
     "cardCategory": "Social Media",
     "year": "2023",
     "role": "Publicity Assistant",
@@ -1086,7 +949,6 @@
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/M0V6QHP9eR0",
     "coverCaption": "The full video with Chris Woodland",
-    "coverAlt": "The full video with Chris Woodland",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "As a publicity assistant at the University of York, I produced this film documenting experimental archaeology in action. I love experimental archaeology, and believe it to be one of the most effective ways of not just communicating heritage, but also empathising with the people who came before us by trialling and testing their techniques. This video, featuring experimental archaeologist Chris Woodland, explores a prehistoric firestarting process that many neolithic and prehistoric peoples would have employed in the UK and mainland Europe.\n\nI pitched, filmed, and edited the piece, and shot it on-location at the University of York’s YEAR Centre, dedicated specifically to experimental archaeology.\n\nThe film was published through the department's social channels as part of the ongoing content program I managed during my time there.",
@@ -1104,7 +966,6 @@
       {
         "url": "images/projects/firelighting/tools.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1112,7 +973,6 @@
       {
         "url": "images/projects/firelighting/lighting.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": true
@@ -1120,7 +980,6 @@
       {
         "url": "images/projects/firelighting/kindling.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1128,7 +987,6 @@
       {
         "url": "images/projects/firelighting/fire.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -1136,13 +994,11 @@
       {
         "url": "images/projects/firelighting/watching.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "firelighting"
   },
@@ -1150,7 +1006,6 @@
     "id": "ancient-dna-lab",
     "title": "A look inside an Ancient DNA lab",
     "subtitle": "What does a bioarchaeologist and ancient geneticist do, actually?",
-    "summary": "",
     "cardCategory": "Social Media",
     "year": "2023",
     "role": "Publicity Assistant",
@@ -1162,7 +1017,6 @@
     ],
     "coverImage": "https://www.youtube-nocookie.com/embed/FuXFXX3WxGo",
     "coverCaption": "The video with Dr. Nathan Wales",
-    "coverAlt": "The video with Dr. Nathan Wales",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "Working as a publicity assistant for the University of York's Department of Archaeology, I produced this short film about the university's ancient DNA laboratory, one of the specialist research facilities within the department, along with an interview with Dr. Nathan Wales, a bioarchaeologist and ancient geneticist in the department. The piece was designed to give a general audience an accessible window into how ancient DNA analysis works and why it matters for understanding the past.\n\nI also took 360° images, video, and timelapses inside the lab, which were then passed on to the university's IT department to build an interactive walkthrough of the aDNA lab.\n\nI handled the full production from research, scripting, filming on-site in the lab, to editing. The video was published across the department's social media channels as part of a broader program of research communication content I was producing throughout my time at York.\n\nAlong with a stand-up interview with Dr. Nathan Wales, filming the b-roll involved decontaminating myself and my equipment in order to record in the highly sensitive aDNA laboratory!",
@@ -1182,7 +1036,6 @@
       {
         "url": "images/projects/adnalab/NathanWales.webp",
         "caption": "Dr. Nathan Wales",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1190,7 +1043,6 @@
       {
         "url": "images/projects/adnalab/People.webp",
         "caption": "Inside the lab",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": true
@@ -1198,7 +1050,6 @@
       {
         "url": "images/projects/adnalab/Insidethefridge.webp",
         "caption": "Inside the fridge",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1206,7 +1057,6 @@
       {
         "url": "images/projects/adnalab/Pipette.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -1214,13 +1064,11 @@
       {
         "url": "images/projects/adnalab/Whirlything.webp",
         "caption": "",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "adnalab"
   },
@@ -1237,7 +1085,6 @@
       "Immersive"
     ],
     "coverImage": "images/projects/huntingdonexhibit/Using space to navigate waypoints.webp",
-    "coverAlt": "A screenshot of the virtual museum",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "The Huntingdon Exhibit is a virtual reality museum dedicated to the excavations undertaken at the Mesolithic site of Star Carr, Yorkshire. The main room was modelled after the Huntingdon Room at King’s Manor in York, and the displays incorporate photos, video, text, audio, 3D objects, and interactive elements. The exhibit was mostly built in the now-defunct Mozilla Spoke, with some 3D modelling done in Blender. The final project was an interactive, multiplayer, multimedia digital museum that allowed users to pick up, throw, wear, and interact with the virtual artifacts.",
@@ -1255,7 +1102,6 @@
       {
         "url": "images/projects/huntingdonexhibit/Using space to navigate waypoints.webp",
         "caption": "The interior of the museum",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1263,7 +1109,6 @@
       {
         "url": "images/projects/huntingdonexhibit/Exhibit wide shot.webp",
         "caption": "A view of the main exhibit during virtual construction",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -1271,7 +1116,6 @@
       {
         "url": "images/projects/huntingdonexhibit/overhead view.webp",
         "caption": "Top view of the exhibit, including lighting and windows",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1279,15 +1123,12 @@
       {
         "url": "images/projects/huntingdonexhibit/Adding the artefacts.webp",
         "caption": "What the Mozilla Spoke builder looked like",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
-    "summary": "",
     "cardCategory": "Immersive Storytelling",
     "coverCaption": "A screenshot of the virtual museum",
     "galleryFolder": ""
@@ -1296,7 +1137,6 @@
     "id": "cnn-go-there",
     "title": "Go There - CNN",
     "subtitle": "A daily mini-doc series exploring a variety of human-centred stories, from climate change to social justice.",
-    "category": "Documentary Film",
     "year": "2019–2022",
     "role": "Producer",
     "client": "",
@@ -1305,8 +1145,6 @@
       "film"
     ],
     "coverImage": "https://player.vimeo.com/video/562834616",
-    "coverAlt": "My CNN reel from 2021",
-    "introText": "Produced 50+ mini-documentaries with a combined 60+ million views for CNN Digital's daily show covering climate change, indigenous rights, and global affairs.",
     "body": "I was a video producer on “Go There”, CNN’s daily digital news show that took viewers to a new part of the world every day, covering stories that primetime news often looked past. Our small team based in NYC published hundreds of mini-documentaries, filmed in more than 55 countries, and became one of the most watched social media news programs in the world.\n\nAs a video producer, I handled every stage of production for my pieces from pitching and research through to filming, scripting, fact-checking, and publishing. Our videos were human-centred, character-driven stories that explored a single topic, spanning climate change, social justice, international affairs, conflict, and more. I field produced multiple videos, shooting B-cam and conducting the interviews, and also worked with CNN’s global pool of correspondents and contributors to source stories from all corners of the globe.\n\nGo There ended its run having published hundreds of mini-documentaries, with my videos alone accruing a combined reach of more than 60 million views on Facebook Watch. Go There was nominated for a Shorty Award in 2020, after one of our videos that gave an inside look into the start of the Covid-19 pandemic became the most-watched news video on Facebook of all time.",
     "tools": [
       "Adobe Creative Suite",
@@ -1326,7 +1164,6 @@
       {
         "url": "https://player.vimeo.com/video/562834616",
         "caption": "My CNN reel from 2021",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 1,
         "thumbnail": false
@@ -1334,7 +1171,6 @@
       {
         "url": "https://player.vimeo.com/video/443166237",
         "caption": "The struggle for Native Americans to get water",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 2,
         "thumbnail": false
@@ -1342,21 +1178,13 @@
       {
         "url": "images/projects/cnngothere/thumbnail.webp",
         "caption": "CNN Go There promo image",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": true
       }
     ],
-    "links": [
-      {
-        "label": "CNN Digital",
-        "url": "https://edition.cnn.com"
-      }
-    ],
     "featured": false,
     "coverCaption": "My CNN reel from 2021",
-    "summary": "",
     "cardCategory": "Documentary",
     "galleryFolder": "cnngothere"
   },
@@ -1364,7 +1192,6 @@
     "id": "yellow-cab-drivers",
     "title": "Mini Doc: following NYC’s yellow cab drivers during the height of the pandemic",
     "subtitle": "A mini-documentary I produced that follows yellow cab drivers during the height of the pandemic in NYC.",
-    "summary": "",
     "cardCategory": "Documentary",
     "year": "2021",
     "role": "Producer",
@@ -1374,7 +1201,6 @@
       "film"
     ],
     "coverImage": "images/projects/yellowcab/thumb.webp",
-    "coverAlt": "",
     "ctaLabel": "Watch the video",
     "ctaUrl": "https://edition.cnn.com/2021/01/09/us/yellow-taxi-drivers-new-york-covid",
     "body": "This was the first piece I field produced for CNN Digital after Covid-19 had taken hold, and for New York's yellow cab industry, the pandemic was only another item to add to a list of rapidly growing concerns. Medallion debt, the rise of Uber and Lyft, and plummeting ridership had put immense pressure on yellow cab drivers for years. Drivers who had staked their livelihoods on medallions worth over a million dollars at their peak were now sitting on assets worth a fraction of that. The pandemic was the final blow.\n\nThis story follows three drivers whose lives were intertwined through personal loss, and the subsequent solidarity formed between them, looking through the eyes of their families, frontline activists, and industry experts.\n\nProducing this during Covid meant working under strict health protocols and keeping the crew as small as possible. Every interview required careful coordination around medical guidelines, background checks, and safety protocols. Filming inside a moving taxi with a driver added another layer of complexity, both logistically and in terms of managing risk for our subjects.\n\nI conducted the research, interviews, b-cam shooting, scripting, fact-checking, and final publication, and wrote an accompanying article for CNN.\n\n<a href=\"https://edition.cnn.com/2021/01/09/us/yellow-taxi-drivers-new-york-covid\" target=\"_blank\" rel=\"noopener\">Click here to watch the video and read the article.</a>",
@@ -1394,7 +1220,6 @@
       {
         "url": "images/projects/yellowcab/intaxi.webp",
         "caption": "Augustine Tang (Augie), yellow cab driver",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1402,7 +1227,6 @@
       {
         "url": "images/projects/yellowcab/photos.webp",
         "caption": "Augie looking at some old photos of his family",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -1410,7 +1234,6 @@
       {
         "url": "images/projects/yellowcab/richardchow.webp",
         "caption": "Richard Chow, yellow cab driver",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1418,7 +1241,6 @@
       {
         "url": "images/projects/yellowcab/wainchin.webp",
         "caption": "Wain Chin, yellow cab driver",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -1426,7 +1248,6 @@
       {
         "url": "images/projects/yellowcab/byriver.webp",
         "caption": "Richard and Wain praying by the river",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": false
@@ -1434,7 +1255,6 @@
       {
         "url": "images/projects/yellowcab/protest.webp",
         "caption": "A union protest in DC",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
@@ -1442,13 +1262,11 @@
       {
         "url": "images/projects/yellowcab/augie.webp",
         "caption": "Augie at a yellow cab protest in NYC",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 7,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "coverCaption": "",
     "galleryFolder": ""
@@ -1457,7 +1275,6 @@
     "id": "pine-ridge",
     "title": "The struggle for Native Americans to get water in South Dakota",
     "subtitle": "A story of how people from a neglected community are helping to provide their fellow tribe members access to basic resources.",
-    "summary": "",
     "cardCategory": "Documentary",
     "year": "2019",
     "role": "Producer",
@@ -1468,7 +1285,6 @@
     ],
     "coverImage": "https://player.vimeo.com/video/443166237",
     "coverCaption": "",
-    "coverAlt": "",
     "ctaLabel": "",
     "ctaUrl": "",
     "body": "This is one of my favourite stories I worked on at CNN. I produced and filmed (B-cam) this piece.\n\nFor the Oglala Lakota people on Pine Ridge Indian Reservation in South Dakota, many don’t have access to running water. The reservation is plagued with unemployment, low life expectancy and poverty, but one organization is hoping to alleviate the conditions by connecting homes to piped water for free.\n\nIn 2019, I reached out to Running Strong, a nonprofit based out of Pine Ridge who were working towards improving the general infrastructure and livelihoods of the people living on the reservation. We followed Ken Lone Elk, Running Strong’s project coordinator, and his partners as they provided support to various residents.\n\nI pitched the story, found the characters, filmed B-cam, interviewed the subjects, scripted the story, and handled the final fact-check and publishing of the video. The story was a success on Facebook Watch, with more than 4 million people watching the piece.",
@@ -1488,7 +1304,6 @@
       {
         "url": "images/projects/pineridge/takingwater.webp",
         "caption": "Residents on Pine Ridge sometimes have to collect water from a frozen creek",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1496,7 +1311,6 @@
       {
         "url": "images/projects/pineridge/markcottier.webp",
         "caption": "Mark Cottier, Pine Ridge resident with no access to piped water",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -1504,7 +1318,6 @@
       {
         "url": "images/projects/pineridge/gracerooks.webp",
         "caption": "Grace Rooks and her grandson",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1512,7 +1325,6 @@
       {
         "url": "images/projects/pineridge/ken.webp",
         "caption": "Ken Lone Elk, project coordinator for Running Strong",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 4,
         "thumbnail": false
@@ -1520,7 +1332,6 @@
       {
         "url": "images/projects/pineridge/construction.webp",
         "caption": "Running Strong contractors connecting a home to piped water",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 5,
         "thumbnail": true
@@ -1528,13 +1339,11 @@
       {
         "url": "images/projects/pineridge/dishes.webp",
         "caption": "A pile of dishes in a sink with no water",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 6,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "galleryFolder": "pineridge"
   },
@@ -1542,7 +1351,6 @@
     "id": "beme-news",
     "title": "BEME News",
     "subtitle": "A weekly desk explainer show breaking down complex topics, from human psychology to international affairs.",
-    "category": "Digital Journalism",
     "year": "2017–2019",
     "role": "Researcher",
     "client": "CNN",
@@ -1551,8 +1359,6 @@
       "film"
     ],
     "coverImage": "images/projects/bemenews/thumb.webp",
-    "coverAlt": "It's Lou!",
-    "introText": "Produced 100+ episodes of a weekly desk explainer show for CNN's BEME News YouTube channel.",
     "body": "I worked as researcher and associate producer for BEME News, an independent digital media company that was absorbed by CNN Digital. I was part of a small team producing weekly desk explainer videos covering a breadth of topics, providing deep-dives into subjects like global affairs, climate change, infrastructure, and human psychology.\n\nAt BEME, I pitched stories, conducted research, found industry experts to interview, collected and licensed stock images and archival media, and did the final fact-checking, QC’ing, subtitling, and publishing for the episodes.\n\nAlong with the desk explainer show, we also published longer field pieces where a producer would cover a story on location. For these, I helped with the research and background, editing, and fact-checking, QC, and publication.\n\nEach episode was between 10-15 minutes long and published on YouTube under the BEME News YouTube channel. <a href=\"https://www.youtube.com/@bemenews/videos\" target=\"_blank\" rel=\"noopener\">Visit the channel</a> to see the entire catalog.",
     "tools": [
       "Adobe Creative Suite",
@@ -1570,7 +1376,6 @@
       {
         "url": "images/projects/bemenews/studiostill.webp",
         "caption": "A screencap from one of our videos",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 1,
         "thumbnail": false
@@ -1578,7 +1383,6 @@
       {
         "url": "images/projects/bemenews/weed.webp",
         "caption": "Thumbnail for \"Everyone is wrong about marijuana\"",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 2,
         "thumbnail": false
@@ -1586,7 +1390,6 @@
       {
         "url": "images/projects/bemenews/studiostill2.webp",
         "caption": "Another still from a piece on bicycling",
-        "layout": "cs-img-landscape",
         "type": "image",
         "order": 3,
         "thumbnail": false
@@ -1594,16 +1397,13 @@
       {
         "url": "https://www.youtube-nocookie.com/embed/21jnPS6j8K4",
         "caption": "Saudi Arabia’s Luxury Prison For Billionaires",
-        "layout": "cs-img-landscape",
         "type": "video",
         "order": 4,
         "thumbnail": false
       }
     ],
-    "links": [],
     "featured": false,
     "coverCaption": "It's Lou!",
-    "summary": "",
     "cardCategory": "Digital Media",
     "galleryFolder": "bemenews"
   }

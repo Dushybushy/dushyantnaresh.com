@@ -562,7 +562,7 @@ function buildCard(p) {
   const thumbItem = (p.media||[]).find(m => m.thumbnail && m.type === 'image' && m.url);
   const thumbSrc  = thumbItem ? thumbItem.url : p.coverImage;
   const imgInner = thumbSrc
-    ? `<img src="${esc(thumbSrc)}" alt="${esc(p.coverAlt||p.title)}" loading="lazy">`
+    ? `<img src="${esc(thumbSrc)}" alt="${esc(p.coverCaption||p.title)}" loading="lazy">`
     : `<div class="proj-placeholder">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
           <rect x="4" y="8" width="24" height="16" rx="1" stroke="currentColor" stroke-width="1" opacity="0.4"/>
@@ -573,7 +573,7 @@ function buildCard(p) {
       </div>`;
   /* Subtitle → hover overlay. Summary → mobile-only paragraph below title. */
   const subtitleText = esc(p.subtitle || '');
-  const summaryText  = esc(p.summary || p.introText || p.subtitle || '');
+  const summaryText  = esc(p.subtitle || '');
   const el = document.createElement('div');
   el.className = 'proj-card';
   el.dataset.tags = [...new Set((p.tags||[]).map(t => t.toLowerCase().trim()).filter(Boolean))].join(',');

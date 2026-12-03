@@ -3,1343 +3,1402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects Admin — Dushyant Naresh</title>
+<title>Projects admin — Dushyant Naresh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://api.fontshare.com/v2/css?f[]=rowan@500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Radio+Canada:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --cream:    #F4EFE4;
-  --tan:      #E2D4BC;
-  --sandy:    #d2ba98;
-  --ink:      #1A1814;
-  --ink-soft: #6B6559;
-  --ink-faint:#6E665A;
-  --rule:     rgba(26,24,20,0.12);
-  --earth:    #85211C;
-  --earth-dim:rgba(133,33,28,0.08);
-  --green:    #2A6040;
-  --green-dim:rgba(42,96,64,0.1);
+  /* Site palette */
+  --page:   #DAC6AA;   /* parchment, end of the site gradient */
+  --side:   #CDB48F;   /* sidebar, a shade darker */
+  --panel:  #E6D7BF;   /* editor surface */
+  --field:  #F4EFE4;   /* inputs (site cream) */
+  --ink:    #1A1814;
+  --ink-2:  #4E463B;
+  --ink-3:  #6E6457;
+  --line:   rgba(26,24,20,0.16);
+  --line-2: rgba(26,24,20,0.28);
+  --earth:  #85211C;
+  --earth-2:#6E1A16;
+  --warn:   #7A4E00;
+  --ok:     #2A6040;
   --font-d: 'Rowan', Georgia, serif;
-  --font-b: 'Radio Canada', sans-serif;
-  --font-m: 'Roboto Mono', monospace;
+  --font-b: 'Radio Canada', system-ui, sans-serif;
+  --font-m: 'Roboto Mono', ui-monospace, monospace;
+  --topbar: 56px;
 }
-html { scroll-behavior: smooth; }
-body { background: var(--cream); color: var(--ink); font-family: var(--font-b); font-size: 16px; line-height: 1.6; min-height: 100vh; }
-a { color: inherit; text-decoration: none; }
+html { color-scheme: light; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-b); font-size: 15px; line-height: 1.5; min-height: 100vh; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--earth); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--earth); outline-offset: 2px; }
 
-/* ── TOPBAR ──────────────────────────────────────────────────── */
-.topbar {
-  position: sticky; top: 0; z-index: 100;
-  background: var(--ink); color: var(--cream);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 40px; height: 56px;
-  border-bottom: 1px solid rgba(244,239,228,0.1);
-}
-.topbar-logo { font-family: var(--font-d); font-size: 17px; font-weight: 500;}
-.topbar-logo em { font-style: normal; color: var(--sandy); }
-.topbar-title { font-family: var(--font-m); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,239,228,0.45); }
-.topbar-actions { display: flex; gap: 12px; align-items: center; }
-
-/* ── BUTTONS ─────────────────────────────────────────────────── */
+/* ── Buttons ─────────────────────────────────────────── */
 .btn {
-  font-family: var(--font-b); font-size: 12px; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 10px 22px; cursor: pointer; border: none;
-  display: inline-flex; align-items: center; gap: 8px;
-  transition: background 0.15s, color 0.15s, opacity 0.15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 0 16px; border: 1px solid var(--line-2);
+  background: var(--field); color: var(--ink); cursor: pointer;
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.btn-primary { background: var(--earth); color: var(--cream); }
-.btn-primary:hover:not(:disabled) { background: #6e1a16; }
-.btn-ghost { background: transparent; color: rgba(244,239,228,0.7); border: 1px solid rgba(244,239,228,0.2); }
-.btn-ghost:hover:not(:disabled) { background: rgba(244,239,228,0.08); color: var(--cream); }
-.btn-light { background: var(--tan); color: var(--ink); border: 1px solid var(--rule); }
-.btn-light:hover:not(:disabled) { background: var(--sandy); }
-.btn-danger { background: transparent; color: var(--earth); border: 1px solid rgba(133,33,28,0.3); }
-.btn-danger:hover:not(:disabled) { background: var(--earth); color: var(--cream); }
-.btn-sm { padding: 8px 16px; font-size: 13px; }
-.btn-icon { padding: 7px 10px; }
+.btn:hover:not(:disabled) { background: #fff; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--earth); border-color: var(--earth); color: var(--field); }
+.btn-primary:hover:not(:disabled) { background: var(--earth-2); }
+.btn-quiet { background: transparent; }
+.btn-quiet:hover:not(:disabled) { background: rgba(244,239,228,0.5); }
+.btn-quiet[aria-pressed="true"] { background: var(--ink); color: var(--field); border-color: var(--ink); }
+.btn-small { min-height: 30px; padding: 0 12px; font-size: 13px; }
+.btn-danger { color: var(--earth); border-color: rgba(133,33,28,0.4); background: transparent; }
+.btn-danger:hover:not(:disabled) { background: var(--earth); color: var(--field); }
+.text-btn { background: none; border: none; padding: 4px 2px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.text-btn:hover { color: var(--earth); }
+.text-btn.danger { color: var(--earth); }
 
-/* ── LAYOUT ──────────────────────────────────────────────────── */
-.workspace {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  min-height: calc(100vh - 56px);
+/* ── Top bar ─────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--topbar);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 24px; background: #C4A57A; border-bottom: 1px solid var(--line);
 }
+.tb-left, .tb-right { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.tb-logo { font-family: var(--font-d); font-size: 20px; color: var(--earth); white-space: nowrap; }
+.tb-status { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-status.has-errors { color: var(--earth); font-weight: 600; }
 
-/* ── SIDEBAR ─────────────────────────────────────────────────── */
-.sidebar {
-  background: var(--tan);
-  border-right: 1px solid var(--rule);
-  display: flex; flex-direction: column;
-}
-.sidebar-header {
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--rule);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.sidebar-label {
-  font-family: var(--font-m); font-size: 12px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--ink-faint);
-}
-.project-list { flex: 1; overflow-y: auto; padding: 8px 0; }
-.project-item {
-  display: flex; align-items: center; gap: 0;
-  cursor: pointer; transition: background 0.15s;
-  border-left: 3px solid transparent;
-  position: relative;
-}
-.project-item:hover { background: var(--sandy); }
-.project-item.active { background: var(--cream); border-left-color: var(--earth); }
-.project-item-drag {
-  padding: 12px 8px;
-  cursor: grab; color: var(--ink-faint); font-size: 14px;
-  flex-shrink: 0; line-height: 1;
-}
-.project-item-drag:active { cursor: grabbing; }
-.project-item-info { flex: 1; padding: 12px 12px 12px 4px; min-width: 0; }
-.project-item-title {
-  font-family: var(--font-b); font-size: 14px; font-weight: 600;
-  color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.project-item-meta {
-  font-family: var(--font-m); font-size: 13px; color: var(--ink-faint);
-  margin-top: 2px; letter-spacing: 0.04em;
-}
-.project-item-del {
-  padding: 12px 12px 12px 4px; color: var(--ink-faint);
-  opacity: 0; transition: opacity 0.15s; background: none; border: none; cursor: pointer;
-  font-size: 14px; flex-shrink: 0;
-}
-.project-item:hover .project-item-del { opacity: 1; }
-.project-item-del:hover { color: var(--earth); }
+/* ── Banner (draft restore etc.) ─────────────────────── */
+.banner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 24px; background: var(--field); border-bottom: 1px solid var(--line); font-size: 14px; }
+.banner p { flex: 1; min-width: 240px; }
 
-/* Drag state */
+/* ── Grid view ───────────────────────────────────────── */
+.grid-view { padding: 32px 40px 80px; }
+.grid-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.grid-head h1 { font-family: var(--font-d); font-weight: 500; font-size: 32px; color: var(--earth); }
+.grid-head .hint { flex: 1; min-width: 220px; }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.card {
+  position: relative; display: flex; flex-direction: column; background: var(--field);
+  border: 1px solid var(--line); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,24,20,0.14); }
+.card.dragging { opacity: 0.4; }
+.card.drop-before { box-shadow: -4px 0 0 var(--earth); }
+.card.drop-after { box-shadow: 4px 0 0 var(--earth); }
+.card-thumb { position: relative; aspect-ratio: 4 / 3; background: #E5DCCB; overflow: hidden; display: grid; place-items: center; }
+.card-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-thumb img:not([src]) { display: none; }
+.card-thumb .ph { font-size: 12px; color: var(--ink-3); }
+.card-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+.card-title { display: flex; align-items: flex-start; gap: 8px; font-family: var(--font-d); font-size: 20px; line-height: 1.2; color: var(--earth); }
+.card-title .dot { margin-top: 8px; }
+.card-summary { font-size: 14px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card-meta { margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--ink-3); }
+.card-meta strong { color: var(--earth); font-weight: 600; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-tags span { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 8px; border: 1px solid var(--line-2); color: var(--ink-2); }
+
+/* ── Edit view ───────────────────────────────────────── */
+.workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: calc(100vh - var(--topbar)); }
+.workspace.with-preview { grid-template-columns: 260px minmax(420px, 1fr) minmax(360px, 1fr); }
+
+/* Sidebar */
+.sidebar { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar)); }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; border-bottom: 1px solid var(--line); }
+.sidebar-count { font-size: 13px; color: var(--ink-2); }
+.project-list { list-style: none; overflow-y: auto; flex: 1; padding: 6px 0 24px; }
+.project-item { display: flex; align-items: stretch; border-left: 3px solid transparent; }
+.project-item.active { background: var(--panel); border-left-color: var(--earth); }
+.project-item.drop-before { box-shadow: inset 0 2px 0 var(--earth); }
+.project-item.drop-after { box-shadow: inset 0 -2px 0 var(--earth); }
 .project-item.dragging { opacity: 0.4; }
-.project-item.drag-over { border-top: 2px solid var(--earth); }
+.handle { flex-shrink: 0; display: grid; place-items: center; width: 28px; cursor: grab; color: var(--ink-3); font-size: 14px; user-select: none; }
+.handle:active { cursor: grabbing; }
+.project-btn { flex: 1; min-width: 0; text-align: left; background: none; border: none; cursor: pointer; padding: 10px 14px 10px 2px; }
+.project-item:not(.active) .project-btn:hover { background: rgba(244,239,228,0.35); }
+.project-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.project-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-sub { font-size: 12px; color: var(--ink-3); }
+.dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; }
+.dot.dirty { background: var(--ink-3); }
+.dot.error { background: var(--earth); }
 
-/* ── EDITOR PANEL ────────────────────────────────────────────── */
-.editor {
-  display: flex; flex-direction: column;
-  background: var(--cream);
-  overflow-y: auto;
+/* Editor */
+.editor { background: var(--panel); min-width: 0; }
+.editor-head {
+  position: sticky; top: var(--topbar); z-index: 20; background: var(--panel);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 20px 40px 16px; border-bottom: 1px solid var(--line);
 }
-.editor-empty {
-  flex: 1; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 16px;
-  color: var(--ink-faint);
-}
-.editor-empty-icon { font-size: 40px; opacity: 0.3; }
-.editor-empty p { font-family: var(--font-m); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+.editor-title { font-family: var(--font-d); font-size: 28px; font-weight: 500; color: var(--earth); line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+.editor-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.editor-body { padding: 32px 40px 120px; max-width: 920px; display: flex; flex-direction: column; gap: 56px; }
 
-.editor-header {
-  padding: 28px 40px 24px;
-  border-bottom: 1px solid var(--rule);
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
-  position: sticky; top: 0; background: var(--cream); z-index: 10;
-}
-.editor-header-left { min-width: 0; }
-.editor-project-title {
-  font-family: var(--font-d); font-size: 30px; font-weight: 500;
-  color: var(--ink); line-height: 1.1;
-}
-.editor-project-id {
-  font-family: var(--font-m); font-size: 12px; letter-spacing: 0.08em;
-  color: var(--ink-faint); margin-top: 4px;
-}
-.editor-header-actions { display: flex; gap: 10px; flex-shrink: 0; padding-top: 4px; }
+.section h2 { font-family: var(--font-d); font-weight: 500; font-size: 24px; color: var(--earth); }
+.section-note { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.section-body { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
-.editor-body { padding: 36px 40px 80px; display: flex; flex-direction: column; gap: 48px; }
-
-/* ── SECTIONS ────────────────────────────────────────────────── */
-.form-section {}
-.form-section-title {
-  font-family: var(--font-m); font-size: 12px; font-weight: 500;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--ink-faint); margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.form-section-title::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-
-.form-grid { display: grid; gap: 18px; }
-.form-grid-2 { grid-template-columns: 1fr 1fr; }
-.form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-
-/* ── FIELDS ──────────────────────────────────────────────────── */
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field-label {
-  font-family: var(--font-m); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink-soft);
-}
-.field-hint {
-  font-family: var(--font-b); font-size: 13px; color: var(--ink-faint);
-  margin-top: -2px;
-}
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label, .label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.hint { font-size: 13px; color: var(--ink-3); }
+.hint code { font-family: var(--font-m); font-size: 12px; }
+.msg { font-size: 13px; font-weight: 500; }
+.msg:empty { display: none; }
+.msg.error { color: var(--earth); }
+.msg.warn { color: var(--warn); }
 input[type="text"], input[type="url"], textarea, select {
-  font-family: var(--font-b); font-size: 15px; color: var(--ink);
-  background: var(--tan); border: 1px solid var(--rule);
-  padding: 12px 16px; outline: none; width: 100%;
+  width: 100%; background: var(--field); border: 1px solid var(--line-2); border-radius: 0;
+  padding: 10px 12px; font-size: 15px; outline: none; -webkit-appearance: none; appearance: none;
   transition: border-color 0.15s, background 0.15s;
-  border-radius: 0;
-  -webkit-appearance: none;
 }
-input[type="text"]:focus, input[type="url"]:focus, textarea:focus, select:focus {
-  border-color: rgba(133,33,28,0.5);
-  background: var(--cream);
-}
-textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
-textarea.tall { min-height: 160px; }
+input:focus, textarea:focus, select:focus { border-color: var(--earth); background: #fff; }
+.has-error input, .has-error textarea { border-color: var(--earth); }
+.mono, .mono input { font-family: var(--font-m); font-size: 13px; }
+textarea { resize: vertical; min-height: 96px; line-height: 1.6; }
+textarea.tall { min-height: 280px; font-family: var(--font-m); font-size: 13px; }
+select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; }
+.check { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--earth); }
+.path-row { display: flex; gap: 6px; }
+.path-row input { flex: 1; }
 
-/* Toggle */
-.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--tan); border: 1px solid var(--rule); }
-.toggle-label { font-family: var(--font-b); font-size: 15px; color: var(--ink); }
-.toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
-.toggle input { opacity: 0; width: 0; height: 0; }
-.toggle-track {
-  position: absolute; inset: 0; background: var(--sandy); cursor: pointer;
-  transition: background 0.2s; border-radius: 11px;
-}
-.toggle-track::after {
-  content: ''; position: absolute; left: 3px; top: 3px;
-  width: 16px; height: 16px; background: white; border-radius: 50%;
-  transition: transform 0.2s;
-}
-.toggle input:checked + .toggle-track { background: var(--earth); }
-.toggle input:checked + .toggle-track::after { transform: translateX(18px); }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.list-row { display: flex; gap: 6px; }
+.icon-btn { flex-shrink: 0; width: 40px; background: transparent; border: 1px solid var(--line-2); cursor: pointer; color: var(--ink-3); font-size: 13px; }
+.icon-btn:hover { color: var(--earth); border-color: var(--earth); }
 
-/* Tag chips */
-.tags-input { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; background: var(--tan); border: 1px solid var(--rule); min-height: 44px; cursor: text; }
-.tags-input:focus-within { border-color: rgba(133,33,28,0.5); background: var(--cream); }
-.tag-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--font-b); font-size: 12px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--sandy); color: var(--ink);
-  padding: 4px 10px; border-radius: 0;
-}
-.tag-chip-del { background: none; border: none; cursor: pointer; color: var(--ink-soft); font-size: 12px; padding: 0; line-height: 1; }
-.tag-chip-del:hover { color: var(--earth); }
-.tag-input-field { border: none; background: transparent; outline: none; font-family: var(--font-b); font-size: 15px; color: var(--ink); min-width: 80px; flex: 1; padding: 2px 4px; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; min-height: 44px; background: var(--field); border: 1px solid var(--line-2); cursor: text; }
+.tags:focus-within { border-color: var(--earth); background: #fff; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; background: rgba(133,33,28,0.1); color: #4A100D; font-size: 13px; font-weight: 600; }
+.tag button { background: none; border: none; cursor: pointer; width: 20px; height: 20px; color: inherit; }
+.tags input { flex: 1; min-width: 120px; border: none; background: transparent; padding: 4px; }
+.tags input:focus { background: transparent; }
 
-/* List editor (tools/methods/links) */
-.list-editor { display: flex; flex-direction: column; gap: 4px; }
-.list-item { display: flex; align-items: center; gap: 6px; }
-.list-item input { flex: 1; }
-.list-item-del { background: none; border: 1px solid var(--rule); padding: 10px 12px; cursor: pointer; color: var(--ink-faint); font-size: 14px; transition: color 0.15s, border-color 0.15s; flex-shrink: 0; }
-.list-item-del:hover { color: var(--earth); border-color: rgba(133,33,28,0.3); }
-.list-add { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-family: var(--font-b); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--earth); background: none; border: 1px dashed rgba(133,33,28,0.3); padding: 9px 16px; cursor: pointer; transition: background 0.15s; width: 100%; }
-.list-add:hover { background: var(--earth-dim); }
+.drop { border: 1.5px dashed var(--line-2); background: rgba(244,239,228,0.4); padding: 18px; text-align: center; font-size: 14px; color: var(--ink-2); transition: border-color 0.15s, background 0.15s; }
+.drop.over { border-color: var(--earth); background: rgba(133,33,28,0.06); }
+.drop .text-btn { font-size: 14px; }
 
-/* Gallery items */
-.gallery-item {
-  border: 1px solid var(--rule); background: var(--tan);
-  padding: 16px; display: flex; flex-direction: column; gap: 12px;
-  position: relative;
-}
-.gallery-item-header { display: flex; align-items: center; justify-content: space-between; }
-.gallery-item-num { font-family: var(--font-m); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
-.gallery-item-del { background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 16px; padding: 0; transition: color 0.15s; }
-.gallery-item-del:hover { color: var(--earth); }
-.gallery-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Cover */
+.cover { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.frame { background: #fff; padding: 8px 8px 10px; box-shadow: 0 2px 10px rgba(26,24,20,0.12); }
+.frame-media { position: relative; aspect-ratio: 4 / 3; background: #E5DCCB; overflow: hidden; display: grid; place-items: center; }
+.frame-media.is-video { aspect-ratio: 16 / 9; }
+.frame-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame-media img:not([src]) { display: none; }
+.frame-media .ph { font-size: 12px; color: var(--ink-3); padding: 8px; text-align: center; }
+.frame-caption { font-family: var(--font-m); font-size: 11px; color: var(--ink-2); padding-top: 8px; min-height: 1.5em; overflow-wrap: anywhere; }
+.cover-side { display: flex; flex-direction: column; gap: 10px; }
 
-/* ── GALLERY ITEM DROP ZONE ──────────────────────────────────── */
-.gallery-item-dropzone {
-  border: 2px dashed var(--rule); padding: 14px;
-  text-align: center; cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  position: relative; margin-bottom: 10px;
-}
-.gallery-item-dropzone:hover, .gallery-item-dropzone.drag-over {
-  border-color: var(--earth); background: rgba(133,33,28,0.04);
-}
-.gallery-item-dropzone input[type="file"] {
-  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-}
-.gallery-item-dropzone-label {
-  font-family: var(--font-m); font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink-faint); pointer-events: none;
-}
-.gallery-item-dropzone-label span { color: var(--earth); }
-.gallery-item-thumb { width: 100%; max-height: 120px; object-fit: contain; display: none; margin-bottom: 8px; }
+/* Media items */
+.media-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.media-item { display: grid; grid-template-columns: 28px 120px minmax(0, 1fr); gap: 14px; padding: 14px 14px 14px 4px; background: rgba(244,239,228,0.45); border: 1px solid var(--line); }
+.media-item.drop-before { box-shadow: 0 -3px 0 var(--earth); }
+.media-item.drop-after { box-shadow: 0 3px 0 var(--earth); }
+.media-item.dragging { opacity: 0.4; }
+.media-item.over { border-color: var(--earth); }
+.media-item .handle { align-self: start; padding-top: 8px; }
+.thumb { position: relative; width: 120px; aspect-ratio: 4 / 3; background: #E5DCCB; display: grid; place-items: center; overflow: hidden; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb img:not([src]) { display: none; }
+.thumb .ph { font-size: 12px; color: var(--ink-3); text-align: center; padding: 4px; }
+.media-fields { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.media-opts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.media-opts select { width: auto; padding-top: 6px; padding-bottom: 6px; }
+.media-opts .spacer { flex: 1; }
 
- ────────────────────────────────────────────── */
+/* Preview */
+.preview { position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar)); display: flex; flex-direction: column; background: #B89B74; border-left: 1px solid var(--line); min-width: 0; }
+.preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.preview-bar .hint { color: var(--ink-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); }
+.seg button { border: none; background: transparent; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--field); }
+.preview-stage { position: relative; flex: 1; overflow: hidden; }
+.preview-stage iframe { position: absolute; top: 0; left: 0; border: 0; background: #DAC6AA; transform-origin: 0 0; }
+
+/* Start screen (only when projects.json can't be loaded automatically) */
+.start { position: fixed; inset: 0; z-index: 100; background: var(--page); display: grid; place-items: center; padding: 24px; }
+.start-card { width: min(540px, 100%); display: flex; flex-direction: column; gap: 16px; }
+.start h1 { font-family: var(--font-d); font-weight: 500; font-size: 40px; color: var(--earth); line-height: 1.1; }
+.start p { color: var(--ink-2); }
+.start-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.start-error { color: var(--earth); font-weight: 500; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; z-index: 200; background: rgba(26,24,20,0.45); display: grid; place-items: center; padding: 24px; }
+.modal-box { width: min(500px, 100%); background: var(--panel); padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.modal-box h3 { font-family: var(--font-d); font-weight: 500; font-size: 22px; color: var(--earth); }
+.modal-box p { color: var(--ink-2); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+/* Toast */
 .toast {
-  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
-  background: var(--ink); color: var(--cream);
-  font-family: var(--font-m); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 12px 24px; z-index: 999;
-  transition: transform 0.3s ease;
-  display: flex; align-items: center; gap: 10px;
-  white-space: nowrap;
+  position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%, 160%);
+  display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 32px);
+  padding: 12px 18px; background: var(--ink); color: var(--field); font-size: 14px;
+  transition: transform 0.25s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.25);
 }
-.toast.show { transform: translateX(-50%) translateY(0); }
-.toast.success { background: var(--green); }
+.toast.show { transform: translate(-50%, 0); }
+.toast.ok { background: var(--ok); }
 .toast.error { background: var(--earth); }
+.toast button { background: none; border: 1px solid rgba(244,239,228,0.5); color: inherit; padding: 4px 10px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 
-/* ── SAVE PANEL ──────────────────────────────────────────────── */
-.save-panel {
-  position: fixed; bottom: 0; right: 0;
-  width: calc(100% - 280px);
-  background: var(--cream); border-top: 1px solid var(--rule);
-  padding: 16px 40px;
-  display: flex; align-items: center; justify-content: space-between;
-  z-index: 50;
+@media (max-width: 1100px) {
+  .workspace, .workspace.with-preview { grid-template-columns: 220px minmax(0, 1fr); }
+  .workspace.with-preview .preview { grid-column: 1 / -1; position: relative; top: 0; height: 80vh; }
 }
-.save-panel-hint { font-family: var(--font-m); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
-
-/* ── LOAD SCREEN ─────────────────────────────────────────────── */
-.load-overlay {
-  position: fixed; inset: 0; background: var(--cream);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  z-index: 500;
+@media (max-width: 760px) {
+  .workspace, .workspace.with-preview { grid-template-columns: 1fr; }
+  .sidebar { position: relative; top: 0; height: auto; max-height: 40vh; }
+  .grid-view, .editor-head, .editor-body { padding-left: 20px; padding-right: 20px; }
+  .grid-2, .cover { grid-template-columns: 1fr; }
+  .media-item { grid-template-columns: 28px minmax(0, 1fr); }
+  .media-item .thumb, .media-item .media-fields { grid-column: 2; }
+  .tb-status { display: none; }
 }
-.load-overlay.hidden { display: none; }
-.load-title { font-family: var(--font-d); font-size: 28px; font-weight: 500; color: var(--ink); }
-.load-sub { font-family: var(--font-m); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
-.load-error { font-family: var(--font-b); font-size: 13px; color: var(--earth); max-width: 400px; text-align: center; line-height: 1.6; }
-
-/* Snippet generator */
-.snippet-bar {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-}
-.snippet-btn {
-  font-family: var(--font-b); font-size: 12px; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--tan); color: var(--ink-soft);
-  border: 1px solid var(--rule); padding: 8px 14px; cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-  display: inline-flex; align-items: center; gap: 7px;
-}
-.snippet-btn:hover { background: var(--sandy); color: var(--ink); }
-.snippet-modal {
-  display: none; position: fixed; inset: 0; z-index: 600;
-  background: rgba(26,24,20,0.5); align-items: center; justify-content: center;
-}
-.snippet-modal.open { display: flex; }
-.snippet-dialog {
-  background: var(--cream); padding: 28px 32px 32px; width: 480px; max-width: 95vw;
-  display: flex; flex-direction: column; gap: 16px;
-}
-.snippet-dialog-title {
-  font-family: var(--font-d); font-size: 22px; font-weight: 500; color: var(--ink);
-}
-.snippet-dialog-hint {
-  font-family: var(--font-b); font-size: 13px; color: var(--ink-faint); margin-top: -8px;
-}
-.snippet-dialog .field { display: flex; flex-direction: column; gap: 6px; }
-.snippet-dialog .field-label { font-family: var(--font-m); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
-.snippet-dialog input[type="text"], .snippet-dialog input[type="url"] {
-  font-family: var(--font-b); font-size: 15px; color: var(--ink);
-  background: var(--tan); border: 1px solid var(--rule);
-  padding: 10px 14px; outline: none; width: 100%; border-radius: 0;
-}
-.snippet-dialog input:focus { border-color: rgba(133,33,28,0.5); background: var(--cream); }
-.snippet-dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
-.snippet-output {
-  font-family: var(--font-m); font-size: 12px; color: var(--ink-soft);
-  background: var(--tan); border: 1px solid var(--rule);
-  padding: 10px 14px; word-break: break-all; line-height: 1.6;
-  display: none;
-}
-.snippet-output.visible { display: block; }
-.snippet-copy-hint {
-  font-family: var(--font-b); font-size: 12px; color: var(--earth);
-  display: none;
-}
-.snippet-copy-hint.visible { display: block; }
-
-
-/* ── GALLERY DROP ZONE ───────────────────────────────────────── */
-.g-file-row {
-  display: flex; align-items: center; gap: 8px;
-  grid-column: span 2;
-}
-.g-dropzone {
-  border: 1.5px dashed var(--rule); background: var(--cream);
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column; gap: 6px;
-  padding: 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
-  text-align: center; flex: 1; min-height: 72px; position: relative;
-}
-.g-dropzone:hover, .g-dropzone.drag-over {
-  border-color: var(--earth); background: rgba(133,33,28,0.04);
-}
-.g-dropzone input[type=file] {
-  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-  padding: 0; border: none; background: none;
-}
-.g-dropzone-label {
-  font-family: var(--font-m); font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink-faint); pointer-events: none;
-}
-.g-dropzone-sub {
-  font-family: var(--font-b); font-size: 12px; color: var(--ink-faint);
-  pointer-events: none;
-}
-.g-thumb-preview {
-  width: 64px; height: 64px; flex-shrink: 0;
-  object-fit: cover; display: none; border: 1px solid var(--rule);
-}
-.g-thumb-preview.visible { display: block; }
+@media (prefers-reduced-motion: reduce) { .toast, .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
 <body>
 
-<!-- Load overlay -->
-<div class="load-overlay" id="loadOverlay">
-  <div class="load-title">Dushyant <em style="font-style: normal;color:var(--sandy)">Naresh</em></div>
-  <div class="load-sub">Projects Admin</div>
-  <div class="load-error" id="loadError" style="display:none"></div>
-  <button class="btn btn-light" id="loadBtn" onclick="loadFromFile()" style="margin-top:8px">
-    Load projects.json
-  </button>
-  <input type="file" id="fileInput" accept=".json" style="display:none" onchange="onFileChosen(event)">
-</div>
-
-<!-- Topbar -->
-<div class="topbar">
-  <div style="display:flex;align-items:center;gap:24px">
-    <div class="topbar-logo">Dushyant <em>Naresh</em></div>
-    <div class="topbar-title">Projects Admin</div>
+<header class="topbar">
+  <div class="tb-left">
+    <span class="tb-logo">Projects admin</span>
+    <button class="btn btn-quiet btn-small" id="gridToggle" aria-pressed="true" type="button">All projects</button>
   </div>
-  <div class="topbar-actions">
-    <button class="btn btn-ghost btn-sm" onclick="loadFromFile()">↑ Load new file</button>
-    <button class="btn btn-primary btn-sm" id="saveBtn" onclick="saveToFile()" disabled>↓ Save projects.json</button>
+  <div class="tb-right">
+    <span class="tb-status" id="saveStatus" role="status"></span>
+    <button class="btn btn-quiet btn-small" id="previewToggle" aria-pressed="false" type="button" hidden>Preview</button>
+    <button class="btn btn-primary" id="saveBtn" type="button" disabled>Save projects.json</button>
   </div>
-</div>
+</header>
 
-<!-- Workspace -->
-<div class="workspace">
+<div class="banner" id="banner" hidden></div>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
-    <div class="sidebar-header">
-      <div class="sidebar-label" id="projectCount">0 projects</div>
-      <button class="btn btn-light btn-sm" onclick="newProject()">+ New</button>
+<!-- Grid view: every project as a card; drag to reorder, click to edit -->
+<section class="grid-view" id="gridView" aria-labelledby="gridTitle">
+  <div class="grid-head">
+    <h1 id="gridTitle">All projects</h1>
+    <p class="hint">Click a project to edit it. Drag cards to change the order they appear on the site (or focus a card and use Alt + arrow keys).</p>
+    <button class="btn btn-small" type="button" data-new>New project</button>
+  </div>
+  <ol class="cards" id="cards"></ol>
+</section>
+
+<!-- Edit view -->
+<main class="workspace" id="workspace" hidden>
+  <nav class="sidebar" aria-label="Projects">
+    <div class="sidebar-head">
+      <span class="sidebar-count" id="projectCount"></span>
+      <button class="btn btn-small" type="button" data-new>New project</button>
     </div>
-    <div class="project-list" id="projectList"></div>
-  </div>
-
-  <!-- Editor -->
-  <div class="editor" id="editor">
-    <div class="editor-empty" id="editorEmpty">
-      <div class="editor-empty-icon">⬡</div>
-      <p>Select a project to edit</p>
-    </div>
-    <div id="editorForm" style="display:none; flex-direction:column;">
-      <!-- Editor header -->
-      <div class="editor-header">
-        <div class="editor-header-left">
-          <div class="editor-project-title" id="formHeading">—</div>
-          <div class="editor-project-id" id="formId">id: —</div>
-        </div>
-        <div class="editor-header-actions">
-          <button class="btn btn-danger btn-sm" onclick="deleteProject()">Delete project</button>
-        </div>
+    <ol class="project-list" id="projectList"></ol>
+  </nav>
+  <section class="editor" id="editor" aria-label="Project editor"></section>
+  <aside class="preview" id="previewPane" aria-label="Page preview" hidden>
+    <div class="preview-bar">
+      <span class="hint">Unsaved changes show here as you type.</span>
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-pv="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-pv="phone" aria-pressed="false">Phone</button>
       </div>
+    </div>
+    <div class="preview-stage" id="previewStage"><iframe id="previewFrame" title="Project page preview"></iframe></div>
+  </aside>
+</main>
 
-      <!-- Form body -->
-      <div class="editor-body">
-
-        <!-- ── IDENTITY ── -->
-        <div class="form-section">
-          <div class="form-section-title">Identity</div>
-          <div class="form-grid">
-            <div class="field">
-              <label class="field-label">Title</label>
-              <input type="text" id="f-title" oninput="onTitleInput()" placeholder="Project title">
-            </div>
-            <div class="field">
-              <label class="field-label">Subtitle <span style="opacity:0.5;font-size:0.9em">— italic tagline</span></label>
-              <input type="text" id="f-subtitle" placeholder="One sentence summary">
-            </div>
-            <div class="field">
-              <label class="field-label">Tags</label>
-              <div class="field-hint">Press Enter or comma to add</div>
-              <div class="tags-input" id="tags-input" onclick="focusTagInput()">
-                <input class="tag-input-field" id="tag-field" placeholder="e.g. Heritage" onkeydown="onTagKey(event)">
-              </div>
-            </div>
-            <div class="field">
-              <label class="field-label">Slug (ID) <span style="opacity:0.5;font-size:0.9em">— used in URLs: project.html?id=<strong id="slugPreview">…</strong></span></label>
-              <div class="field-hint">Only change this if you want to break existing links intentionally</div>
-              <input type="text" id="f-id" placeholder="e.g. fountains-abbey-ar">
-            </div>
-            <div class="field">
-              <label class="field-label">Card summary <span style="opacity:0.5;font-size:0.9em">— shown on projects page. Falls back to Subtitle if blank</span></label>
-              <input type="text" id="f-summary" placeholder="Short description for the project card">
-            </div>
-            <div class="field">
-              <label class="field-label">Card category <span style="opacity:0.5;font-size:0.9em">— shown on projects page</span></label>
-              <input type="text" id="f-cardCategory" placeholder="e.g. Heritage &amp; XR · 2024">
-            </div>
-            <div class="field">
-              <label class="field-label">Featured</label>
-              <div class="toggle-row">
-                <span class="toggle-label">Show on homepage</span>
-                <label class="toggle">
-                  <input type="checkbox" id="f-featured">
-                  <span class="toggle-track"></span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── HERO MEDIA ── -->
-        <div class="form-section">
-          <div class="form-section-title">Hero Media</div>
-          <div class="form-grid">
-            <div class="field">
-              <label class="field-label">Cover image or embed URL</label>
-              <div class="field-hint">Image path, or YouTube/Vimeo embed URL</div>
-              <input type="url" id="f-coverImage" placeholder="images/hero.jpg  or  https://youtube.com/embed/…">
-            </div>
-            <div class="field">
-              <label class="field-label">Hero image caption <span style="opacity:0.5;font-size:0.9em">— shown on polaroid &amp; lightbox</span></label>
-              <input type="text" id="f-coverCaption" placeholder="e.g. Cors y Gedol burial chamber">
-            </div>
-            <div class="field">
-              <label class="field-label">Cover crop <span style="opacity:0.5;font-size:0.9em">— which part of the image stays in frame</span></label>
-              <div class="field-hint">Leave blank for centre. Use top, bottom, left, right, or a position like 50% 30% (across, down)</div>
-              <input type="text" id="f-coverPosition" placeholder="center">
-            </div>
-          </div>
-        </div>
-
-        <!-- ── CTA ── -->
-        <div class="form-section">
-          <div class="form-section-title">CTA Button <span style="opacity:0.5;font-size:0.85em;letter-spacing:0;text-transform:none;font-family:var(--font-b)">— optional, both fields required to show</span></div>
-          <div class="form-grid form-grid-2">
-            <div class="field">
-              <label class="field-label">Button label</label>
-              <input type="text" id="f-ctaLabel" placeholder="e.g. View full project">
-            </div>
-            <div class="field">
-              <label class="field-label">Button URL</label>
-              <input type="url" id="f-ctaUrl" placeholder="https://…">
-            </div>
-          </div>
-        </div>
-
-        <!-- ── BODY TEXT ── -->
-        <div class="form-section">
-          <div class="form-section-title">Body Text</div>
-          <div class="form-grid">
-            <div class="field">
-              <label class="field-label">Body text</label>
-              <div class="field-hint">Separate paragraphs with a blank line. Shown full-width below tools.</div>
-              <textarea class="tall" id="f-body" placeholder="Main project description…&#10;&#10;Second paragraph…"></textarea>
-              <div class="snippet-bar">
-                <button class="snippet-btn" onclick="openSnippet('link')" type="button">
-                  ↗ Link
-                </button>
-                <button class="snippet-btn" onclick="openSnippet('youtube')" type="button">
-                  ▶ YouTube embed
-                </button>
-                <button class="snippet-btn" onclick="openSnippet('vimeo')" type="button">
-                  ▶ Vimeo embed
-                </button>
-                <button class="snippet-btn" onclick="openSnippet('image')" type="button">
-                  ◻ Image embed
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── TOOLS & METHODS ── -->
-        <div class="form-section">
-          <div class="form-section-title">Tools &amp; Methods</div>
-          <div class="form-grid form-grid-2">
-            <div class="field">
-              <label class="field-label">Tools</label>
-              <div class="list-editor" id="tools-list"></div>
-              <button class="list-add" onclick="addListItem('tools-list', 'tool')">+ Add tool</button>
-            </div>
-            <div class="field">
-              <label class="field-label">Methods</label>
-              <div class="list-editor" id="methods-list"></div>
-              <button class="list-add" onclick="addListItem('methods-list', 'method')">+ Add method</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── PROJECT METADATA ── -->
-        <div class="form-section">
-          <div class="form-section-title">Project Metadata <span style="opacity:0.5;font-size:0.85em;letter-spacing:0;text-transform:none;font-family:var(--font-b)">— all optional</span></div>
-          <div class="form-grid form-grid-2">
-            <div class="field">
-              <label class="field-label">Year</label>
-              <input type="text" id="f-year" placeholder="2024">
-            </div>
-            <div class="field">
-              <label class="field-label">Role</label>
-              <input type="text" id="f-role" placeholder="e.g. Lead Producer">
-            </div>
-            <div class="field">
-              <label class="field-label">Client</label>
-              <input type="text" id="f-client" placeholder="e.g. National Trust">
-            </div>
-            <div class="field">
-              <label class="field-label">Institution</label>
-              <input type="text" id="f-institution" placeholder="e.g. University of Bradford">
-            </div>
-          </div>
-        </div>
-
-        <!-- ── GALLERY ── -->
-        <div class="form-section">
-          <div class="form-section-title">Gallery</div>
-          <div class="field" style="margin-bottom:16px">
-            <label class="field-label">Images subfolder <span style="opacity:0.5;font-size:0.85em;letter-spacing:0;text-transform:none;font-family:var(--font-b)">— set once per project, e.g. <code>parm</code> → files go to <code>images/projects/parm/</code></span></label>
-            <input type="text" id="f-gallery-folder" placeholder="e.g. parm (leave blank for images/projects/)" oninput="markDirty()">
-          </div>
-          <div id="gallery-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-          <button class="list-add" onclick="addGalleryItem()" style="margin-top:10px">+ Add media item</button>
-        </div>
-
-      </div><!-- /editor-body -->
-    </div><!-- /editorForm -->
-  </div><!-- /editor -->
-</div><!-- /workspace -->
-
-<!-- Save panel (only visible when a project is open) -->
-<div class="save-panel" id="savePanel" style="display:none">
-  <div class="save-panel-hint" id="savePanelHint">Unsaved changes</div>
-  <div style="display:flex;gap:10px">
-    <button class="btn btn-light btn-sm" onclick="revertProject()">Revert</button>
-    <button class="btn btn-primary btn-sm" onclick="applyAndSave()">Apply &amp; save ↓</button>
+<div class="start" id="start" hidden>
+  <div class="start-card">
+    <h1>Projects admin</h1>
+    <p>projects.json couldn’t be loaded automatically. Open this page through your local server (for example VS Code Live Server) and it loads by itself, or load the file here.</p>
+    <div class="start-actions"><button class="btn btn-primary" type="button" id="loadBtn">Load projects.json</button></div>
+    <p class="start-error" id="startError" hidden></p>
   </div>
 </div>
 
-<!-- Toast -->
-<div class="toast" id="toast"></div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="filePicker" hidden>
+<datalist id="tagSuggestions"></datalist>
 
 <script>
-// ── One-time event delegation for dirty state ───────────────
-document.addEventListener('DOMContentLoaded', function() {
-  document.getElementById('editorForm').addEventListener('input', function(e) {
-    if (e.target.closest('#editorForm')) markDirty();
-  });
-  // Use 'change' only for checkboxes and selects, via delegation
-  // Exclude gallery-item selects — they use inline onchange to avoid double-fire
-  document.getElementById('editorForm').addEventListener('change', function(e) {
-    if (e.target.closest('.gallery-item')) return;
-    if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') markDirty();
-  });
-});
+'use strict';
 
-// ── State ────────────────────────────────────────────────────
-var projects = [];
-var activeIndex = -1;
-var dirty = false;
+/* ════════════════════════════════════════════════════════════
+   HOW SAVING AND IMAGES WORK
+   • projects.json is read from the local server when the page opens.
+   • Saving downloads a new projects.json; you move it into the site
+     folder, replacing the old one. Git history is the backup.
+   • Images are never written by this page. optimise_photos.py turns
+     <hi-res folder>/images/projects/<folder>/<name>.jpg into
+     images/projects/<folder>/<name>.webp; choosing or dropping a photo
+     here just fills in that .webp path and checks the file exists.
+   ════════════════════════════════════════════════════════════ */
+const DRAFT_KEY   = 'projectAdmin.draft.v2';
+const PREVIEW_KEY = 'projectAdmin.preview.v2';
+const IMG_ROOT    = 'images/projects';
+const IMG_EXT     = '.webp';   // what optimise_photos.py outputs
+const SCRIPT_NAME = 'optimise_photos.py';
+// Fields nothing on the site reads any more; dropped on save
+const DEPRECATED_PROJECT_KEYS = ['links', 'category', 'summary', 'introText', 'coverAlt'];
+const DEPRECATED_MEDIA_KEYS   = ['layout', 'alt'];
+// Every project gets these keys; OPTIONAL ones are only written when filled in
+const PROJECT_KEYS = ['id','title','subtitle','cardCategory','year','role','client','institution','tags','coverImage','coverCaption','coverPosition','ctaLabel','ctaUrl','body','tools','methods','galleryFolder','media','featured'];
+const OPTIONAL_PROJECT_KEYS = new Set(['coverPosition']);
+const MEDIA_KEYS = ['url','caption','type','order','thumbnail'];
+const OPTIONAL_MEDIA_KEYS = new Set();
 
-// ── Load ─────────────────────────────────────────────────────
-function loadFromFile() {
-  document.getElementById('fileInput').click();
+/* ════════════════════════════════════════════════════════════
+   STATE
+   One working copy of projects.json lives in `projects`. The form is
+   drawn from it and every edit is written straight back to it.
+   ════════════════════════════════════════════════════════════ */
+let baseText = '';         // projects.json as loaded (what's in the site folder)
+let pendingText = null;    // last downloaded version, until it's in the site folder
+let projects = [];         // working copy; each has _uid, _savedId
+let savedMap = new Map();  // saved id -> JSON of the saved version
+let savedAll = '';         // serialised saved file, for "anything changed?"
+let currentUid = null;     // null = grid view
+let uidSeq = 0;
+const fileState = new Map();  // local path -> true | false | 'pending'
+const canCheckFiles = location.protocol.startsWith('http');
+
+/* ════════════════════════════════════════════════════════════
+   SMALL HELPERS
+   ════════════════════════════════════════════════════════════ */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const newUid = () => 'u' + (++uidSeq);
+const current = () => projects.find(p => p._uid === currentUid) || null;
+const fieldId = path => 'f-' + path.replace(/\./g, '-');
+function getPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function setPath(obj, path, val) {
+  const keys = path.split('.'); const last = keys.pop();
+  const target = keys.reduce((o, k) => o[k], obj);
+  target[last] = val;
+}
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function slugify(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
+function timeAgo(ts) {
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+  const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
+  return new Date(ts).toLocaleString();
+}
+const titleOf = p => String(p.title || '').trim() || 'Untitled project';
+
+/* Links ─ YouTube / Vimeo in any form become the embed link the page needs */
+function ytId(url) { const m = String(url || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
+function vimeoId(url) { const m = String(url || '').match(/vimeo\.com\/(?:video\/)?(\d+)/); return m ? m[1] : null; }
+function toEmbed(url) {
+  const u = String(url || '').trim();
+  const y = ytId(u); if (y) return 'https://www.youtube-nocookie.com/embed/' + y;
+  const v = vimeoId(u); if (v) return 'https://player.vimeo.com/video/' + v;
+  return u;
+}
+const isVideoUrl = u => !!(ytId(u) || vimeoId(u));
+const toEmbedIfVideo = u => isVideoUrl(u) ? toEmbed(u) : u;
+const isLocalPath = u => !!u && !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u);
+function thumbSrc(url) {
+  url = String(url || '').trim();
+  if (!url) return null;
+  const y = ytId(url); if (y) return `https://img.youtube.com/vi/${y}/hqdefault.jpg`;
+  return isVideoUrl(url) ? null : url;
 }
 
-function onFileChosen(e) {
-  var file = e.target.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      projects = JSON.parse(ev.target.result.replace(/^\uFEFF/, ''));
-      document.getElementById('loadOverlay').classList.add('hidden');
-      document.getElementById('saveBtn').disabled = false;
-      renderSidebar();
-      showToast('Loaded ' + projects.length + ' projects', 'success');
-    } catch(err) {
-      showError('Invalid JSON file. Please check the file and try again.');
+/* ════════════════════════════════════════════════════════════
+   IMAGES — paths only; files come from optimise_photos.py
+   ════════════════════════════════════════════════════════════ */
+/* Folder for a project's images: the one set, or the one its files already use */
+function folderFor(p) {
+  const set = String(p.galleryFolder || '').trim().replace(/^\/+|\/+$/g, '');
+  if (set) return set;
+  const paths = [p.coverImage, ...(p.media || []).map(m => m.url)].filter(isLocalPath);
+  for (const u of paths) { const m = String(u).match(/^images\/projects\/([^/]+)\//); if (m) return m[1]; }
+  return slugify(p.id || p.title).replace(/-/g, '') || 'misc';
+}
+/* A picked photo (hi-res original or the compressed copy) -> its site path */
+function sitePathFor(fileName, p) {
+  const dot = fileName.lastIndexOf('.');
+  const stem = dot > 0 ? fileName.slice(0, dot) : fileName;
+  const folder = folderFor(p);
+  if (!String(p.galleryFolder || '').trim()) {
+    p.galleryFolder = folder;
+    const input = $('#' + fieldId('galleryFolder')); if (input) input.value = folder;
+  }
+  return `${IMG_ROOT}/${folder}/${stem}${IMG_EXT}`;
+}
+async function pathsFromFiles(files, p) {
+  const images = files.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|tiff?|bmp|webp|heic)$/i.test(f.name));
+  if (images.length < files.length) toast('Only photos can be added here. Add videos as a YouTube or Vimeo link.', 'error');
+  const paths = images.map(f => sitePathFor(f.name, p));
+  const missing = [];
+  for (const path of paths) { fileState.delete(path); if ((await fileExists(path)) === false) missing.push(path); fileState.set(path, !missing.includes(path)); }
+  if (missing.length) {
+    toast(`${missing.length === 1 ? missing[0].split('/').pop() + ' isn’t' : missing.length + ' photos aren’t'} in ${IMG_ROOT}/${folderFor(p)}/ yet. Run ${SCRIPT_NAME}, and the warning clears.`, 'error', null, 9000);
+  }
+  return paths;
+}
+async function fileExists(path) {
+  if (!canCheckFiles) return null; // can't tell
+  try { return (await fetch(encodeURI(path), { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) { return null; }
+}
+function checkPath(path) {
+  if (!isLocalPath(path) || fileState.has(path)) return;
+  fileState.set(path, 'pending');
+  fileExists(path).then(ok => { fileState.set(path, ok); refreshIssues(); });
+}
+/* Recheck missing files when you come back to the tab (e.g. after running the script) */
+function recheckMissing() {
+  let any = false;
+  fileState.forEach((v, k) => { if (v === false) { fileState.delete(k); any = true; } });
+  if (!any) return;
+  refreshIssues();
+  if (currentUid) { renderMedia(); updateCover(true); } else renderGrid();
+}
+
+/* ════════════════════════════════════════════════════════════
+   CLEANING / SERIALISING
+   Keeps each project's existing key order so saved diffs stay small,
+   keeps any field the admin doesn't know about, drops deprecated ones.
+   ════════════════════════════════════════════════════════════ */
+function normTags(tags) { return [...new Set((tags || []).map(t => String(t).toLowerCase().trim()).filter(Boolean))]; }
+
+function cleanMedia(m, i) {
+  const out = {};
+  const val = k => {
+    switch (k) {
+      case 'url': return toEmbedIfVideo(String(m.url || '').trim());
+      case 'type': return ['image', 'video', '360'].includes(m.type) ? m.type : 'image';
+      case 'order': return i + 1;
+      case 'thumbnail': return !!m.thumbnail && (m.type || 'image') === 'image';
+      default: return typeof m[k] === 'string' ? m[k].trim() : m[k];
     }
   };
-  reader.readAsText(file);
-  // Reset so same file can be reloaded
-  e.target.value = '';
+  const keys = [...Object.keys(m), ...MEDIA_KEYS.filter(k => !(k in m))];
+  for (const k of keys) {
+    if (k.startsWith('_') || DEPRECATED_MEDIA_KEYS.includes(k) || k in out) continue;
+    const v = val(k);
+    if (OPTIONAL_MEDIA_KEYS.has(k) && !v) continue;
+    out[k] = v === undefined ? '' : v;
+  }
+  return out;
 }
 
-function showError(msg) {
-  var el = document.getElementById('loadError');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
-
-// ── Save ─────────────────────────────────────────────────────
-function saveToFile() {
-  if (dirty && activeIndex >= 0) applyChanges();
-  var json = JSON.stringify(projects, null, 2);
-  var blob = new Blob([json], { type: 'application/json' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'projects.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast('projects.json downloaded', 'success');
-  setDirty(false);
-}
-
-function applyAndSave() {
-  applyChanges();
-  saveToFile();
-}
-
-// ── Dirty state ───────────────────────────────────────────────
-function setDirty(val) {
-  dirty = val;
-  var panel = document.getElementById('savePanel');
-  panel.style.display = (val && activeIndex >= 0) ? 'flex' : 'none';
-}
-
-function markDirty() { setDirty(true); }
-
-// ── Sidebar ───────────────────────────────────────────────────
-function renderSidebar() {
-  var list = document.getElementById('projectList');
-  list.innerHTML = '';
-  projects.forEach(function(p, i) {
-    var item = document.createElement('div');
-    item.className = 'project-item' + (i === activeIndex ? ' active' : '');
-    item.draggable = true;
-    item.dataset.index = i;
-    item.innerHTML =
-      '<div class="project-item-drag" title="Drag to reorder">⠿</div>'
-      +'<div class="project-item-info">'
-      +'<div class="project-item-title">'+(p.title||'Untitled project')+'</div>'
-      +'<div class="project-item-meta">'+(p.year||'—')+' · '+(p.id||'no-id')+'</div>'
-      +'</div>'
-      +'<button class="project-item-del" onclick="deleteProjectAt(event,'+i+')" title="Delete">✕</button>';
-    item.addEventListener('click', function(e) {
-      if (e.target.classList.contains('project-item-del') || e.target.closest('.project-item-del')) return;
-      selectProject(i);
-    });
-    // Drag events
-    item.addEventListener('dragstart', onDragStart);
-    item.addEventListener('dragover',  onDragOver);
-    item.addEventListener('drop',      onDrop);
-    item.addEventListener('dragend',   onDragEnd);
-    list.appendChild(item);
-  });
-  document.getElementById('projectCount').textContent = projects.length + ' project' + (projects.length !== 1 ? 's' : '');
-}
-
-// ── Drag & drop reorder ───────────────────────────────────────
-var dragSrcIndex = -1;
-function onDragStart(e) {
-  dragSrcIndex = parseInt(e.currentTarget.dataset.index);
-  e.currentTarget.classList.add('dragging');
-  e.dataTransfer.effectAllowed = 'move';
-}
-function onDragOver(e) {
-  e.preventDefault();
-  e.dataTransfer.dropEffect = 'move';
-  document.querySelectorAll('.project-item').forEach(function(el) { el.classList.remove('drag-over'); });
-  e.currentTarget.classList.add('drag-over');
-}
-function onDrop(e) {
-  e.preventDefault();
-  var targetIndex = parseInt(e.currentTarget.dataset.index);
-  if (dragSrcIndex === targetIndex) return;
-  if (dirty && activeIndex >= 0) applyChanges();
-  var moved = projects.splice(dragSrcIndex, 1)[0];
-  projects.splice(targetIndex, 0, moved);
-  // Update active index to follow the moved item
-  if (activeIndex === dragSrcIndex) activeIndex = targetIndex;
-  else if (activeIndex > dragSrcIndex && activeIndex <= targetIndex) activeIndex--;
-  else if (activeIndex < dragSrcIndex && activeIndex >= targetIndex) activeIndex++;
-  renderSidebar();
-  setDirty(true);
-}
-function onDragEnd(e) {
-  document.querySelectorAll('.project-item').forEach(function(el) {
-    el.classList.remove('dragging', 'drag-over');
-  });
-}
-
-// ── Select / edit project ─────────────────────────────────────
-function selectProject(i) {
-  if (dirty && activeIndex >= 0 && activeIndex !== i) applyChanges();
-  activeIndex = i;
-  renderSidebar();
-  populateForm(projects[i]);
-  document.getElementById('editorEmpty').style.display = 'none';
-  document.getElementById('editorForm').style.display = 'flex';
-  setDirty(false);
-}
-
-function populateForm(p) {
-  document.getElementById('formHeading').textContent = p.title || 'Untitled project';
-  document.getElementById('formId').textContent = 'id: ' + (p.id || '—');
-  document.getElementById('f-title').value       = p.title       || '';
-  document.getElementById('f-subtitle').value    = p.subtitle    || '';
-  document.getElementById('f-coverImage').value  = p.coverImage  || '';
-  document.getElementById('f-coverCaption').value = p.coverCaption || p.coverAlt || '';
-  document.getElementById('f-coverPosition').value = p.coverPosition || '';
-  document.getElementById('f-ctaLabel').value    = p.ctaLabel    || '';
-  document.getElementById('f-ctaUrl').value      = p.ctaUrl      || '';
-  document.getElementById('f-body').value        = p.body        || '';
-  document.getElementById('f-year').value        = p.year        || '';
-  document.getElementById('f-role').value        = p.role        || '';
-  document.getElementById('f-client').value      = p.client      || '';
-  document.getElementById('f-institution').value = p.institution || '';
-  document.getElementById('f-summary').value      = p.summary      || '';
-  document.getElementById('f-cardCategory').value = p.cardCategory || '';
-  document.getElementById('f-featured').checked  = !!p.featured;
-  document.getElementById('f-id').value          = p.id || '';
-  updateSlugPreview(p.id || '');
-
-  renderTags(p.tags || []);
-  renderList('tools-list',   p.tools   || [], 'tool');
-  renderList('methods-list', p.methods || [], 'method');
-  document.getElementById('f-gallery-folder').value = p.galleryFolder || '';
-  renderGallery(p.media || []);
-
-}
-
-// ── Apply changes back to projects array ──────────────────────
-function applyChanges() {
-  if (activeIndex < 0) return;
-  var p = projects[activeIndex];
-  p.title       = v('f-title');
-  p.subtitle    = v('f-subtitle');
-  p.coverImage  = v('f-coverImage');
-  p.coverCaption = v('f-coverCaption');
-  p.coverAlt    = p.coverCaption; // keep for backwards compat
-  p.coverPosition = v('f-coverPosition');
-  p.ctaLabel    = v('f-ctaLabel');
-  p.ctaUrl      = v('f-ctaUrl');
-  p.body        = v('f-body');
-  p.year        = v('f-year');
-  p.role        = v('f-role');
-  p.client      = v('f-client');
-  p.institution = v('f-institution');
-  p.summary      = v('f-summary');
-  p.cardCategory = v('f-cardCategory');
-  p.featured    = document.getElementById('f-featured').checked;
-  p.id          = v('f-id') || slugify(p.title);
-  p.tags        = getTags();
-  p.tools       = getList('tools-list');
-  p.methods     = getList('methods-list');
-  p.galleryFolder = (document.getElementById('f-gallery-folder').value || '').trim();
-  p.media         = getGallery();
-  // Preserve fields not in the form
-  if (!p.links) p.links = [];
-  // Update heading
-  document.getElementById('formHeading').textContent = p.title || 'Untitled project';
-  document.getElementById('formId').textContent = 'id: ' + p.id;
-  renderSidebar();
-}
-
-function v(id) { return document.getElementById(id).value.trim(); }
-
-// ── New / delete project ──────────────────────────────────────
-function newProject() {
-  var p = {
-    id: '', title: '', subtitle: '', summary: '', cardCategory: '', year: '', role: '', client: '', institution: '',
-    tags: [], coverImage: '', coverCaption: '', coverAlt: '', ctaLabel: '', ctaUrl: '',
-    body: '', tools: [], methods: [], media: [], links: [], featured: false
+function cleanProject(p) {
+  const out = {};
+  const val = k => {
+    switch (k) {
+      case 'tags': return normTags(p.tags);
+      case 'tools': case 'methods': return (p[k] || []).map(s => String(s).trim()).filter(Boolean);
+      case 'media': return (p.media || []).filter(m => String(m.url || '').trim()).map(cleanMedia);
+      case 'featured': return !!p.featured;
+      case 'body': return p.body == null ? '' : String(p.body);
+      case 'coverImage': return toEmbedIfVideo(String(p.coverImage || '').trim());
+      default: return typeof p[k] === 'string' ? p[k].trim() : (p[k] == null ? '' : p[k]);
+    }
   };
-  projects.push(p);
-  renderSidebar();
-  selectProject(projects.length - 1);
-  document.getElementById('f-title').focus();
-}
-
-function deleteProject() { deleteProjectAt(null, activeIndex); }
-
-function deleteProjectAt(e, i) {
-  if (e) e.stopPropagation();
-  if (!confirm('Delete "' + (projects[i].title || 'this project') + '"?')) return;
-  projects.splice(i, 1);
-  if (activeIndex === i) {
-    activeIndex = -1;
-    document.getElementById('editorEmpty').style.display = 'flex';
-    document.getElementById('editorForm').style.display = 'none';
-    setDirty(false);
-  } else if (activeIndex > i) {
-    activeIndex--;
+  const keys = [...Object.keys(p), ...PROJECT_KEYS.filter(k => !(k in p))];
+  for (const k of keys) {
+    if (k.startsWith('_') || DEPRECATED_PROJECT_KEYS.includes(k) || k in out) continue;
+    const v = val(k);
+    if (OPTIONAL_PROJECT_KEYS.has(k) && !v) continue;
+    out[k] = v;
   }
-  renderSidebar();
-  setDirty(true);
+  return out;
+}
+const serialize = () => JSON.stringify(projects.map(cleanProject), null, 2);
+const projectJSON = p => JSON.stringify(cleanProject(p));
+
+function prepare(p, savedId) {
+  p._uid = newUid();
+  p._savedId = savedId;
+  p.media = Array.isArray(p.media) ? p.media : [];
+  p.tools = Array.isArray(p.tools) ? p.tools : [];
+  p.methods = Array.isArray(p.methods) ? p.methods : [];
+  p.tags = Array.isArray(p.tags) ? p.tags : [];
+  // The page orders the gallery by `order`, not by position in the file,
+  // so list items the same way; saving then renumbers them 1, 2, 3…
+  // (Array.sort is stable, so equal numbers keep their file order, as on the page.)
+  p.media.sort((a, b) => (a.order || 0) - (b.order || 0));
+  p.media.forEach(m => { m._uid = newUid(); if (!m.type) m.type = 'image'; });
+  return p;
+}
+function markSaved() {
+  savedMap = new Map(projects.filter(p => p._savedId).map(p => [p._savedId, projectJSON(p)]));
+  savedAll = serialize();
+}
+const isDirty = () => serialize() !== savedAll;
+const projectDirty = p => !p._savedId || savedMap.get(p._savedId) !== projectJSON(p);
+
+/* ════════════════════════════════════════════════════════════
+   LOAD
+   ════════════════════════════════════════════════════════════ */
+function loadText(text) {
+  const data = JSON.parse(text.replace(/^﻿/, ''));
+  if (!Array.isArray(data)) throw new Error('projects.json should contain a list of projects.');
+  baseText = text; pendingText = null;
+  projects = data.map(p => prepare(p, p.id || null));
+  markSaved();
+  fileState.clear();
+  currentUid = null;
+}
+async function fetchProjectsText() {
+  const res = await fetch('projects.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('projects.json returned ' + res.status);
+  return res.text();
 }
 
-function revertProject() {
-  populateForm(projects[activeIndex]);
-  setDirty(false);
-}
-
-// ── Slug ──────────────────────────────────────────────────────
-function slugify(s) {
-  return (s||'').toLowerCase().trim()
-    .replace(/[^\w\s-]/g,'').replace(/[\s_]+/g,'-').replace(/^-+|-+$/g,'');
-}
-
-function onTitleInput() {
-  markDirty();
-  var idField = document.getElementById('f-id');
-  // Only auto-generate slug if the field is empty (new project)
-  if (!idField.value) {
-    var slug = slugify(document.getElementById('f-title').value);
-    idField.value = slug;
-    updateSlugPreview(slug);
-    document.getElementById('formId').textContent = 'id: ' + (slug || '—');
-  }
-}
-
-function updateSlugPreview(slug) {
-  var el = document.getElementById('slugPreview');
-  if (el) el.textContent = slug || '…';
-  document.getElementById('formId').textContent = 'id: ' + (slug || '—');
-}
-
-// ── Tags ──────────────────────────────────────────────────────
-var currentTags = [];
-
-function renderTags(tags) {
-  currentTags = tags.slice();
-  var container = document.getElementById('tags-input');
-  // Remove existing chips
-  container.querySelectorAll('.tag-chip').forEach(function(el) { el.remove(); });
-  var field = document.getElementById('tag-field');
-  currentTags.forEach(function(tag, i) {
-    var chip = document.createElement('span');
-    chip.className = 'tag-chip';
-    chip.innerHTML = esc(tag) + '<button class="tag-chip-del" onclick="removeTag('+i+')">✕</button>';
-    container.insertBefore(chip, field);
-  });
-}
-
-function onTagKey(e) {
-  if (e.key === 'Enter' || e.key === ',') {
-    e.preventDefault();
-    var val = e.target.value.replace(',','').trim();
-    if (val) { currentTags.push(val); renderTags(currentTags); e.target.value = ''; markDirty(); }
-  } else if (e.key === 'Backspace' && !e.target.value && currentTags.length) {
-    currentTags.pop(); renderTags(currentTags); markDirty();
+async function boot() {
+  try {
+    loadText(await fetchProjectsText());
+    enterApp();
+  } catch (e) {
+    $('#start').hidden = false;
   }
 }
-
-function removeTag(i) { currentTags.splice(i, 1); renderTags(currentTags); markDirty(); }
-function getTags() { return currentTags.slice(); }
-function focusTagInput() { document.getElementById('tag-field').focus(); }
-
-// ── List editor (tools / methods) ────────────────────────────
-function renderList(containerId, items, placeholder) {
-  var el = document.getElementById(containerId);
-  el.innerHTML = '';
-  items.forEach(function(item, i) {
-    el.appendChild(makeListItem(containerId, item, placeholder, i));
-  });
-}
-
-function makeListItem(containerId, value, placeholder, index) {
-  var row = document.createElement('div');
-  row.className = 'list-item';
-  var inp = document.createElement('input');
-  inp.type = 'text';
-  inp.value = value;
-  inp.placeholder = placeholder;
-  inp.oninput = markDirty;
-  var del = document.createElement('button');
-  del.className = 'list-item-del';
-  del.innerHTML = '✕';
-  del.onclick = function() { row.remove(); markDirty(); };
-  row.appendChild(inp);
-  row.appendChild(del);
-  return row;
-}
-
-function addListItem(containerId, placeholder) {
-  var el = document.getElementById(containerId);
-  el.appendChild(makeListItem(containerId, '', placeholder, el.children.length));
-  el.lastChild.querySelector('input').focus();
-  markDirty();
-}
-
-function getList(containerId) {
-  return Array.from(document.getElementById(containerId).querySelectorAll('input'))
-    .map(function(i) { return i.value.trim(); }).filter(Boolean);
-}
-
-// ── Gallery ───────────────────────────────────────────────────
-var layoutOptions = [
-  { value: 'cs-img-landscape',      label: 'Landscape' },
-  { value: 'cs-img-portrait',       label: 'Portrait' },
-  { value: 'cs-img-square',         label: 'Square' },
-  { value: 'cs-img-equirectangular',label: 'Equirectangular (360°)' },
-];
-
-function renderGallery(items) {
-  var el = document.getElementById('gallery-list');
-  el.innerHTML = '';
-  items.forEach(function(item, i) {
-    var div = makeGalleryItem(item, i);
-    // Populate thumb if url already set
-    if (item.url && /\.(jpe?g|png|webp|gif)$/i.test(item.url)) {
-      var thumb = div.querySelector('.g-thumb-preview');
-      if (thumb) { thumb.src = item.url; thumb.classList.add('visible'); thumb.onerror = function(){ this.classList.remove('visible'); }; }
-    }
-    el.appendChild(div);
-  });
-}
-
-function makeGalleryItem(item, index) {
-  var div = document.createElement('div');
-  div.className = 'gallery-item';
-  var layoutOpts = layoutOptions.map(function(o) {
-    return '<option value="'+o.value+'"'+(item.layout===o.value?' selected':'')+'>'+o.label+'</option>';
-  }).join('');
-
-  // Build drop zone with preview
-  var thumbStyle = item.url ? ' style="display:block"' : '';
-  var thumbSrc   = item.url ? ' src="'+esc(item.url)+'"' : '';
-
-  div.innerHTML =
-    '<div class="gallery-item-header">'
-    +'<span class="gallery-item-num">Media item '+(index+1)+'</span>'
-    +'<button class="gallery-item-del" onclick="this.closest(\'.gallery-item\').remove();markDirty()">✕</button>'
-    +'</div>'
-    +'<div class="gallery-item-dropzone">'
-    +'<input type="file" accept="image/*,video/*" onchange="onGalleryFilePicked(event,this)">'
-    +'<img class="gallery-item-thumb"'+thumbSrc+thumbStyle+' alt="">'
-    +'<div class="gallery-item-dropzone-label">Drop image here or <span>click to browse</span></div>'
-    +'</div>'
-    +'<div class="gallery-grid-2">'
-    +'<div class="field"><label class="field-label">URL / path</label><input type="url" class="g-url" value="'+esc(item.url||'')+'" placeholder="images/photo.jpg or embed URL" oninput="markDirty();updateGalleryThumb(this)"></div>'
-    +'<div class="field"><label class="field-label">Caption</label><input type="text" class="g-caption" value="'+esc(item.caption||'')+'" placeholder="Caption" oninput="markDirty()"></div>'
-    +'<div class="field"><label class="field-label">Layout</label><select class="g-layout" onchange="markDirty()">'+layoutOpts+'</select></div>'
-    +'<div class="field"><label class="field-label">Type</label><select class="g-type" onchange="markDirty()"><option value="image"'+(item.type==='image'?' selected':'')+'>Image</option><option value="video"'+(item.type==='video'?' selected':'')+'>Video</option><option value="360"'+(item.type==='360'?' selected':'')+'>360° equirectangular</option></select></div>'
-    +'<div class="field" style="grid-column:span 2"><label class="field-label">Order</label><div class="field-hint">Lower numbers appear first</div><input type="text" class="g-order" value="'+(item.order != null ? item.order : '')+'" placeholder="1" oninput="markDirty()"></div>'
-    +'<div class="field" style="grid-column:span 2"><label class="field-label">Use as thumbnail</label><div class="field-hint">Use this image as the card thumbnail on the projects page</div><label class="toggle"><input type="checkbox" class="g-thumbnail"'+(item.thumbnail?' checked':'')+' onchange="markDirty();setThumbnailExclusive(this)"><span class="toggle-track"></span></label></div>'
-    +'</div>';
-  return div;
-}
-
-function setThumbnailExclusive(el) {
-  // Only one item can be the thumbnail
-  document.querySelectorAll('.g-thumbnail').forEach(function(cb) {
-    if (cb !== el) cb.checked = false;
-  });
-}
-
-function addGalleryItem() {
-  var el = document.getElementById('gallery-list');
-  el.appendChild(makeGalleryItem({ url:'', caption:'', layout:'cs-img-landscape', type:'image', order: el.children.length+1 }, el.children.length));
-  markDirty();
-}
-
-function getGallery() {
-  return Array.from(document.getElementById('gallery-list').querySelectorAll('.gallery-item')).map(function(item) {
-    return {
-      url:       item.querySelector('.g-url').value.trim(),
-      caption:   item.querySelector('.g-caption').value.trim(),
-      layout:    item.querySelector('.g-layout').value,
-      type:      item.querySelector('.g-type').value,
-      order:     parseInt(item.querySelector('.g-order').value) || 0,
-      thumbnail: item.querySelector('.g-thumbnail') ? item.querySelector('.g-thumbnail').checked : false,
-    };
-  }).filter(function(item) { return item.url; });
-}
-
-
-// ── GALLERY FILE DROP / SELECT ────────────────────────────────
-function onGalleryFileDrop(e, dropzone) {
-  e.preventDefault();
-  dropzone.classList.remove('drag-over');
-  var file = e.dataTransfer.files[0];
+$('#loadBtn').addEventListener('click', async () => {
+  const [file] = await pickFiles({ accept: '.json,application/json' });
   if (!file) return;
-  setGalleryFile(dropzone, file);
-}
-
-function onGalleryFileSelect(e, input) {
-  var file = input.files[0];
-  if (!file) return;
-  setGalleryFile(input.closest('.g-dropzone'), file);
-}
-
-function setGalleryFile(dropzone, file) {
-  var item = dropzone.closest('.gallery-item');
-  if (!item) return;
-  var urlInput = item.querySelector('.g-url');
-  var thumb    = item.querySelector('.g-thumb-preview');
-  var folderInput = document.getElementById('f-gallery-folder');
-  var sub = folderInput && folderInput.value.trim() ? folderInput.value.trim().replace(/\/$/, '') + '/' : '';
-  urlInput.value = 'images/projects/' + sub + file.name;
-
-  if (file.type.startsWith('image/')) {
-    var reader = new FileReader();
-    reader.onload = function(ev) {
-      thumb.src = ev.target.result;
-      thumb.classList.add('visible');
-    };
-    reader.readAsDataURL(file);
-  }
-  markDirty();
-}
-
-function onGalleryUrlInput(e, input) {
-  markDirty();
-  // Update thumb preview if it looks like an image path
-  var item = input.closest('.gallery-item');
-  var thumb = item ? item.querySelector('.g-thumb-preview') : null;
-  if (!thumb) return;
-  var val = input.value.trim();
-  if (val && /\.(jpe?g|png|webp|gif)$/i.test(val)) {
-    thumb.src = val;
-    thumb.classList.add('visible');
-    thumb.onerror = function() { thumb.classList.remove('visible'); };
-  } else {
-    thumb.classList.remove('visible');
-  }
-}
-
-// ── Toast ─────────────────────────────────────────────────────
-var toastTimer;
-function showToast(msg, type) {
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type ? ' '+type : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3000);
-}
-
-
-// ── GALLERY FILE PICKER + DRAG/DROP ──────────────────────────
-function gallerySubPath(item, filename) {
-  var folderInput = document.getElementById('f-gallery-folder');
-  var sub = folderInput && folderInput.value.trim() ? folderInput.value.trim().replace(/\/$/, '') + '/' : '';
-  return 'images/projects/' + sub + filename;
-}
-
-function onGalleryFilePicked(e, input) {
-  var file = e.target.files[0];
-  if (!file) return;
-  var item = input.closest('.gallery-item');
-  var urlInput = item.querySelector('.g-url');
-  var thumb = item.querySelector('.gallery-item-thumb');
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    if (thumb) { thumb.src = ev.target.result; thumb.style.display = 'block'; }
-  };
-  reader.readAsDataURL(file);
-  if (urlInput && !urlInput.value) {
-    urlInput.value = gallerySubPath(item, file.name);
-    markDirty();
-  }
-}
-
-function updateGalleryThumb(urlInput) {
-  var item = urlInput.closest('.gallery-item');
-  var thumb = item.querySelector('.gallery-item-thumb');
-  if (!thumb) return;
-  var val = urlInput.value.trim();
-  if (val) { thumb.src = val; thumb.style.display = 'block'; }
-  else { thumb.style.display = 'none'; }
-}
-
-document.addEventListener('dragover', function(e) {
-  if (e.target.closest('.gallery-item-dropzone')) e.preventDefault();
-});
-document.addEventListener('dragleave', function(e) {
-  var dz = e.target.closest('.gallery-item-dropzone');
-  if (dz) dz.classList.remove('drag-over');
-});
-document.addEventListener('dragenter', function(e) {
-  var dz = e.target.closest('.gallery-item-dropzone');
-  if (dz) dz.classList.add('drag-over');
-});
-document.addEventListener('drop', function(e) {
-  var dz = e.target.closest('.gallery-item-dropzone');
-  if (!dz) return;
-  e.preventDefault();
-  dz.classList.remove('drag-over');
-  var file = e.dataTransfer.files[0];
-  if (!file || !file.type.startsWith('image/')) return;
-  var item = dz.closest('.gallery-item');
-  var urlInput = item.querySelector('.g-url');
-  var thumb = item.querySelector('.gallery-item-thumb');
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    if (thumb) { thumb.src = ev.target.result; thumb.style.display = 'block'; }
-  };
-  reader.readAsDataURL(file);
-  if (urlInput && !urlInput.value) {
-    urlInput.value = gallerySubPath(item, file.name);
-    markDirty();
-  }
+  try { loadText(await file.text()); $('#start').hidden = true; enterApp(); }
+  catch (e) { const el = $('#startError'); el.textContent = e.message; el.hidden = false; }
 });
 
-
-
-// ── Gallery file path helper ──────────────────────────────────
-// Uses webkitRelativePath when available (drag from finder gives full path),
-// otherwise falls back to just the filename under images/projects/
-function galleryFilePath(file) {
-  if (file.webkitRelativePath && file.webkitRelativePath.length > 0) {
-    // Strip leading path segments before 'images/' if present
-    var rel = file.webkitRelativePath;
-    var idx = rel.indexOf('images/');
-    return idx >= 0 ? rel.slice(idx) : 'images/projects/' + rel;
-  }
-  return 'images/projects/' + file.name;
+function enterApp() {
+  offerDraft();
+  showGrid();
 }
 
-function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* ════════════════════════════════════════════════════════════
+   DRAFT AUTOSAVE — survives a closed tab or crash
+   ════════════════════════════════════════════════════════════ */
+const saveDraft = debounce(() => {
+  try {
+    if (!isDirty()) { localStorage.removeItem(DRAFT_KEY); return; }
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      base: hash(baseText), at: Date.now(), current: current() && current()._savedId,
+      projects: projects.map(p => Object.assign(cleanProject(p), { _savedId: p._savedId }))
+    }));
+  } catch (e) { /* storage full or blocked: nothing to do */ }
+}, 600);
 
+function offerDraft() {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+  if (!draft || !Array.isArray(draft.projects)) return;
+  const sameBase = draft.base === hash(baseText);
+  const text = sameBase
+    ? `You have unsaved changes from ${timeAgo(draft.at)}.`
+    : `You have unsaved changes from ${timeAgo(draft.at)}, made to an older version of projects.json. Restoring them replaces what’s in the file now.`;
+  showBanner(text, [
+    { label: 'Restore', primary: true, fn: () => {
+      projects = draft.projects.map(p => { const s = p._savedId; delete p._savedId; return prepare(p, s); });
+      const cur = draft.current && projects.find(p => p._savedId === draft.current);
+      if (cur) selectProject(cur._uid); else showGrid();
+      changed();
+      toast('Unsaved changes restored', 'ok');
+    } },
+    { label: 'Discard', fn: () => { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} } }
+  ]);
+}
 
-
-// ── Snippet generator ─────────────────────────────────────────
-var currentSnippetType = null;
-var snippetDefs = {
-  link: {
-    title: 'Insert link',
-    hint: 'Creates a clickable link in the body text.',
-    fields: [
-      { id: 'sn-text', label: 'Link text', placeholder: 'e.g. View the project' },
-      { id: 'sn-url',  label: 'URL', placeholder: 'https://…', type: 'url' }
-    ],
-    build: function() {
-      var text = document.getElementById('sn-text').value.trim();
-      var url  = document.getElementById('sn-url').value.trim();
-      if (!url) return null;
-      return '<a href="' + url + '" target="_blank" rel="noopener">' + (text || url) + '</a>';
-    }
-  },
-  youtube: {
-    title: 'Embed YouTube video',
-    hint: 'Paste the YouTube video URL or just the video ID.',
-    fields: [
-      { id: 'sn-url',     label: 'YouTube URL or video ID', placeholder: 'https://youtube.com/watch?v=… or VIDEO_ID', type: 'url' },
-      { id: 'sn-caption', label: 'Caption (optional)',      placeholder: 'e.g. Site walkthrough' }
-    ],
-    build: function() {
-      var raw = document.getElementById('sn-url').value.trim();
-      var cap = document.getElementById('sn-caption').value.trim();
-      var id = raw;
-      var m = raw.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
-      if (m) id = m[1];
-      if (!id) return null;
-      var iframe = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '" allowfullscreen></iframe>';
-      return cap ? '<figure>' + iframe + '<figcaption>' + cap + '</figcaption></figure>' : iframe;
-    }
-  },
-  vimeo: {
-    title: 'Embed Vimeo video',
-    hint: 'Paste the Vimeo URL or numeric video ID.',
-    fields: [
-      { id: 'sn-url',     label: 'Vimeo URL or video ID', placeholder: 'https://vimeo.com/123456789', type: 'url' },
-      { id: 'sn-caption', label: 'Caption (optional)',     placeholder: 'e.g. Behind the scenes' }
-    ],
-    build: function() {
-      var raw = document.getElementById('sn-url').value.trim();
-      var cap = document.getElementById('sn-caption').value.trim();
-      var id = raw;
-      var m = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      if (m) id = m[1];
-      if (!id || isNaN(id)) return null;
-      var iframe = '<iframe src="https://player.vimeo.com/video/' + id + '" allowfullscreen></iframe>';
-      return cap ? '<figure>' + iframe + '<figcaption>' + cap + '</figcaption></figure>' : iframe;
-    }
-  },
-  image: {
-    title: 'Embed image',
-    hint: 'Inserts a full-width image with optional caption.',
-    fields: [
-      { id: 'sn-url',     label: 'Image path or URL', placeholder: 'images/project/photo.jpg or https://…', type: 'url' },
-      { id: 'sn-alt',     label: 'Alt text',          placeholder: 'Describe the image' },
-      { id: 'sn-caption', label: 'Caption (optional)', placeholder: 'e.g. Geophysical survey grid' }
-    ],
-    build: function() {
-      var url = document.getElementById('sn-url').value.trim();
-      var alt = document.getElementById('sn-alt').value.trim();
-      var cap = document.getElementById('sn-caption').value.trim();
-      if (!url) return null;
-      var img = '<img src="' + url + '" alt="' + alt + '">';
-      return cap ? '<figure>' + img + '<figcaption>' + cap + '</figcaption></figure>' : img;
-    }
-  }
-};
-
-function openSnippet(type) {
-  currentSnippetType = type;
-  var def = snippetDefs[type];
-  document.getElementById('snippetTitle').textContent  = def.title;
-  document.getElementById('snippetHint').textContent   = def.hint;
-  document.getElementById('snippetOutput').className   = 'snippet-output';
-  document.getElementById('snippetCopyHint').className = 'snippet-copy-hint';
-  var fieldsEl = document.getElementById('snippetFields');
-  fieldsEl.innerHTML = '';
-  def.fields.forEach(function(f) {
-    var div = document.createElement('div');
-    div.className = 'field';
-    div.innerHTML = '<label class="field-label">' + f.label + '</label>'
-      + '<input type="' + (f.type || 'text') + '" id="' + f.id + '" placeholder="' + (f.placeholder || '') + '">';
-    fieldsEl.appendChild(div);
+function showBanner(text, buttons) {
+  const b = $('#banner');
+  b.innerHTML = `<p>${esc(text)}</p>`;
+  buttons.forEach(btn => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'btn btn-small' + (btn.primary ? ' btn-primary' : '');
+    el.textContent = btn.label;
+    el.addEventListener('click', () => { b.hidden = true; btn.fn(); });
+    b.appendChild(el);
   });
-  document.getElementById('snippetModal').classList.add('open');
-  setTimeout(function() {
-    var first = fieldsEl.querySelector('input');
-    if (first) first.focus();
-  }, 50);
+  b.hidden = false;
 }
 
-function generateSnippet() {
-  var def = snippetDefs[currentSnippetType];
-  if (!def) return;
-  var result = def.build();
-  var out  = document.getElementById('snippetOutput');
-  var hint = document.getElementById('snippetCopyHint');
-  if (!result) {
-    out.textContent = 'Please fill in the required fields.';
-    out.className = 'snippet-output visible';
-    hint.className = 'snippet-copy-hint';
+/* ════════════════════════════════════════════════════════════
+   SAVE — downloads projects.json for you to move into the site folder
+   ════════════════════════════════════════════════════════════ */
+async function save() {
+  const errors = allIssues().filter(i => i.level === 'error');
+  if (errors.length) {
+    goToIssue(errors[0]);
+    toast(`Fix ${errors.length} problem${errors.length > 1 ? 's' : ''} before saving.`, 'error');
     return;
   }
-  out.textContent = result;
-  out.className = 'snippet-output visible';
-  navigator.clipboard.writeText(result).then(function() {
-    hint.textContent = '✓ Copied to clipboard — paste into body text';
-    hint.className = 'snippet-copy-hint visible';
-  }).catch(function() {
-    hint.textContent = 'Copy the text above and paste into body text.';
-    hint.className = 'snippet-copy-hint visible';
+  // Has the file in the site folder changed since it was loaded (e.g. a git pull)?
+  let onDisk = null;
+  try { onDisk = await fetchProjectsText(); } catch (e) {}
+  if (onDisk !== null && onDisk !== baseText && onDisk !== pendingText) {
+    const choice = await ask({
+      title: 'projects.json changed in the site folder',
+      text: 'It was changed outside the admin since you opened it, for example by a git pull. Saving replaces those changes.',
+      buttons: [{ label: 'Cancel', value: null }, { label: 'Reload file (lose my edits)', value: 'reload' }, { label: 'Save anyway', value: 'save', primary: true }]
+    });
+    if (choice === 'reload') { loadText(onDisk); try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} showGrid(); return; }
+    if (choice !== 'save') return;
+  }
+  const text = serialize();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = 'projects.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+
+  pendingText = text;
+  projects.forEach(p => { p._savedId = String(p.id || '').trim(); p.tags = normTags(p.tags); });
+  markSaved();
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  if (currentUid) { renderSidebar(); renderEditor(); } else renderGrid();
+  updateChrome();
+  toast('Downloaded. Move it into the site folder, replacing projects.json.', 'ok', null, 8000);
+}
+
+/* When you come back to the tab, see whether the download is in place yet */
+async function checkPending() {
+  if (pendingText === null || !canCheckFiles) return;
+  try {
+    const onDisk = await fetchProjectsText();
+    if (onDisk === pendingText) { baseText = pendingText; pendingText = null; updateChrome(); toast('projects.json is in the site folder', 'ok'); }
+  } catch (e) {}
+}
+window.addEventListener('focus', () => { checkPending(); recheckMissing(); });
+
+/* ════════════════════════════════════════════════════════════
+   CHECKS — shown under each field, on cards and in the sidebar
+   ════════════════════════════════════════════════════════════ */
+function issuesFor(p) {
+  const out = [];
+  const add = (path, level, msg) => out.push({ uid: p._uid, path, level, msg });
+  const id = String(p.id || '').trim();
+  if (!String(p.title || '').trim()) add('title', 'error', 'Add a title.');
+  if (!id) add('id', 'error', 'Add a slug.');
+  else if (!/^[A-Za-z0-9-]+$/.test(id)) add('id', 'error', 'Use only letters, numbers and hyphens.');
+  else if (projects.some(q => q !== p && String(q.id || '').trim() === id)) add('id', 'error', 'Another project already uses this slug.');
+  else if (p._savedId && p._savedId !== id) add('id', 'warn', `Existing links to project.html?id=${p._savedId} will stop working.`);
+
+  const label = String(p.ctaLabel || '').trim(), url = String(p.ctaUrl || '').trim();
+  if (label && !url) add('ctaUrl', 'error', 'Add a link, or clear the label. The button only shows with both.');
+  if (url && !label) add('ctaLabel', 'error', 'Add a label, or clear the link. The button only shows with both.');
+  if (url && !/^https?:\/\//i.test(url)) add('ctaUrl', 'error', 'Links must start with https://');
+  if (/[→>]\s*$/.test(label)) add('ctaLabel', 'warn', 'The page adds an arrow already, so this one would show twice.');
+
+  const fileCheck = (path, u) => {
+    u = String(u || '').trim();
+    if (!isLocalPath(u)) return;
+    checkPath(u);
+    if (fileState.get(u) === false) add(path, 'warn', `Not found. If it’s a new photo, run ${SCRIPT_NAME}; this clears when you come back to the tab.`);
+  };
+  fileCheck('coverImage', p.coverImage);
+  (p.media || []).forEach((m, i) => {
+    if (!String(m.url || '').trim()) add(`media.${i}.url`, 'warn', 'No photo or link yet. Empty items are left out when saving.');
+    else fileCheck(`media.${i}.url`, m.url);
+  });
+  return out;
+}
+const allIssues = () => projects.flatMap(issuesFor);
+
+function refreshIssues() {
+  const p = current();
+  const issues = p ? issuesFor(p) : [];
+  $$('[data-msg]').forEach(el => { el.textContent = ''; el.className = 'msg'; const f = el.closest('.field'); if (f) f.classList.remove('has-error'); });
+  issues.forEach(i => {
+    const el = $(`[data-msg="${i.path}"]`);
+    if (!el || el.textContent) return;
+    el.textContent = i.msg; el.className = 'msg ' + i.level;
+    if (i.level === 'error' && el.closest('.field')) el.closest('.field').classList.add('has-error');
+  });
+  updateChrome();
+}
+
+function goToIssue(issue) {
+  if (issue.uid !== currentUid) selectProject(issue.uid);
+  const el = document.getElementById(fieldId(issue.path));
+  if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); }
+}
+
+function markerFor(p, errorUids) {
+  if (errorUids.has(p._uid)) return '<i class="dot error" title="Has problems to fix"></i>';
+  if (projectDirty(p)) return '<i class="dot dirty" title="Unsaved changes"></i>';
+  return '';
+}
+const errorUids = () => new Set(allIssues().filter(i => i.level === 'error').map(i => i.uid));
+
+/* ════════════════════════════════════════════════════════════
+   VIEWS
+   ════════════════════════════════════════════════════════════ */
+function showGrid() {
+  currentUid = null;
+  $('#gridView').hidden = false;
+  $('#workspace').hidden = true;
+  $('#previewToggle').hidden = true;
+  $('#gridToggle').setAttribute('aria-pressed', 'true');
+  renderGrid(); updateChrome();
+  window.scrollTo(0, 0);
+}
+function selectProject(uid) {
+  currentUid = uid;
+  $('#gridView').hidden = true;
+  $('#workspace').hidden = false;
+  $('#previewToggle').hidden = false;
+  $('#gridToggle').setAttribute('aria-pressed', 'false');
+  renderSidebar(); renderEditor(); updateChrome();
+  window.scrollTo(0, 0);
+  try { if (localStorage.getItem(PREVIEW_KEY) === 'open') setPreview(true); } catch (e) {}
+  sendPreview();
+}
+$('#gridToggle').addEventListener('click', () => { if (currentUid) showGrid(); });
+$$('[data-new]').forEach(b => b.addEventListener('click', newProject));
+
+/* Grid ───────────────────────────────────────────────────── */
+function renderGrid() {
+  const errs = errorUids();
+  $('#cards').innerHTML = projects.map((p, i) => {
+    const title = titleOf(p);
+    const thumbItem = (p.media || []).find(m => m.thumbnail && m.type === 'image' && m.url);
+    const src = thumbSrc(thumbItem ? thumbItem.url : p.coverImage);
+    const summary = String(p.subtitle || '').trim();
+    const meta = [p.cardCategory, p.year].map(s => String(s || '').trim()).filter(Boolean).map(esc).join(' · ');
+    const tags = normTags(p.tags);
+    return `<li class="card" draggable="true" tabindex="0" role="button" data-uid="${p._uid}" data-i="${i}"
+        aria-label="Edit ${esc(title)}. Alt + arrow keys move it.">
+      <div class="card-thumb">${src ? `<img alt="" src="${esc(src)}" loading="lazy" onerror="this.removeAttribute('src')">` : ''}<span class="ph">${isVideoUrl(p.coverImage) ? 'Video' : 'No image'}</span></div>
+      <div class="card-body">
+        <div class="card-title"><span>${esc(title)}</span>${markerFor(p, errs)}</div>
+        ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ''}
+        ${tags.length ? `<div class="card-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <p class="card-meta">${meta}${p.featured ? `${meta ? ' · ' : ''}<strong>On homepage</strong>` : ''}</p>
+      </div>
+    </li>`;
+  }).join('');
+}
+$('#cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) selectProject(c.dataset.uid); });
+$('#cards').addEventListener('keydown', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectProject(c.dataset.uid); return; }
+  if (e.altKey && /^Arrow/.test(e.key)) {
+    e.preventDefault();
+    const i = +c.dataset.i;
+    move('project', i, i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1), true);
+  }
+});
+
+/* Sidebar ────────────────────────────────────────────────── */
+function renderSidebar() {
+  const errs = errorUids();
+  $('#projectCount').textContent = projects.length + ' project' + (projects.length === 1 ? '' : 's');
+  $('#projectList').innerHTML = projects.map((p, i) => {
+    const title = titleOf(p);
+    return `<li class="project-item${p._uid === currentUid ? ' active' : ''}" data-uid="${p._uid}" data-i="${i}">
+      <span class="handle" role="button" tabindex="0" draggable="true" data-handle="project" data-i="${i}" aria-label="Reorder ${esc(title)}. Use the arrow keys to move." title="Drag, or use arrow keys">⠿</span>
+      <button type="button" class="project-btn" data-select="${p._uid}"${p._uid === currentUid ? ' aria-current="true"' : ''}>
+        <span class="project-title"><span>${esc(title)}</span>${markerFor(p, errs)}</span>
+        <span class="project-sub">${esc(p.year || '—')}${p.featured ? ' · on homepage' : ''}</span>
+      </button>
+    </li>`;
+  }).join('');
+}
+$('#projectList').addEventListener('click', e => { const b = e.target.closest('[data-select]'); if (b) selectProject(b.dataset.select); });
+
+/* ════════════════════════════════════════════════════════════
+   EDITOR
+   ════════════════════════════════════════════════════════════ */
+function field({ path, label, hint = '', placeholder = '', type = 'text', mono = false, textarea = false, cls = '', pick = '' }) {
+  const p = current();
+  const v = getPath(p, path);
+  const id = fieldId(path);
+  let ctl = textarea
+    ? `<textarea id="${id}" data-path="${path}" class="${cls}" placeholder="${esc(placeholder)}" spellcheck="true">${esc(v)}</textarea>`
+    : `<input type="${type}" id="${id}" data-path="${path}" value="${esc(v)}" placeholder="${esc(placeholder)}" spellcheck="${mono ? 'false' : 'true'}" autocomplete="off">`;
+  if (pick) ctl = `<div class="path-row">${ctl}<button type="button" class="btn btn-small" ${pick}>Browse</button></div>`;
+  return `<div class="field${mono ? ' mono' : ''}">
+    <label for="${id}">${esc(label)}</label>
+    ${hint ? `<span class="hint">${hint}</span>` : ''}
+    ${ctl}
+    <span class="msg" data-msg="${path}"></span>
+  </div>`;
+}
+
+function renderEditor() {
+  const p = current();
+  const ed = $('#editor');
+  if (!p) { ed.innerHTML = ''; return; }
+  const live = p._savedId ? `<a class="text-btn" href="project.html?id=${encodeURIComponent(p._savedId)}" target="_blank" rel="noopener">Open saved page ↗</a>` : '';
+  const photoHint = `Choose the photo from your hi-res folder or from the site’s images folder. The admin uses the compressed <code>.webp</code> that ${SCRIPT_NAME} puts in <code>${IMG_ROOT}/${esc(folderFor(p))}/</code>.`;
+  ed.innerHTML = `
+  <div class="editor-head">
+    <h1 class="editor-title" id="editorTitle"></h1>
+    <div class="editor-actions">
+      ${live}
+      <button type="button" class="btn btn-small" data-action="revert" id="revertBtn">Revert changes</button>
+      <button type="button" class="btn btn-small btn-danger" data-action="delete">Delete project</button>
+    </div>
+  </div>
+  <div class="editor-body">
+
+    <section class="section" aria-labelledby="s-header">
+      <h2 id="s-header">Header</h2>
+      <p class="section-note">The top of the project page, in the order it appears.</p>
+      <div class="section-body">
+        ${field({ path: 'title', label: 'Title', hint: 'Titles longer than about 26 characters are set progressively smaller on the page.' })}
+        ${field({ path: 'subtitle', label: 'Subtitle', hint: 'One sentence under the title.' })}
+        <div class="grid-2">
+          ${field({ path: 'ctaLabel', label: 'Button label', placeholder: 'e.g. View full project', hint: 'The page adds the arrow. Leave both blank for no button.' })}
+          ${field({ path: 'ctaUrl', label: 'Button link', type: 'url', placeholder: 'https://…', mono: true, hint: '&nbsp;' })}
+        </div>
+        <div>
+          <p class="label">Details</p>
+          <p class="hint">Only the details you fill in are shown.</p>
+          <div class="grid-2" style="margin-top:10px">
+            ${field({ path: 'year', label: 'Year', placeholder: '2025' })}
+            ${field({ path: 'role', label: 'Role', placeholder: 'e.g. Lead researcher' })}
+            ${field({ path: 'client', label: 'Client', placeholder: 'e.g. National Trust' })}
+            ${field({ path: 'institution', label: 'Institution', placeholder: 'e.g. University of Bradford' })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s-cover">
+      <h2 id="s-cover">Cover</h2>
+      <p class="section-note">The postcard beside the header. Images are cropped to 4:3, videos to 16:9.</p>
+      <div class="section-body">
+        <div class="cover">
+          <div class="cover-side">
+            <div class="frame"><div class="frame-media" id="coverFrame"><img alt="" id="coverImg"><span class="ph" id="coverPh">No cover yet</span></div><div class="frame-caption" id="coverCaptionPreview"></div></div>
+            <div class="drop" data-drop="cover">Drop a photo here</div>
+          </div>
+          <div class="section-body" style="margin-top:0">
+            ${field({ path: 'coverImage', label: 'Photo or video', mono: true, placeholder: 'images/projects/… or a YouTube / Vimeo link', hint: 'Choose a photo, or paste any YouTube or Vimeo link (it’s converted to the right form).', pick: 'data-action="cover-choose"' })}
+            ${field({ path: 'coverCaption', label: 'Caption', hint: 'Shown under the postcard and in the enlarged view.' })}
+            <div id="coverImageOnly">
+              ${field({ path: 'coverPosition', label: 'Crop', mono: true, placeholder: 'center', hint: 'Which part stays in frame. Blank is the centre; try top, bottom, or 50% 30% (across, down).' })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s-overview">
+      <h2 id="s-overview">Project overview</h2>
+      <div class="section-body">
+        <div class="field">
+          <label for="${fieldId('body')}">Text</label>
+          <span class="hint">Separate paragraphs with a blank line. Use the buttons to add a link, photo or video where the cursor is.</span>
+          <div class="toolbar">
+            <button type="button" class="btn btn-small" data-action="insert-link">Link</button>
+            <button type="button" class="btn btn-small" data-action="insert-image">Photo</button>
+            <button type="button" class="btn btn-small" data-action="insert-video">Video</button>
+          </div>
+          <textarea id="${fieldId('body')}" data-path="body" class="tall" spellcheck="true">${esc(p.body)}</textarea>
+          <span class="msg" data-msg="body"></span>
+        </div>
+        <div class="grid-2">
+          <div class="field"><span class="label" id="l-tools">Tools</span><span class="hint">Shown as outlined chips.</span><div class="list" id="list-tools" aria-labelledby="l-tools"></div><button type="button" class="btn btn-small" data-action="list-add" data-list="tools" style="align-self:flex-start">Add tool</button></div>
+          <div class="field"><span class="label" id="l-methods">Methods</span><span class="hint">Shown as tinted chips.</span><div class="list" id="list-methods" aria-labelledby="l-methods"></div><button type="button" class="btn btn-small" data-action="list-add" data-list="methods" style="align-self:flex-start">Add method</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s-media">
+      <h2 id="s-media">Project media</h2>
+      <p class="section-note">Drag items to change their order on the page.</p>
+      <div class="section-body">
+        ${field({ path: 'galleryFolder', label: 'Image folder', mono: true, placeholder: folderFor(p), hint: `The subfolder of <code>${IMG_ROOT}/</code> this project’s photos are in. It matches the folder in your hi-res images; blank uses the one its photos already use.` })}
+        <p class="hint">${photoHint}</p>
+        <div class="drop" data-drop="media">Drop photos here to add them, <button type="button" class="text-btn" data-action="media-choose">choose photos</button>, or <button type="button" class="text-btn" data-action="media-add-link">add a video link</button></div>
+        <ol class="media-list" id="mediaList"></ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s-card">
+      <h2 id="s-card">Project card</h2>
+      <p class="section-note">How the project appears on the Projects page, the homepage and the About page.</p>
+      <div class="section-body">
+        ${field({ path: 'cardCategory', label: 'Category', placeholder: 'e.g. Immersive storytelling' })}
+        <div class="field">
+          <label for="tagInput">Tags</label>
+          <span class="hint">Used for the filters on the Projects page. Press Enter or comma to add.</span>
+          <div class="tags" id="tags"></div>
+        </div>
+        <label class="check"><input type="checkbox" data-path="featured" id="${fieldId('featured')}"${p.featured ? ' checked' : ''}> Show on the homepage <span class="hint">(the first three featured projects appear there)</span></label>
+        ${field({ path: 'id', label: 'Slug', mono: true, hint: 'The page address: project.html?id=&lt;slug&gt;. Filled in from the title for new projects.' })}
+      </div>
+    </section>
+  </div>`;
+  renderLists(); renderTags(); renderMedia(); updateCover(true); updateHead(); refreshIssues();
+}
+
+function updateHead() {
+  const p = current(); if (!p) return;
+  const t = $('#editorTitle'); if (t) t.textContent = titleOf(p);
+  const r = $('#revertBtn'); if (r) r.hidden = !projectDirty(p);
+}
+
+function renderLists() {
+  const p = current();
+  ['tools', 'methods'].forEach(name => {
+    const box = $('#list-' + name); if (!box) return;
+    box.innerHTML = p[name].map((v, i) => `<div class="list-row">
+      <input type="text" id="${fieldId(name + '.' + i)}" data-path="${name}.${i}" data-list-input="${name}" value="${esc(v)}" aria-label="${name === 'tools' ? 'Tool' : 'Method'} ${i + 1}">
+      <button type="button" class="icon-btn" data-action="list-remove" data-list="${name}" data-i="${i}" aria-label="Remove ${esc(v || 'item')}">✕</button>
+    </div>`).join('');
   });
 }
 
-function closeSnippet() {
-  document.getElementById('snippetModal').classList.remove('open');
-  currentSnippetType = null;
+function renderTags() {
+  const p = current(); const box = $('#tags'); if (!box) return;
+  const tags = normTags(p.tags);
+  box.innerHTML = tags.map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-action="tag-remove" data-i="${i}" aria-label="Remove tag ${esc(t)}">✕</button></span>`).join('')
+    + `<input id="tagInput" list="tagSuggestions" placeholder="${tags.length ? '' : 'e.g. heritage'}" autocomplete="off">`;
+  $('#tagSuggestions').innerHTML = normTags(projects.flatMap(q => q.tags)).filter(t => !tags.includes(t)).map(t => `<option value="${esc(t)}">`).join('');
 }
 
-function closeSnippetIfOutside(e) {
-  if (e.target === document.getElementById('snippetModal')) closeSnippet();
+function renderMedia() {
+  const p = current(); const list = $('#mediaList'); if (!p || !list) return;
+  list.innerHTML = p.media.map((m, i) => {
+    const base = `media.${i}`;
+    const type = m.type || 'image';
+    const label = String(m.caption || m.url || 'Item ' + (i + 1)).slice(0, 60);
+    return `<li class="media-item" data-i="${i}" data-drop="media-item">
+      <span class="handle" role="button" tabindex="0" draggable="true" data-handle="media" data-i="${i}" aria-label="Reorder ${esc(label)}. Use the arrow keys to move." title="Drag, or use arrow keys">⠿</span>
+      <div class="thumb"><img alt="" data-thumb="${i}"><span class="ph">${type === 'video' ? 'Video' : 'No photo'}</span></div>
+      <div class="media-fields">
+        ${field({ path: base + '.url', label: type === 'video' ? 'Video link' : 'Photo', mono: true, placeholder: type === 'video' ? 'Any YouTube or Vimeo link' : 'images/projects/…', pick: type !== 'video' ? `data-action="media-replace" data-i="${i}"` : '' })}
+        ${field({ path: base + '.caption', label: 'Caption' })}
+        <div class="media-opts">
+          <label class="check">Type
+            <select data-path="${base}.type" id="${fieldId(base + '.type')}">
+              <option value="image"${type === 'image' ? ' selected' : ''}>Photo</option>
+              <option value="video"${type === 'video' ? ' selected' : ''}>Video</option>
+              <option value="360"${type === '360' ? ' selected' : ''}>360° photo</option>
+            </select>
+          </label>
+          ${type === 'image' ? `<label class="check"><input type="checkbox" data-path="${base}.thumbnail" data-thumb-toggle="${i}"${m.thumbnail ? ' checked' : ''}> Card thumbnail</label>` : ''}
+          <span class="spacer"></span>
+          <button type="button" class="text-btn danger" data-action="media-remove" data-i="${i}">Remove</button>
+        </div>
+      </div>
+    </li>`;
+  }).join('');
+  p.media.forEach((m, i) => setThumb($(`[data-thumb="${i}"]`, list), m.url));
 }
 
-document.addEventListener('keydown', function(e) {
-  if (!document.getElementById('snippetModal').classList.contains('open')) return;
-  if (e.key === 'Enter')  { e.preventDefault(); generateSnippet(); }
-  if (e.key === 'Escape') closeSnippet();
+function setThumb(img, url) {
+  if (!img) return;
+  const ph = img.nextElementSibling;
+  img.removeAttribute('src');
+  if (ph) { ph.hidden = false; }
+  const src = thumbSrc(url);
+  if (!src) return;
+  img.onload = () => { if (ph) ph.hidden = true; };
+  img.onerror = () => { img.removeAttribute('src'); if (ph) { ph.hidden = false; ph.textContent = 'Not found'; } };
+  img.src = isLocalPath(src) ? encodeURI(src) + (fileState.get(src) === true ? '' : '?t=' + Date.now()) : src;
+}
+
+function updateCover(force) {
+  const p = current(); if (!p || !$('#coverFrame')) return;
+  const url = String(p.coverImage || '').trim();
+  const video = isVideoUrl(url);
+  $('#coverFrame').classList.toggle('is-video', video);
+  $('#coverImageOnly').hidden = video;
+  const img = $('#coverImg');
+  const pos = String(p.coverPosition || '').trim();
+  img.style.objectPosition = /^[a-z0-9%.\s-]+$/i.test(pos) ? pos : '';
+  $('#coverPh').textContent = url ? (video && !ytId(url) ? 'Video' : 'Not found') : 'No cover yet';
+  if (force || img.dataset.for !== url) { img.dataset.for = url; setThumb(img, url); }
+  $('#coverCaptionPreview').textContent = p.coverCaption || '';
+}
+
+function updateChrome() {
+  const dirty = isDirty();
+  const errors = allIssues().filter(i => i.level === 'error').length;
+  const status = $('#saveStatus');
+  status.textContent = errors ? `${errors} problem${errors > 1 ? 's' : ''} to fix`
+    : dirty ? 'Unsaved changes'
+    : pendingText !== null ? 'Downloaded: move it into the site folder'
+    : (projects.length ? 'All changes saved' : '');
+  status.classList.toggle('has-errors', !!errors);
+  $('#saveBtn').disabled = !dirty;
+}
+
+/* ════════════════════════════════════════════════════════════
+   EDITING
+   ════════════════════════════════════════════════════════════ */
+const refreshSidebarSoon = debounce(() => { if (currentUid) renderSidebar(); }, 150);
+function changed() {
+  saveDraft();
+  refreshSidebarSoon();
+  updateHead();
+  refreshIssues();
+  updateCover();
+  schedulePreview();
+}
+
+const editor = $('#editor');
+editor.addEventListener('input', e => {
+  const t = e.target; const p = current();
+  if (!p || !t.dataset.path) return;
+  const path = t.dataset.path;
+  setPath(p, path, t.type === 'checkbox' ? t.checked : t.value);
+  if (path === 'title' && p._autoSlug) { p.id = slugify(t.value); const s = $('#' + fieldId('id')); if (s) s.value = p.id; }
+  if (path === 'id') p._autoSlug = false;
+  if (t.dataset.thumbToggle !== undefined && t.checked) {
+    p.media.forEach((m, i) => { if (i !== +t.dataset.thumbToggle) m.thumbnail = false; });
+    $$('[data-thumb-toggle]').forEach(cb => { if (cb !== t) cb.checked = false; });
+  }
+  changed();
 });
 
+editor.addEventListener('change', e => {
+  const t = e.target; const p = current();
+  if (!p || !t.dataset.path) return;
+  const path = t.dataset.path;
+  // Links: convert any YouTube / Vimeo form to the embed link
+  if (path === 'coverImage' || /^media\.\d+\.url$/.test(path)) {
+    const fixed = toEmbedIfVideo(t.value.trim());
+    if (fixed !== t.value) { t.value = fixed; setPath(p, path, fixed); }
+    if (/^media/.test(path)) {
+      const i = +path.split('.')[1]; const m = p.media[i];
+      if (isVideoUrl(fixed) && m.type !== 'video') { m.type = 'video'; m.thumbnail = false; renderMedia(); }
+      else setThumb($(`[data-thumb="${i}"]`), fixed);
+    }
+    changed();
+  }
+  if (/^media\.\d+\.type$/.test(path)) {
+    const m = p.media[+path.split('.')[1]];
+    if (m.type !== 'image') m.thumbnail = false;
+    renderMedia(); changed();
+  }
+});
+
+editor.addEventListener('keydown', e => {
+  const t = e.target; const p = current(); if (!p) return;
+  if (t.dataset.listInput && e.key === 'Enter') {   // Enter adds the next tool / method
+    e.preventDefault();
+    const name = t.dataset.listInput; const i = +t.dataset.path.split('.')[1];
+    p[name].splice(i + 1, 0, ''); renderLists(); changed();
+    $('#' + fieldId(name + '.' + (i + 1))).focus();
+  }
+  if (t.id === 'tagInput') {
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(t.value); }
+    else if (e.key === 'Backspace' && !t.value && p.tags.length) { p.tags = normTags(p.tags); p.tags.pop(); renderTags(); $('#tagInput').focus(); changed(); }
+  }
+});
+editor.addEventListener('focusout', e => { if (e.target.id === 'tagInput' && e.target.value.trim()) addTag(e.target.value, false); });
+
+function addTag(value, refocus = true) {
+  const p = current(); const v = String(value).replace(/,/g, '').toLowerCase().trim();
+  if (!v) return;
+  p.tags = normTags([...p.tags, v]);
+  renderTags(); changed();
+  if (refocus) $('#tagInput').focus();
+}
+
+/* Buttons inside the editor */
+editor.addEventListener('click', async e => {
+  if (e.target.id === 'tags') { $('#tagInput').focus(); return; }
+  const b = e.target.closest('[data-action]'); if (!b) return;
+  const p = current(); if (!p) return;
+  const i = +b.dataset.i;
+  switch (b.dataset.action) {
+    case 'revert': return revertProject(p);
+    case 'delete': return deleteProject(p);
+    case 'list-add': p[b.dataset.list].push(''); renderLists(); changed(); $('#' + fieldId(b.dataset.list + '.' + (p[b.dataset.list].length - 1))).focus(); return;
+    case 'list-remove': p[b.dataset.list].splice(i, 1); renderLists(); changed(); return;
+    case 'tag-remove': p.tags = normTags(p.tags); p.tags.splice(i, 1); renderTags(); changed(); return;
+    case 'cover-choose': { const [path] = await pathsFromFiles(await pickFiles({ accept: 'image/*' }), p); if (path) setCover(path); return; }
+    case 'media-choose': return addMediaFiles(await pickFiles({ accept: 'image/*', multiple: true }));
+    case 'media-replace': { const [path] = await pathsFromFiles(await pickFiles({ accept: 'image/*' }), p); if (path) { p.media[i].url = path; renderMedia(); changed(); } return; }
+    case 'media-add-link': {
+      const v = await ask({ title: 'Add a video', fields: [{ name: 'url', label: 'YouTube or Vimeo link', placeholder: 'https://youtu.be/…' }, { name: 'caption', label: 'Caption (optional)' }], buttons: [{ label: 'Cancel', value: null }, { label: 'Add video', value: 'ok', primary: true }] });
+      if (!v || !v.url.trim()) return;
+      if (!isVideoUrl(v.url)) { toast('That isn’t a YouTube or Vimeo link.', 'error'); return; }
+      p.media.push({ _uid: newUid(), url: toEmbed(v.url), caption: v.caption.trim(), type: 'video', thumbnail: false });
+      renderMedia(); changed(); return;
+    }
+    case 'media-remove': {
+      const [removed] = p.media.splice(i, 1); renderMedia(); changed();
+      toast('Media item removed', '', { label: 'Undo', fn: () => { p.media.splice(i, 0, removed); renderMedia(); changed(); } });
+      return;
+    }
+    case 'insert-link': return insertLink();
+    case 'insert-image': return insertImage();
+    case 'insert-video': return insertVideo();
+  }
+});
+
+function setCover(path) {
+  const p = current(); p.coverImage = path;
+  const input = $('#' + fieldId('coverImage')); if (input) input.value = path;
+  updateCover(true); changed();
+}
+async function addMediaFiles(files) {
+  const p = current(); if (!p || !files.length) return;
+  const paths = await pathsFromFiles(files, p);
+  paths.forEach(path => p.media.push({ _uid: newUid(), url: path, caption: '', type: 'image', thumbnail: false }));
+  if (paths.length) { renderMedia(); changed(); }
+}
+
+/* Body text inserts — escaped, placed at the cursor */
+function insertAtCursor(html, block) {
+  const ta = $('#' + fieldId('body')); const p = current();
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  let text = html;
+  if (block) {
+    const before = ta.value.slice(0, start), after = ta.value.slice(end);
+    text = (before && !/\n\n$/.test(before) ? (before.endsWith('\n') ? '\n' : '\n\n') : '') + html + (after && !/^\n\n/.test(after) ? (after.startsWith('\n') ? '\n' : '\n\n') : '');
+  }
+  ta.focus();
+  ta.setRangeText(text, start, end, 'end');
+  p.body = ta.value; changed();
+}
+async function insertLink() {
+  const ta = $('#' + fieldId('body'));
+  const selected = ta.value.slice(ta.selectionStart, ta.selectionEnd);
+  const v = await ask({ title: 'Add a link', fields: [{ name: 'text', label: 'Link text', value: selected }, { name: 'url', label: 'Link', placeholder: 'https://…' }], buttons: [{ label: 'Cancel', value: null }, { label: 'Add link', value: 'ok', primary: true }] });
+  if (!v) return;
+  const url = v.url.trim();
+  if (!/^(https?:\/\/|mailto:|\/|[a-z0-9-]+\.html)/i.test(url)) { toast('Links must start with https://', 'error'); return; }
+  insertAtCursor(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(v.text.trim() || url)}</a>`, false);
+}
+async function insertImage() {
+  const p = current();
+  const v = await ask({ title: 'Add a photo', text: `Choose the photo (hi-res or compressed) or type its path. It’s used from ${IMG_ROOT}/${folderFor(p)}/.`, fields: [{ name: 'path', label: 'Photo', placeholder: `${IMG_ROOT}/${folderFor(p)}/…${IMG_EXT}`, file: true }, { name: 'caption', label: 'Caption (optional)' }], buttons: [{ label: 'Cancel', value: null }, { label: 'Add photo', value: 'ok', primary: true }] });
+  if (!v) return;
+  let path = v.path.trim();
+  if (v._file && v.path === v._file.name) { const [p2] = await pathsFromFiles([v._file], p); path = p2 || path; }
+  if (!path) return;
+  const img = `<img src="${esc(path)}" alt="${esc(v.caption.trim())}">`;
+  insertAtCursor(v.caption.trim() ? `<figure>${img}<figcaption>${esc(v.caption.trim())}</figcaption></figure>` : img, true);
+}
+async function insertVideo() {
+  const v = await ask({ title: 'Add a video', fields: [{ name: 'url', label: 'YouTube or Vimeo link', placeholder: 'https://youtu.be/…' }, { name: 'caption', label: 'Caption (optional)' }], buttons: [{ label: 'Cancel', value: null }, { label: 'Add video', value: 'ok', primary: true }] });
+  if (!v) return;
+  if (!isVideoUrl(v.url)) { toast('That isn’t a YouTube or Vimeo link.', 'error'); return; }
+  const iframe = `<iframe src="${esc(toEmbed(v.url))}" allowfullscreen></iframe>`;
+  insertAtCursor(v.caption.trim() ? `<figure>${iframe}<figcaption>${esc(v.caption.trim())}</figcaption></figure>` : iframe, true);
+}
+
+/* New / revert / delete */
+function newProject() {
+  const p = prepare({ id: '', title: '', subtitle: '', cardCategory: '', year: '', role: '', client: '', institution: '', tags: [], coverImage: '', coverCaption: '', ctaLabel: '', ctaUrl: '', body: '', tools: [], methods: [], galleryFolder: '', media: [], featured: false }, null);
+  p._autoSlug = true;
+  projects.push(p);
+  selectProject(p._uid); changed();
+  $('#' + fieldId('title')).focus();
+}
+
+function revertProject(p) {
+  if (!p._savedId) return deleteProject(p);
+  const i = projects.indexOf(p);
+  const restored = prepare(JSON.parse(savedMap.get(p._savedId)), p._savedId);
+  restored._uid = p._uid;
+  projects[i] = restored;
+  renderSidebar(); renderEditor(); changed();
+  toast('Changes to this project reverted');
+}
+
+function deleteProject(p) {
+  const i = projects.indexOf(p);
+  projects.splice(i, 1);
+  showGrid(); changed();
+  const name = titleOf(p);
+  toast(p._savedId ? `Deleted “${name}”. It stays in projects.json until you save.` : `Deleted “${name}”.`, '', {
+    label: 'Undo', fn: () => { projects.splice(i, 0, p); selectProject(p._uid); changed(); }
+  }, 9000);
+}
+
+/* ════════════════════════════════════════════════════════════
+   DRAG TO REORDER — grid cards, sidebar projects, media items.
+   Drag sources are plain elements (Firefox won't drag a <button>).
+   ════════════════════════════════════════════════════════════ */
+let drag = null; // { kind, from }
+const ROW = { project: '.card, .project-item', media: '.media-item' };
+document.addEventListener('dragstart', e => {
+  const row = e.target.closest && e.target.closest('.card, .project-item, .media-item');
+  if (!row || e.target.closest('input, textarea, select')) return;
+  drag = { kind: row.classList.contains('media-item') ? 'media' : 'project', from: +row.dataset.i };
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', row.dataset.i);
+  if (e.target !== row) e.dataTransfer.setDragImage(row, 16, 16);
+  row.classList.add('dragging');
+});
+document.addEventListener('dragend', () => { drag = null; clearDropMarks(); });
+function clearDropMarks() { $$('.dragging, .drop-before, .drop-after, .drop.over').forEach(el => el.classList.remove('dragging', 'drop-before', 'drop-after', 'over')); }
+function rowFor(e) { return drag && e.target.closest ? e.target.closest(ROW[drag.kind]) : null; }
+document.addEventListener('dragover', e => {
+  const row = rowFor(e);
+  if (row) {
+    e.preventDefault();
+    $$('.drop-before, .drop-after').forEach(el => el.classList.remove('drop-before', 'drop-after'));
+    const to = +row.dataset.i;
+    if (to !== drag.from) row.classList.add(to > drag.from ? 'drop-after' : 'drop-before');
+    return;
+  }
+  const dz = e.target.closest && e.target.closest('[data-drop]');
+  if (dz && !drag && Array.from(e.dataTransfer.types).includes('Files')) { e.preventDefault(); dz.classList.add('over'); }
+});
+document.addEventListener('dragleave', e => { const dz = e.target.closest && e.target.closest('[data-drop]'); if (dz && !dz.contains(e.relatedTarget)) dz.classList.remove('over'); });
+document.addEventListener('drop', async e => {
+  const row = rowFor(e);
+  if (row) { e.preventDefault(); const from = drag.from, kind = drag.kind; clearDropMarks(); move(kind, from, +row.dataset.i); return; }
+  const dz = e.target.closest && e.target.closest('[data-drop]');
+  if (!dz || !e.dataTransfer.files.length) return;
+  e.preventDefault(); clearDropMarks();
+  const files = Array.from(e.dataTransfer.files);
+  const p = current(); if (!p) return;
+  if (dz.dataset.drop === 'cover') { const [path] = await pathsFromFiles(files.slice(0, 1), p); if (path) setCover(path); }
+  else if (dz.dataset.drop === 'media-item') { const i = +dz.dataset.i; const [path] = await pathsFromFiles(files.slice(0, 1), p); if (path) { p.media[i].url = path; renderMedia(); changed(); } }
+  else addMediaFiles(files);
+});
+// A file dropped anywhere else shouldn't make the browser open it
+window.addEventListener('dragover', e => { if (!drag) e.preventDefault(); });
+window.addEventListener('drop', e => e.preventDefault());
+
+// Keyboard: arrow keys on a handle
+document.addEventListener('keydown', e => {
+  const h = e.target.closest && e.target.closest('[data-handle]');
+  if (!h || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  const from = +h.dataset.i;
+  move(h.dataset.handle, from, from + (e.key === 'ArrowUp' ? -1 : 1), true);
+});
+
+function move(kind, from, to, keepFocus) {
+  const list = kind === 'project' ? projects : current().media;
+  if (to < 0 || to >= list.length || from === to) return;
+  const [item] = list.splice(from, 1);
+  list.splice(to, 0, item);
+  if (kind === 'media') renderMedia();
+  else if (currentUid) renderSidebar();
+  else renderGrid();
+  changed();
+  if (keepFocus) {
+    const sel = kind === 'media' ? `[data-handle="media"][data-i="${to}"]` : currentUid ? `[data-handle="project"][data-i="${to}"]` : `.card[data-i="${to}"]`;
+    const el = $(sel); if (el) el.focus();
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   PREVIEW — the real project.html, fed the unsaved project
+   ════════════════════════════════════════════════════════════ */
+let previewMode = 'desktop', previewReady = false;
+const frame = $('#previewFrame');
+function setPreview(open) {
+  $('#previewPane').hidden = !open;
+  $('#workspace').classList.toggle('with-preview', open);
+  $('#previewToggle').setAttribute('aria-pressed', String(open));
+  try { localStorage.setItem(PREVIEW_KEY, open ? 'open' : 'closed'); } catch (e) {}
+  if (open && !frame.getAttribute('src')) { previewReady = false; frame.src = 'project.html?preview=1'; }
+  if (open) { sizePreview(); sendPreview(); }
+}
+$('#previewToggle').addEventListener('click', () => setPreview($('#previewPane').hidden));
+$$('[data-pv]').forEach(b => b.addEventListener('click', () => {
+  previewMode = b.dataset.pv;
+  $$('[data-pv]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  sizePreview();
+}));
+function sizePreview() {
+  const stage = $('#previewStage'); if (!stage || $('#previewPane').hidden) return;
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const width = previewMode === 'phone' ? 390 : 1440;
+  const scale = Math.min(1, W / width);
+  frame.style.width = width + 'px';
+  frame.style.height = Math.ceil(H / scale) + 'px';
+  frame.style.transform = `scale(${scale})`;
+  frame.style.left = Math.max(0, (W - width * scale) / 2) + 'px';
+}
+if (window.ResizeObserver) new ResizeObserver(sizePreview).observe($('#previewStage'));
+window.addEventListener('message', e => {
+  if (e.source === frame.contentWindow && e.data && e.data.type === 'preview-ready') { previewReady = true; sendPreview(); }
+});
+function sendPreview() {
+  const p = current();
+  if (!previewReady || !p || $('#previewPane').hidden) return;
+  frame.contentWindow.postMessage({ type: 'project-preview', project: cleanProject(p) }, '*');
+}
+const schedulePreview = debounce(sendPreview, 300);
+
+/* ════════════════════════════════════════════════════════════
+   UI PIECES — file picker, dialog, toast
+   ════════════════════════════════════════════════════════════ */
+function pickFiles({ accept = '', multiple = false } = {}) {
+  return new Promise(resolve => {
+    const input = $('#filePicker');
+    input.accept = accept; input.multiple = multiple; input.value = '';
+    input.onchange = () => resolve(Array.from(input.files || []));
+    input.oncancel = () => resolve([]);
+    input.click();
+  });
+}
+
+/* ask({ title, text, fields:[{name,label,value,placeholder,file}], buttons:[{label,value,primary}] })
+   Resolves to the clicked button's value, or (for the primary button when
+   there are fields) an object of field values. Esc / backdrop resolve null. */
+function ask({ title, text = '', fields = [], buttons }) {
+  return new Promise(resolve => {
+    const modal = $('#modal');
+    const prevFocus = document.activeElement;
+    modal.innerHTML = `<form class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">${esc(title)}</h3>
+      ${text ? `<p>${esc(text)}</p>` : ''}
+      ${fields.map((f, i) => `<div class="field">
+        <label for="mf-${i}">${esc(f.label)}</label>
+        <div class="path-row"><input type="text" id="mf-${i}" name="${f.name}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" autocomplete="off">
+        ${f.file ? `<button type="button" class="btn btn-small" data-file="${i}">Choose…</button>` : ''}</div>
+      </div>`).join('')}
+      <div class="modal-actions">${buttons.map((b, i) => `<button type="${b.primary ? 'submit' : 'button'}" class="btn${b.primary ? ' btn-primary' : ''}" data-b="${i}">${esc(b.label)}</button>`).join('')}</div>
+    </form>`;
+    modal.hidden = false;
+    const form = $('form', modal);
+    let pickedFile = null;
+    const done = val => { modal.hidden = true; modal.innerHTML = ''; document.removeEventListener('keydown', onKey, true); if (prevFocus && prevFocus.focus) prevFocus.focus(); resolve(val); };
+    const values = () => { const o = {}; fields.forEach((f, i) => o[f.name] = $('#mf-' + i).value); if (pickedFile) o._file = pickedFile; return o; };
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); done(null); } };
+    document.addEventListener('keydown', onKey, true);
+    form.addEventListener('submit', e => { e.preventDefault(); const b = buttons.find(x => x.primary); done(fields.length ? values() : b.value); });
+    form.addEventListener('click', async e => {
+      const fb = e.target.closest('[data-file]');
+      if (fb) { const [f] = await pickFiles({ accept: 'image/*' }); if (f) { pickedFile = f; $('#mf-' + fb.dataset.file).value = f.name; } return; }
+      const b = e.target.closest('[data-b]');
+      if (b && b.type === 'button') done(buttons[+b.dataset.b].value);
+    });
+    modal.onclick = e => { if (e.target === modal) done(null); };
+    const first = $('input', form) || $('.btn-primary', form); if (first) first.focus();
+  });
+}
+
+let toastTimer;
+function toast(msg, kind = '', action = null, ms = 4000) {
+  const t = $('#toast');
+  t.className = 'toast show' + (kind ? ' ' + kind : '');
+  t.innerHTML = `<span>${esc(msg)}</span>`;
+  if (action) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = action.label;
+    b.addEventListener('click', () => { t.classList.remove('show'); action.fn(); });
+    t.appendChild(b);
+  }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+/* ════════════════════════════════════════════════════════════
+   GLOBAL
+   ════════════════════════════════════════════════════════════ */
+$('#saveBtn').addEventListener('click', save);
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!$('#saveBtn').disabled) save(); }
+});
+window.addEventListener('beforeunload', e => { if (projects.length && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+boot();
 </script>
-
-<!-- Snippet generator modal -->
-<div class="snippet-modal" id="snippetModal" onclick="closeSnippetIfOutside(event)">
-  <div class="snippet-dialog" id="snippetDialog">
-    <div class="snippet-dialog-title" id="snippetTitle">Insert link</div>
-    <div class="snippet-dialog-hint" id="snippetHint">Fill in the fields and copy the generated HTML.</div>
-    <div id="snippetFields"></div>
-    <div class="snippet-output" id="snippetOutput"></div>
-    <div class="snippet-copy-hint" id="snippetCopyHint">✓ Copied to clipboard</div>
-    <div class="snippet-dialog-actions">
-      <button class="btn btn-light btn-sm" onclick="closeSnippet()">Cancel</button>
-      <button class="btn btn-primary btn-sm" id="snippetGenBtn" onclick="generateSnippet()">Generate</button>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
