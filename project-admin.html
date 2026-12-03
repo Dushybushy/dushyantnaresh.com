@@ -241,9 +241,10 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 
   position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%, 160%);
   display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 32px);
   padding: 12px 18px; background: var(--ink); color: var(--field); font-size: 14px;
-  transition: transform 0.25s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, visibility 0s linear 0.25s; box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  visibility: hidden;
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform 0.25s ease, visibility 0s; }
 .toast.ok { background: var(--ok); }
 .toast.error { background: var(--earth); }
 .toast button { background: none; border: 1px solid rgba(244,239,228,0.5); color: inherit; padding: 4px 10px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
