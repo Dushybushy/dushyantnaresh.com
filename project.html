@@ -132,16 +132,37 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   color: #2E2A24; max-width: 36ch; hyphens: none;
   margin-top: 32px;
 }
-.cs-header-cta { margin-top: 40px; }
+.cs-header-cta { margin-top: clamp(20px, 2vw, 28px); max-width: 520px; }
 .cs-header-cta a {
-  display: inline-flex; align-items: center; gap: 12px;
-  min-height: 48px; padding: 0 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; overflow: hidden;
+  width: 100%; min-height: 72px; padding: 0 30px;
   background: var(--earth); color: var(--cream);
-  font-family: var(--font-b); font-size: 13px; font-weight: 600;
+  font-family: var(--font-b); font-size: 17px; font-weight: 600;
   letter-spacing: 0.08em; text-transform: uppercase;
-  transition: background 0.2s;
+  box-shadow: 0 2px 6px rgba(74,16,13,0.18), 0 8px 20px rgba(74,16,13,0.12);
+  transition: background 0.2s, transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.cs-header-cta a:hover { background: #4A100D; }
+.cs-cta-arrow { font-size: 20px; line-height: 1; transition: transform 0.25s var(--ease); }
+.cs-header-cta a > span { position: relative; z-index: 1; }
+/* Glimmer: a soft diagonal sheen that drifts across every ~5s */
+.cs-header-cta a::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,240,225,0.16) 45%, rgba(255,240,225,0.28) 50%, rgba(255,240,225,0.16) 55%, transparent 100%);
+  transform: translateX(-120%); pointer-events: none;
+  animation: cs-glimmer 5s 1.5s ease-in-out infinite;
+}
+@keyframes cs-glimmer {
+  0%   { transform: translateX(-120%); }
+  30%  { transform: translateX(320%); }
+  100% { transform: translateX(320%); }
+}
+.cs-header-cta a:hover {
+  background: #C8301F; transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(200,48,31,0.22), 0 14px 32px rgba(200,48,31,0.22);
+}
+.cs-header-cta a:hover .cs-cta-arrow { transform: translateX(6px); }
+.cs-header-cta a:active { transform: translateY(0); }
 .cs-header-cta a:focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
 
 /* ── POSTCARD ────────────────────────────────── */
@@ -174,7 +195,7 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 }
 .cs-postcard-placeholder span { font-family: var(--font-b); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 
-/* ── METADATA (2×2, under the CTA) ────────── */
+/* ── METADATA (2×2, above the CTA) ────────── */
 /* Only the fields filled in for a project are rendered. */
 .cs-meta-row {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -183,7 +204,7 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 /* Tonal block per cell — a faint lift off the parchment; translucent so it
    follows the page gradient. The gaps between blocks are the separators. */
 .cs-meta-item {
-  padding: clamp(10px, 1vw, 14px) clamp(12px, 1.1vw, 16px) clamp(12px, 1.1vw, 16px);
+  padding: clamp(8px, 0.8vw, 12px) clamp(10px, 1vw, 14px) clamp(10px, 1vw, 13px);
   background: rgba(244,239,228,0.2);
   animation: cs-rise 0.5s var(--ease) backwards;
 }
@@ -191,8 +212,8 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 .cs-meta-item:nth-child(2) { animation-delay: 0.53s; }
 .cs-meta-item:nth-child(3) { animation-delay: 0.61s; }
 .cs-meta-item:nth-child(4) { animation-delay: 0.69s; }
-.cs-meta-label { font-family: var(--font-m); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E1A16; }
-.cs-meta-value { margin-top: 6px; font-family: var(--font-b); font-size: clamp(14px, 0.6rem + 0.75vw, 19px); line-height: 1.4; color: var(--ink); }
+.cs-meta-label { font-family: var(--font-m); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #6E1A16; }
+.cs-meta-value { margin-top: 4px; font-family: var(--font-b); font-size: clamp(13px, 0.55rem + 0.6vw, 16px); line-height: 1.4; color: var(--ink); }
 
 /* ── BODY ─────────────────────────────────────── */
 .cs-body { padding: 72px 52px 96px; }
@@ -251,6 +272,8 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   .cs-title, .cs-postcard, .cs-meta-item { animation: none; }
   .cs-overview-bar { transition: none; }
   .cs-postcard, .cs-postcard:hover { transition: none; }
+  .cs-header-cta a:hover, .cs-header-cta a:hover .cs-cta-arrow { transform: none; }
+  .cs-header-cta a::after { animation: none; display: none; }
 }
 /* ── GALLERY ──────────────────────────────────── */
 .cs-gallery { background: transparent; padding: 0px 52px 96px; }
@@ -276,6 +299,10 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
   box-shadow: 0 6px 20px rgba(26,24,20,0.15), 0 12px 36px rgba(26,24,20,0.12);
 }
 .cs-img img { width: 100%; height: auto; display: block; }
+/* Video cells: the iframe has no intrinsic height, so give it a 16:9 box
+   (height:100% of an auto-height cell collapses to the 150px default). */
+.cs-img-video { cursor: default; }
+.cs-img-video iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: none; display: block; background: var(--ink); }
 .cs-img-caption {
   padding: 8px 10px 12px;
   font-family: var(--font-m); font-size: 11px; letter-spacing: 0.06em;
@@ -452,7 +479,7 @@ img.cs-media-img { width: 100%; height: 100%; object-fit: cover; display: block;
 /* ── STACKED (≤900px) ───────────────────────────────────────── */
 @media (max-width: 900px) {
   .cs-header { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
-  .cs-meta-row { max-width: none; }
+  .cs-meta-row, .cs-header-cta { max-width: none; }
   .cs-body-grid { grid-template-columns: 1fr; gap: 48px; }
   .cs-rail { position: static; }
 }
@@ -804,7 +831,10 @@ function renderGallery(media) {
       .replace(/https?:\/\/youtu\.be\/([A-Za-z0-9_-]{11})[^"'\s]*/g, 'https://www.youtube-nocookie.com/embed/$1')
       .replace('youtube.com/embed', 'youtube-nocookie.com/embed');
     if (m.type === 'video') {
-      return '<div class="'+lc+' cs-img"><iframe src="'+esc(url)+'" allowfullscreen style="width:100%;height:100%;border:none;display:block;"></iframe></div>';
+      return '<div class="'+lc+' cs-img cs-img-video">'
+        +'<iframe src="'+esc(url)+'" title="'+esc(m.caption||'Video')+'" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
+        +'<div class="cs-img-caption">'+(m.caption ? esc(m.caption) : '')+'</div>'
+        +'</div>';
     }
     if (m.type === '360') {
     lc = 'cs-img-full';
@@ -900,7 +930,7 @@ function renderProject(project) {
   }
 
   const ctaHTML = (project.ctaLabel && project.ctaUrl)
-    ? `<div class="cs-header-cta"><a href="${esc(project.ctaUrl)}" target="_blank" rel="noopener">${esc(project.ctaLabel)} →</a></div>`
+    ? `<div class="cs-header-cta"><a href="${esc(project.ctaUrl)}" target="_blank" rel="noopener"><span>${esc(project.ctaLabel)}</span><span class="cs-cta-arrow" aria-hidden="true">→</span></a></div>`
     : '';
 
   const toolsHTML   = renderToolsList(project.tools,   'Tools');
@@ -934,8 +964,8 @@ function renderProject(project) {
     +'<div class="cs-header-text">'
     +'<h1 class="cs-title" style="--title-k:'+Math.min(1, Math.pow(26 / Math.max(1, (project.title||'').length), 0.35)).toFixed(3)+'">'+esc(project.title)+'</h1>'
     +(project.subtitle ? '<p class="cs-subtitle">'+esc(project.subtitle)+'</p>' : '')
-    +ctaHTML
     +(metaItems ? '<dl class="cs-meta-row">'+metaItems+'</dl>' : '')
+    +ctaHTML
     +'</div>'
     +'<div class="cs-postcard-wrap">'
     +'<figure class="'+postcardClass+'" data-title="'+esc(coverCaption || project.title)+'" onclick="openHeroMedia(this)">'
