@@ -22,6 +22,8 @@
   --font-d: 'Rowan', Georgia, serif;
   --font-b: 'Radio Canada', sans-serif;
   --font-m: 'Roboto Mono', monospace;
+  /* Damped spring (≈23% overshoot, settles in ~0.55s) for the card lift */
+  --spring: linear(0, 0.085, 0.29, 0.545, 0.793, 0.998, 1.14, 1.215, 1.233, 1.208, 1.158, 1.098, 1.04, 0.995, 0.964, 0.948, 0.946, 0.953, 0.965, 0.979, 0.992, 1.003, 1.009, 1.012, 1.013, 1.011, 1.008, 1.004, 1);
 
   /* Page-specific header tokens — sandy gold */
   --hdr-bg:     #d2ba98;
@@ -71,8 +73,8 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 .page {
   padding-top: 64px;
   background: linear-gradient(180deg,
-    #e7c79a 5%,
-    #F0EBE3 24%,
+    #e7c79a 195px,
+    #F0EBE3 940px,
     #F0EBE3 100%);
   background-attachment: local;
 }
@@ -127,7 +129,10 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
    the bar is transparent so the gradient shows through.
    A faint hairline at the bottom marks the start of the grid body. */
 .filter-bar {
+  /* Transparent at rest (the page gradient shows through); filled with the
+     heading's tan only once it sticks under the nav — see .is-stuck */
   background: transparent;
+  transition: background-color 0.15s ease;
   padding: 0 52px;
   display: flex; align-items: center;
   height: 56px;
@@ -135,19 +140,17 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   overflow-x: auto; overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  /* Backdrop so tags stay legible when scrolled over body content */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   /* Faint bottom rule — marks body start without a hard colour seam */
   border-bottom: 1px solid rgba(133,33,28,0.1);
 }
+.filter-bar.is-stuck { background-color: #e7c79a; }
 .filter-bar::-webkit-scrollbar { display: none; }
 
 /* "Filter by" label */
 .filter-label {
-  font-family: var(--font-m); font-size: 8.5px;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: rgba(133,33,28,0.85); margin-right: 24px; flex-shrink: 0;
+  font-family: var(--font-m); font-size: clamp(13px, 0.75rem + 0.2vw, 15px);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: #6E1A16; margin-right: 24px; flex-shrink: 0;
 }
 
 .filter-tags { display: flex; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
@@ -170,6 +173,20 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   background: rgba(255,255,255,0.35);
   border-color: rgba(133,33,28,0.4);
 }
+.filter-tag:focus-visible { outline: 2px solid var(--earth); outline-offset: 2px; }
+/* "Clear" — plain text, no box; shown only while a filter is on */
+.filter-clear {
+  font-family: var(--font-b); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--earth); opacity: 0.55;
+  background: none; border: 0; padding: 5px 10px; margin-left: 6px;
+  cursor: pointer; transition: opacity 0.2s;
+  animation: filter-clear-in 0.25s ease;
+}
+.filter-clear[hidden] { display: none; }
+.filter-clear:hover { opacity: 1; }
+.filter-clear:focus-visible { opacity: 1; outline: 2px solid var(--earth); outline-offset: 2px; }
+@keyframes filter-clear-in { from { opacity: 0; } }
 .filter-tag.active {
   color: var(--cream);
   background: var(--earth);
@@ -192,20 +209,44 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   position: relative;
   border: 1px solid rgba(26,24,20,0.15);
   box-shadow: 0 2px 10px rgba(26,24,20,0.07), 0 1px 3px rgba(26,24,20,0.05);
-  transition: box-shadow 0.35s ease, background 0.35s ease;
+  transition: translate 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease, background 0.35s ease;
 
 }
 .proj-card.hidden { display: none; }
-.proj-card:hover {
+.proj-card:hover, .proj-card:focus-within {
+  /* Spring on the way up: rises, overshoots slightly, settles.
+     linear() easing: Firefox 112+, Chrome 113+, Safari 17.2+. */
+  transition: translate 0.55s var(--spring), box-shadow 0.35s ease, background 0.35s ease;
+  translate: 0 -3px;
   background: #ffffff;
   box-shadow: 0 4px 24px rgba(26,24,20,0.12), 0 1px 4px rgba(26,24,20,0.07);
 }
-.proj-card-link { display: flex; flex-direction: column; }
+.proj-card-link { display: flex; flex-direction: column; height: 100%; position: relative; }
+/* Glare: a broad diagonal sheen across the whole print, like light on
+   glossy photo paper. It shifts opposite the cursor, the way a reflection
+   does. Mouse/trackpad only.                                            */
+.proj-card-glare {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,0) 30%,
+    rgba(255,255,255,0.04) 42%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.04) 58%,
+    rgba(255,255,255,0) 70%);
+  background-size: 200% 200%;
+  background-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease, background-position 0.15s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj-card:hover .proj-card-glare { opacity: 1; }
+}
+.proj-card-link:focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
 
 /* ── TRAY — white polaroid mount ───────────────────────────────── */
 .proj-card-tray {
   background: #f2f1f0;
-  padding: 10px 10px 10px; /* 10px on all sides = full polaroid frame */
+  padding: 14px 14px 0; /* even border on top and sides; the deeper strip below holds the text */
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
@@ -214,10 +255,12 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 .proj-card-tray:hover {
   background: #fff;
 }
+/* Frame stays off-white on hover so the sheen shows on it too */
+@media (hover: hover) and (pointer: fine) {
+  .proj-card:hover, .proj-card:focus-within, .proj-card-tray:hover { background: #f2f1f0; }
+}
 
-/* ── IMAGE — starts slightly zoomed, pulls back to 100% on hover ─
-   103% default so the image fills the frame with no gap; hover
-   eases it back to natural size giving the "examined" recession.   */
+/* ── IMAGE — natural size at rest, zooms in slightly (4%) on hover ── */
 .proj-card-visual {
   width: 100%; aspect-ratio: 16/10;
   overflow: hidden; background: var(--cream-dark);
@@ -226,15 +269,12 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
 .proj-card-visual img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: center; display: block;
-  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease;
-  transform: scale(1.03);
-  filter: sepia(0.06) saturate(1.0);
-  will-change: transform, filter;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  transform: scale(1);
+  will-change: transform;
 }
-.proj-card:hover .proj-card-visual img {
-  transform: scale(1.0);
-  filter: sepia(0) saturate(0.45) brightness(0.97);
-}
+.proj-card:hover .proj-card-visual img,
+.proj-card:focus-within .proj-card-visual img { transform: scale(1.04); }
 
 /* Placeholder */
 .proj-placeholder {
@@ -248,18 +288,6 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6;
 }
 
-/* ── EXCAVATION GRID — white, fades in over image on hover ─────  */
-.proj-card-grid {
-  position: absolute; inset: 0;
-  pointer-events: none; z-index: 3;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px);
-  background-size: 20% 20%;
-  opacity: 0; transition: opacity 0.5s ease;
-}
-.proj-card:hover .proj-card-grid { opacity: 1; }
-
 /* ── SWEEP LINE — earth-red, grows left→right below the image ───
    Positioned relative to the tray, sits between image and bottom
    polaroid strip. Uses inset so it's within the white padding.    */
@@ -268,30 +296,14 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   background: var(--earth);
   transform: scaleX(0); transform-origin: left;
   transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
-  position: rel ative; z-index: 4;
+  position: relative; z-index: 4;
 }
-.proj-card:hover .proj-card-sweep { transform: scaleX(1); }
-
-/* ── FIELD NOTE — slides up from inside the image on hover ──────
-   Sits above the bottom polaroid strip (positioned relative to the
-   visual, not the tray, so it respects the white frame).           */
-.proj-card-fieldnote {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  background: rgba(255,255,255,0.96);
-  border-top: 1px solid rgba(133,33,28,0.18);
-  padding: 10px 13px 13px;
-  transform: translateY(100%);
-  transition: transform 0.42s cubic-bezier(0.22,1,0.36,1); z-index: 5;
-}
-.proj-card:hover .proj-card-fieldnote { transform: translateY(0); }
-.proj-fn-text {
-  font-family: var(--font-m); font-size: clamp(10px, 1.45vw, 12px);
-  font-style: normal; line-height: 1.5; color: var(--ink-soft);
-}
+.proj-card:hover .proj-card-sweep, .proj-card:focus-within .proj-card-sweep { transform: scaleX(1); }
 
 /* ── CARD META ──────────────────────────────────────────────────── */
 .proj-card-meta {
-  padding: 14px 18px 16px;
+  flex: 1;
+  padding: 20px 14px 40px;   /* text aligned to the photo edge; deep polaroid bottom */
   display: flex; flex-direction: column; gap: 8px;
   border-top: 0px solid var(--rule);
 }
@@ -304,32 +316,31 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   font-family: var(--font-m); font-size: clamp(9px, 1.1vw, 10.5px);
   letter-spacing: 0.08em; color: var(--ink-faint);
 }
-/* Title locked to exactly 2 lines so tags + CTA align across all cards */
+/* Title up to 2 lines; tags row is pushed to the bottom so rows align */
 .proj-card-title {
   font-family: var(--font-d); font-size: clamp(22px, 2.2vw, 27px);
   font-weight: 500; font-style: normal; line-height: 1.2; color: var(--ink);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden;
-  /* min-height = 2 lines: font-size * line-height * 2.
-     Using em so it scales with the clamped font size.   */
-  min-height: 2.4em;
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
-/* Summary — hidden on desktop (subtitle lives in field note overlay), shown on mobile */
+/* Subtitle — always shown under the title */
 .proj-card-summary {
-  display: none;
-  font-family: var(--font-b); font-size: clamp(13px, 1.3vw, 15px);
-  line-height: 1.75; color: var(--ink-soft);
+  /* ~7% larger, scaling with the viewport. Line spacing stays at the old
+     line box so each line takes the same height as before. */
+  font-family: var(--font-b); font-size: clamp(14px, 1.39vw, 16px);
+  line-height: calc(clamp(13px, 1.3vw, 15px) * 1.75); color: var(--ink-soft);
 }
 .proj-card-tags-row {
+  margin-top: auto; padding-top: 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.proj-card-tags { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.proj-card-tags { display: flex; flex-wrap: wrap; gap: 6px 0; flex: 1; }
+.proj-tag + .proj-tag { border-left: 1px solid rgba(26,24,20,0.3); margin-left: 10px; padding-left: 10px; }
 .proj-tag {
   font-family: var(--font-b); font-size: clamp(11px, 0.9vw, 11px);
   font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--ink-soft); border: 1px solid var(--rule);
-  padding: 4px 10px; background: rgba(244,239,228,0.6);
+  color: var(--ink-soft);
 }
 .proj-card-cta {
   font-family: var(--font-b); font-size: clamp(12px, 1.1vw, 12px);
@@ -338,7 +349,7 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   flex-shrink: 0; white-space: nowrap;
   opacity: 0; transition: opacity 0.25s ease;
 }
-.proj-card:hover .proj-card-cta { opacity: 1; }
+.proj-card:hover .proj-card-cta, .proj-card:focus-within .proj-card-cta { opacity: 1; }
 
 /* Empty state */
 .grid-empty { grid-column: 1 / -1; padding: 100px 52px; text-align: center; }
@@ -383,14 +394,9 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   .page-breadcrumb { padding: 0 28px 0 16px; }
   .projects-grid { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
 
-  /* On mobile: summary appears below the title, field note is hidden entirely */
-  .proj-card-summary { display: block; }
-  .proj-card-fieldnote { display: none; }
-
   /* Disable all hover interactions — avoids iOS sticky-hover issues */
-  .proj-card:hover { box-shadow: 0 2px 10px rgba(26,24,20,0.07), 0 1px 3px rgba(26,24,20,0.05); }
-  .proj-card:hover .proj-card-visual img { transform: scale(1.03); filter: sepia(0.06) saturate(1.0); }
-  .proj-card:hover .proj-card-grid { opacity: 0; }
+  .proj-card:hover { translate: none; box-shadow: 0 2px 10px rgba(26,24,20,0.07), 0 1px 3px rgba(26,24,20,0.05); }
+  .proj-card:hover .proj-card-visual img { transform: scale(1); }
   .proj-card:hover .proj-card-sweep { transform: scaleX(0); }
 
   /* CTA always visible on mobile */
@@ -399,11 +405,11 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   .proj-card-tags-row { flex-wrap: wrap; gap: 8px; }
 
   /* Touch-friendly sizing */
-  .proj-card-meta { padding: 18px 18px 20px; gap: 10px; }
+  .proj-card-meta { padding: 18px 14px 36px; gap: 10px; }
   .proj-card-title { font-size: clamp(22px, 5.5vw, 28px); }
   .proj-card-summary { font-size: clamp(14px, 3.5vw, 16px); }
   .proj-card-category, .proj-card-year { font-size: clamp(10px, 2.5vw, 12px); }
-  .proj-tag { font-size: clamp(9px, 2.2vw, 11px); padding: 5px 11px; }
+  .proj-tag { font-size: clamp(9px, 2.2vw, 11px); }
   .proj-card-cta { font-size: clamp(10px, 2.5vw, 12px); }
 
   .site-footer { height: auto; padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -422,7 +428,8 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   .proj-card-visual { aspect-ratio: 4/3; }
   .proj-card { background: #ffffff }
   .proj-card-tray { background: #ffffff }
-  .proj-card-meta { padding: 18px 18px 24px; }
+  .proj-card-tray { padding: 12px 12px 0; }
+  .proj-card-meta { padding: 16px 12px 32px; }
   .proj-card-title { font-size: clamp(22px, 6vw, 28px); }
   .proj-card-summary { font-size: clamp(14px, 4vw, 16px); }
   .site-footer { padding: 20px; }
@@ -445,6 +452,31 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
   padding: 10px 0;
 }
 @media (max-width: 768px) { #depthRail { display: none; } }
+
+/* Loading: blank polaroid frames while projects.json loads */
+.proj-card.is-skeleton:hover { background: #f2f1f0; box-shadow: 0 2px 10px rgba(26,24,20,0.07), 0 1px 3px rgba(26,24,20,0.05); }
+.is-skeleton .proj-card-visual { background: #E8E3DA; }
+.sk-line { height: 14px; background: #E8E3DA; }
+.sk-line.title { height: 26px; width: 70%; margin: 6px 0 14px; }
+
+/* Filtering: cards that stay glide to their new places */
+::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22,1,0.36,1); }
+/* During a filter change the nav and filter bar are lifted into their own
+   layers above the cards, and don't animate, so cards never pass over them. */
+html.vt-filter nav { view-transition-name: site-nav; }
+html.vt-filter .filter-bar { view-transition-name: filter-bar; }
+::view-transition-group(site-nav), ::view-transition-group(filter-bar) { z-index: 100; animation: none; }
+::view-transition-old(site-nav), ::view-transition-new(site-nav),
+::view-transition-old(filter-bar), ::view-transition-new(filter-bar) { animation: none; }
+::view-transition-old(filter-bar) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .proj-card-glare { display: none; }
+  .proj-card, .proj-card-visual img, .proj-card-sweep, .proj-card-cta, .filter-tag { transition: none; }
+  .proj-card:hover, .proj-card:focus-within { translate: none; transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -497,18 +529,17 @@ nav .nav-cta:focus-visible { background: var(--earth); color: var(--cream); bord
         <p class="page-subtitle">Heritage, film, and immersive media, from National Geographic commissions to VR experiences in Neolithic landscapes.</p>
       </div>
     </div>
+  </div>
 
-    <!-- Filter bar sits inside the gradient zone — transparent so gradient shows through -->
-    <div class="filter-bar">
-      <span class="filter-label">Filter by</span>
-      <div class="filter-tags" id="filterTags"></div>
-    </div>
+  <!-- Filter bar: a direct child of .page so it stays stuck under the nav for the whole page -->
+  <div class="filter-bar">
+    <span class="filter-label">Filter</span>
+    <div class="filter-tags" id="filterTags" role="group" aria-label="Filter projects"></div>
   </div>
 
   <!-- Projects section: grain on background; cards themselves are untouched -->
   <div class="projects-section" id="projectsSection">
-    <div class="projects-grid" id="projectsGrid">
-      <div style="grid-column:1/-1;padding:80px;text-align:center;font-family:var(--font-m);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);">Loading projects…</div>
+    <div class="projects-grid" id="projectsGrid" aria-busy="true">
     </div>
   </div>
 
@@ -551,7 +582,18 @@ document.addEventListener('click', function(e) {
 });
 
 var allProjects = [];
-var activeTags = new Set();
+var activeTag = null;   // one filter at a time; null = all projects
+var cardCount = 0;
+
+/* Run a filter change with cards gliding to their new places where supported */
+function withTransition(fn) {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) { fn(); return; }
+  const root = document.documentElement;
+  root.classList.add('vt-filter');
+  const vt = document.startViewTransition(fn);
+  vt.finished.finally(() => root.classList.remove('vt-filter'));
+}
 
 function esc(str) {
   return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -572,28 +614,20 @@ function buildCard(p) {
         <span>Image coming soon</span>
       </div>`;
   /* Subtitle → hover overlay. Summary → mobile-only paragraph below title. */
-  const subtitleText = esc(p.subtitle || '');
   const summaryText  = esc(p.subtitle || '');
   const el = document.createElement('div');
   el.className = 'proj-card';
+  el.style.viewTransitionName = 'proj-card-' + (cardCount++);
   el.dataset.tags = [...new Set((p.tags||[]).map(t => t.toLowerCase().trim()).filter(Boolean))].join(',');
   el.innerHTML = `
     <a href="project.html?id=${esc(p.id)}" class="proj-card-link">
       <div class="proj-card-tray">
         <div class="proj-card-visual">
           ${imgInner}
-          <div class="proj-card-grid"></div>
-          <div class="proj-card-fieldnote">
-            <div class="proj-fn-text">${subtitleText}</div>
-          </div>
         </div>
         <div class="proj-card-sweep"></div>
       </div>
       <div class="proj-card-meta">
-        <div class="proj-card-top">
-          <span class="proj-card-category">${esc(p.cardCategory||p.category||'')}</span>
-          <span class="proj-card-year">${esc(p.year)}</span>
-        </div>
         <h2 class="proj-card-title">${esc(p.title)}</h2>
         <p class="proj-card-summary">${summaryText}</p>
         <div class="proj-card-tags-row">
@@ -601,38 +635,50 @@ function buildCard(p) {
           <span class="proj-card-cta">View project →</span>
         </div>
       </div>
+      <div class="proj-card-glare" aria-hidden="true"></div>
     </a>`;
   return el;
 }
 
 function applyFilter() {
+  const clearBtn = document.getElementById('filterClear');
+  if (clearBtn) clearBtn.hidden = !activeTag;
   const grid = document.getElementById('projectsGrid');
   grid.querySelectorAll('.grid-empty').forEach(el => el.remove());
   let visible = 0;
   grid.querySelectorAll('.proj-card').forEach(card => {
     const cardTags = (card.dataset.tags||'').split(',').map(t => t.trim());
-    const match = activeTags.size === 0 || [...activeTags].some(t => cardTags.includes(t));
+    const match = !activeTag || cardTags.includes(activeTag);
     card.classList.toggle('hidden', !match);
     if (match) visible++;
   });
   if (visible === 0) {
     const empty = document.createElement('div');
     empty.className = 'grid-empty';
-    empty.innerHTML = `<p>No projects match the selected filters.</p><button onclick="clearFilters()">Clear filters</button>`;
+    empty.innerHTML = `<p>No projects match this filter.</p><button onclick="clearFilters()">Clear filter</button>`;
     grid.appendChild(empty);
   }
 }
 
-function toggleTag(tag, btn) {
-  if (activeTags.has(tag)) { activeTags.delete(tag); btn.classList.remove('active'); }
-  else { activeTags.add(tag); btn.classList.add('active'); }
-  applyFilter();
+function toggleTag(tag, btn, instant) {
+  const run = () => {
+    activeTag = activeTag === tag ? null : tag;   // clicking the selected filter clears it
+    document.querySelectorAll('.filter-tag').forEach(b => {
+      const on = b === btn && activeTag === tag;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    applyFilter();
+  };
+  instant ? run() : withTransition(run);
 }
 
 function clearFilters() {
-  activeTags.clear();
-  document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
-  applyFilter();
+  withTransition(() => {
+    activeTag = null;
+    document.querySelectorAll('.filter-tag').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    applyFilter();
+  });
 }
 
 function buildFilterBar(tags) {
@@ -641,11 +687,25 @@ function buildFilterBar(tags) {
   const extra = [...tags].filter(t => !core.includes(t)).sort();
   [...core, ...extra].forEach(tag => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'filter-tag';
+    btn.setAttribute('aria-pressed', 'false');
     btn.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
     btn.addEventListener('click', () => toggleTag(tag, btn));
     container.appendChild(btn);
   });
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'filter-clear';
+  clear.id = 'filterClear';
+  clear.textContent = 'Clear';
+  clear.hidden = true;
+  clear.addEventListener('click', () => {
+    clearFilters();
+    const first = container.querySelector('.filter-tag');   // keep keyboard focus in the row
+    if (first && document.activeElement === clear) first.focus();
+  });
+  container.appendChild(clear);
 }
 
 /* ── Paper grain — same implementation as photography.html ───── */
@@ -675,6 +735,21 @@ function addGrainTo(el) {
     'background:url(' + url + ') repeat;background-size:256px 256px';
   el.appendChild(g);
 }
+/* Marks the filter bar as stuck once it reaches the nav */
+function watchFilterBar() {
+  const bar = document.querySelector('.filter-bar');
+  if (!bar) return;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const top = parseFloat(getComputedStyle(bar).top) || 0;
+    bar.classList.toggle('is-stuck', window.scrollY > 0 && bar.getBoundingClientRect().top <= top + 0.5);
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 function applyGrain() {
   /* Grain on: page-header, filter bar, folder tab (breadcrumb only),
      and body background.
@@ -689,15 +764,67 @@ function applyGrain() {
   if (ps) addGrainTo(ps);
 }
 
+/* Cursor response (mouse/trackpad only, off for reduced motion):
+   - the card tilts gently towards the cursor: the side under the pointer
+     dips away, up to 3° side to side and 1.8° top to bottom;
+   - the glare sheen moves opposite the pointer, like a reflection.
+   The tilt eases towards its target every frame so it never jumps, and
+   eases back to flat when the cursor leaves.                          */
+const TILT_Y = 3, TILT_X = 1.8, EASE = 0.22;
+function addCursorEffects() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const grid = document.getElementById('projectsGrid');
+  const state = new Map();   // card -> { rx, ry, tx, ty, raf }
+
+  function frame(card) {
+    const s = state.get(card);
+    s.rx += (s.tx - s.rx) * EASE;
+    s.ry += (s.ty - s.ry) * EASE;
+    const settled = Math.abs(s.tx - s.rx) < 0.01 && Math.abs(s.ty - s.ry) < 0.01;
+    if (settled) { s.rx = s.tx; s.ry = s.ty; }
+    card.style.transform = (s.rx || s.ry)
+      ? 'perspective(1000px) rotateX(' + s.rx.toFixed(3) + 'deg) rotateY(' + s.ry.toFixed(3) + 'deg)'
+      : '';
+    s.raf = settled ? 0 : requestAnimationFrame(() => frame(card));
+  }
+  function aim(card, tx, ty) {
+    let s = state.get(card);
+    if (!s) state.set(card, s = { rx: 0, ry: 0, tx: 0, ty: 0, raf: 0 });
+    s.tx = tx; s.ty = ty;
+    if (!s.raf) s.raf = requestAnimationFrame(() => frame(card));
+  }
+
+  grid.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest('.proj-card:not(.is-skeleton)');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    aim(card, (0.5 - y) * 2 * TILT_X, (x - 0.5) * 2 * TILT_Y);
+    const glare = card.querySelector('.proj-card-glare');
+    if (glare) glare.style.backgroundPosition = (x * 100).toFixed(1) + '% ' + (y * 100).toFixed(1) + '%';
+  });
+  grid.addEventListener('pointerout', e => {
+    const card = e.target.closest('.proj-card');
+    if (card && !card.contains(e.relatedTarget)) aim(card, 0, 0);
+  });
+}
+
 async function init() {
   applyGrain();
+  watchFilterBar();
   const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = Array(6).fill(
+    '<div class="proj-card is-skeleton" aria-hidden="true"><div class="proj-card-tray"><div class="proj-card-visual"></div></div>' +
+    '<div class="proj-card-meta"><div class="sk-line title"></div><div class="sk-line" style="width:40%"></div></div></div>').join('');
   try {
     const res = await fetch('projects.json');
     if (!res.ok) throw new Error();
     allProjects = await res.json();
   } catch(e) {
     grid.innerHTML = '<div class="grid-empty"><p>Could not load projects.</p></div>';
+    grid.removeAttribute('aria-busy');
     return;
   }
   const allTags = new Set();
@@ -706,10 +833,12 @@ async function init() {
   buildFilterBar(allTags);
   grid.innerHTML = '';
   allProjects.forEach(p => grid.appendChild(buildCard(p)));
+  grid.removeAttribute('aria-busy');
+  addCursorEffects();
   const urlTag = new URLSearchParams(window.location.search).get('tag');
   if (urlTag && allTags.has(urlTag)) {
     const btn = [...document.querySelectorAll('.filter-tag')].find(b => b.textContent.toLowerCase() === urlTag);
-    if (btn) toggleTag(urlTag, btn);
+    if (btn) toggleTag(urlTag, btn, true);
     else applyFilter();
   } else {
     applyFilter();
